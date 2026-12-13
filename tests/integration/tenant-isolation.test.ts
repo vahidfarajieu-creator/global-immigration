@@ -151,15 +151,19 @@ d("row-level security: tenant isolation", () => {
   });
 
   it("published route versions are immutable and need verification by a second person", async () => {
-    await owner`insert into immigration_routes (id, country_id, slug, category, official_name) values ('40000000-0000-4000-8000-000000000001', ${ID.country}, 'test-route', 'work', 'Synthetic route')`;
+    const R = "40000000-0000-4000-8000-000000000001";
+    const V = "50000000-0000-4000-8000-000000000001";
+    await owner`insert into immigration_routes (id, country_id, slug, category, official_name) values (${R}, ${ID.country}, 'test-route', 'work', 'Synthetic route')`;
     await expect(
-      owner`insert into route_versions (route_id, version_number, status, verification_status, verified_by, created_by) values ('40000000-0000-4000-8000-000000000001', 1, 'published', 'verified', ${ID.author}, ${ID.author})`,
+      owner`insert into route_versions (route_id, version_number, status, verification_status, verified_by, created_by) values (${R}, 1, 'in_review', 'verified', ${ID.author}, ${ID.author})`,
     ).rejects.toThrow(/four_eyes/);
-    await owner`insert into route_versions (id, route_id, version_number, status, verification_status, verified_by, created_by) values ('50000000-0000-4000-8000-000000000001', '40000000-0000-4000-8000-000000000001', 1, 'published', 'verified', ${ID.pro}, ${ID.author})`;
-    await expect(owner`update route_versions set content = '{"x":1}' where id = '50000000-0000-4000-8000-000000000001'`).rejects.toThrow(/immutable/);
+    await owner`insert into route_versions (id, route_id, version_number, status, created_by) values (${V}, ${R}, 1, 'in_review', ${ID.author})`;
+    await owner`insert into route_sources (country_id, route_version_id, type, title, url, publisher, verification_status) values (${ID.country}, ${V}, 'government_guidance', 'Synthetic', 'https://www.canada.ca/x', 'Synthetic', 'verified')`;
+    await owner`update route_versions set status = 'published', verification_status = 'verified', verified_by = ${ID.pro} where id = ${V}`;
+    await expect(owner`update route_versions set content = '{"x":1}' where id = ${V}`).rejects.toThrow(/immutable/);
     await expect(
-      owner`insert into route_versions (route_id, version_number, status, created_by) values ('40000000-0000-4000-8000-000000000001', 2, 'published', ${ID.author})`,
-    ).rejects.toThrow(/publish_requires_verification/);
+      owner`insert into route_versions (route_id, version_number, status, created_by) values (${R}, 2, 'published', ${ID.author})`,
+    ).rejects.toThrow(/publish_requires_verification|route_publication_sources/);
   });
 
   it("a professional cannot be published without human verification", async () => {

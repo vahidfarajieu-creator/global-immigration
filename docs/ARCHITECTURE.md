@@ -74,7 +74,11 @@ Each module owns its tables, service functions, validators (zod) and permission 
 - Country rows hold structure only. Requirements, fees and pathways live in **versioned** `route_versions` with `route_sources` (official URLs, content hash, retrieval date).
 - Lifecycle: `draft → in_review → published → superseded`. Only `verified` content is shown as authoritative; everything else carries a visible "not yet verified" badge.
 - **Nothing is invented**: seed data contains ISO codes and regions only. Legal content is entered by editors from official sources in Phase 3 and verified by compliance.
-- Source monitor job (Phase 3) re-fetches source URLs and flags versions `outdated` when the hash changes.
+- Publishing is enforced twice, in the service and in PostgreSQL triggers: a second person must verify, the version needs at least one verified source, every source must be verified, and every fee must cite a source. Requirements, fees and rules of a published version cannot be changed; a new version is started instead.
+- Authority and source URLs must be https. A per-country list of government domains (`official-domains.ts`) warns reviewers about URLs outside it; it is a warning, not proof.
+- Source monitor (`npm run sources:check`) re-fetches source URLs, compares a normalised content hash and marks the source and its published version `outdated` ("needs re-verification") with an audit entry. Public pages then show a warning and the route drops out of the sitemap until re-verified.
+  - Run it from cron (for example daily) with `MONITOR_USER_ID` set to a dedicated compliance service account.
+  - Many foreign government sites are unreachable from Iranian networks and some block Iranian IPs. Run the monitor from a host that can reach them, or expect "unreachable" results rather than change detection.
 
 ## 5. Eligibility engine (Phase 9 design)
 Rules (`eligibility_rules`) are data, evaluated by a pure function: AND within a group, OR across groups. Each evaluation writes `assessment_results` with the **route_version_id**, a per-rule trace, missing answers, verification date and disclaimer version. Outcomes are exactly: *potentially meets recorded criteria*, *more information required*, *does not appear to meet recorded criteria*.

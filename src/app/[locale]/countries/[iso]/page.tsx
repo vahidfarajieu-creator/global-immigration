@@ -9,6 +9,7 @@ import { asPublic } from "@/lib/server/db-context";
 import { getCountryPublic } from "@/modules/intelligence/countries";
 import { localisedMetadata } from "@/lib/seo";
 import { formatDate } from "@/i18n/format";
+import { Markdown } from "@/components/content/markdown";
 import { LOCALES, type Locale } from "@/i18n/locales";
 
 export const dynamic = "force-dynamic";
@@ -38,6 +39,8 @@ export default async function CountryPage({ params }: { params: Promise<{ locale
   const tr = await getTranslations("regions");
   const name = new Intl.DisplayNames([LOCALES[locale].intl], { type: "region" }).of(data.country.isoCode) ?? data.country.isoCode;
   const c = data.country;
+  const profile = (c.profile ?? {}) as Record<string, { summary?: string } | undefined>;
+  const summary = profile[locale]?.summary ?? "";
   return (
     <>
       <PageHero eyebrow={tr(c.region)} title={t("detailTitle", { name })} />
@@ -49,6 +52,8 @@ export default async function CountryPage({ params }: { params: Promise<{ locale
           </span>
         </div>
         {c.verificationStatus !== "verified" && <Notice tone="warning" title={t("notVerifiedTitle")}>{t("notVerifiedBody")}</Notice>}
+
+        {c.verificationStatus === "verified" && summary && <Markdown source={summary} />}
 
         <section>
           <Heading>{t("authorities")}</Heading>
@@ -76,7 +81,7 @@ export default async function CountryPage({ params }: { params: Promise<{ locale
             <ul className="mt-6 divide-y divide-line border-y border-line">
               {data.routes.map((r) => (
                 <li key={r.slug} className="flex justify-between gap-4 py-3">
-                  <span>{r.officialName}</span>
+                  <a href={`/${locale}/countries/${iso}/routes/${r.slug}`} className="text-gold-deep underline">{r.officialName}</a>
                   {r.verifiedAt && <span className="text-sm text-muted">{t("verifiedOn")} {formatDate(r.verifiedAt, locale)}</span>}
                 </li>
               ))}

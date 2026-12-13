@@ -1,0 +1,2 @@
+ALTER TABLE "route_versions" DROP CONSTRAINT "route_versions_publish_requires_verification";--> statement-breakpoint
+ALTER TABLE "route_versions" ADD CONSTRAINT "route_versions_publish_requires_verification" CHECK ("route_versions"."status" NOT IN ('published','superseded') OR ("route_versions"."verification_status" IN ('verified','outdated') AND "route_versions"."verified_by" IS NOT NULL));

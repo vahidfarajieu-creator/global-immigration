@@ -22,6 +22,20 @@
       "when": 1797155487090,
       "tag": "0002_cms_contact",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797157233647,
+      "tag": "0003_intelligence_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797157458407,
+      "tag": "0004_natural_wolf_cub",
+      "breakpoints": true
     }
   ]
 }
