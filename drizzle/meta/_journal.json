@@ -15,6 +15,13 @@
       "when": 1797152584202,
       "tag": "0001_security_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797155487090,
+      "tag": "0002_cms_contact",
+      "breakpoints": true
     }
   ]
 }

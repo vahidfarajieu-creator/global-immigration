@@ -24,6 +24,29 @@ Nothing is marked integrated or complete unless it has been run and tested.
 | Docker compose (Postgres, MinIO, ClamAV, Redis), Dockerfile | ✓ | | | | | not yet run in this environment (no Docker daemon used) |
 | Country records (19) | ✓ | | | | | Structure only. **No legal data**: Phase 3, from official sources |
 
+## Phase 2: public website and CMS
+
+| Feature | I | T | Int | P | B | Evidence |
+|---|---|---|---|---|---|---|
+| Public pages: home, about, services (+detail), countries (+detail), employer solutions, pricing, knowledge (+detail), news (+detail), FAQs, contact, login, 5 legal policies | ✓ | ✓ | ✓ | | | `tests/e2e/cms-flow.mjs`, smoke test of every route |
+| Pages render only published CMS content; otherwise an honest "being prepared" notice (noindex) | ✓ | ✓ | ✓ | | | E2E step 1 |
+| CMS: create, per-language drafts, send for review, publish, return to draft, version history | ✓ | ✓ | ✓ | | | `tests/integration/cms.test.ts` (8), E2E |
+| Published versions immutable (DB trigger); editing creates a new version | ✓ | ✓ | ✓ | | | integration test |
+| Legal policies need a second person to publish (service + DB trigger) | ✓ | ✓ | ✓ | | | integration test |
+| Content editors cannot publish; compliance/platform admins can | ✓ | ✓ | ✓ | | | integration + E2E |
+| Safe markdown (no raw HTML, no `javascript:` links), safe JSON-LD | ✓ | ✓ | | | | `tests/unit/content.test.ts` |
+| Every CMS action written to the hash-chained audit log | ✓ | ✓ | ✓ | | | integration test |
+| Staff sign-in: argon2id, opaque session cookie (HttpOnly, SameSite), 12 h expiry, lockout after 5 failures, IP rate limit, audit of sign-ins | ✓ | ✓ | ✓ | | | `tests/integration/auth-contact.test.ts`, E2E |
+| Admin area: dashboard (live DB counts), content, enquiries; per-page permission checks | ✓ | ✓ | ✓ | | | E2E steps 7–8 |
+| Contact form: validation, privacy consent, honeypot, rate limit, RLS (visitors can insert, not read) | ✓ | ✓ | ✓ | | | integration + E2E |
+| SEO: per-page metadata, canonical + hreflang, Organization/Article/NewsArticle/FAQPage JSON-LD, DB-driven sitemap, robots by environment | ✓ | ✓ | ✓ | | | sitemap returns 200; JSON-LD unit test |
+| Pricing page reads active `pricing_plans` only | ✓ | | ✓ | | | no plans exist yet, so it shows the empty notice |
+| Seed: roles, 62 permissions, role links, 14 currencies, 19 countries (structure only) | ✓ | ✓ | ✓ | | | `npm run db:seed` run twice (idempotent) |
+| MFA for staff, password reset, self-registration | | | | ✓ | | Phase 4 |
+| Contact enquiry email notification | | | | | ✓ | needs SMTP |
+| Rate limits shared across several app instances | | | | ✓ | | Redis store, Phase 13 |
+| Actual page text (about, services, legal policies, FAQs) | | | | | ✓ | written by you / your lawyer and entered in the CMS |
+
 ## Later phases
 All other spec features are **P (pending)**. External blockers already known:
 
