@@ -25,6 +25,11 @@ const schema = z.object({
   REDIS_URL: z.string().optional(),
 
   SMTP_URL: z.string().optional(),
+  MAIL_FROM: z.string().default("GLOBAL IMMIGRATION <no-reply@localhost>"),
+  /** Development only: when SMTP is not configured, emails are written here as JSON files instead of being sent. */
+  DEV_MAIL_DIR: z.string().optional(),
+  /** Staff must use two-step sign-in. Set "false" only on a local development machine. */
+  STAFF_MFA_REQUIRED: z.enum(["true", "false"]).default("true"),
   SMS_PROVIDER: z.enum(["none", "kavenegar", "smsir"]).default("none"),
   SMS_API_KEY: z.string().optional(),
 

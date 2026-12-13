@@ -20,7 +20,8 @@
     "faq": "FAQs",
     "contact": "Contact",
     "pricing": "Pricing",
-    "login": "Sign in"
+    "login": "Sign in",
+    "account": "Account"
   },
   "home": {
     "eyebrow": "International immigration consultancy",
@@ -181,8 +182,6 @@
     "password": "Password",
     "signIn": "Sign in",
     "signingIn": "Signing in…",
-    "registerTitle": "Client and professional accounts",
-    "registerPending": "Self-registration for clients, professionals and employers opens in a later release. Staff accounts are created by an administrator.",
     "forbiddenTitle": "Access denied",
     "forbiddenBody": "Your account does not have permission to view this page.",
     "errors": {
@@ -190,7 +189,8 @@
       "locked": "Too many failed attempts. The account is locked for 15 minutes.",
       "inactive": "This account is not active. Please contact support.",
       "rate_limited": "Too many attempts from your connection. Please wait and try again.",
-      "invalid_input": "Please enter a valid email and password."
+      "invalid_input": "Please enter a valid email and password.",
+      "unverified": "Please confirm your email address first. Check your inbox for our link."
     }
   },
   "admin": {
@@ -245,7 +245,10 @@
       "published": "Published versions",
       "newEnquiries": "New enquiries"
     },
-    "countries": "Countries"
+    "countries": "Countries",
+    "organisations": "Organisations",
+    "users": "Users",
+    "myAccount": "My account"
   },
   "intel": {
     "countries": "Countries",
@@ -397,5 +400,223 @@
       "sourceVerified": "checked {date}",
       "backToCountry": "Back to country"
     }
+  },
+  "account": {
+    "pending": "Please wait…",
+    "save": "Save",
+    "saved": "Saved.",
+    "signOut": "Sign out",
+    "email": "Email",
+    "newPassword": "New password",
+    "confirmPassword": "Repeat new password",
+    "passwordHint": "At least 12 characters. A short sentence is easy to remember and hard to guess.",
+    "givenName": "First name",
+    "familyName": "Last name",
+    "nav": {
+      "overview": "My account",
+      "security": "Security",
+      "organisation": "Organisation",
+      "admin": "Staff area"
+    },
+    "emailOff": {
+      "title": "Email is not connected yet",
+      "body": "Creating an account and resetting a password need email, which is not connected on this site yet. Please contact us instead."
+    },
+    "register": {
+      "title": "Create an account",
+      "intro": "For clients and employers. Staff accounts are created by an administrator.",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "privacy": "I have read the <link>privacy policy</link> and agree to my information being processed as described there.",
+      "done": "Thank you. If this email address can be used, we have sent a link to confirm it. Please check your inbox (and spam folder). The link is valid for 24 hours."
+    },
+    "verify": {
+      "title": "Confirm your email",
+      "intro": "Press the button to confirm your email address and activate your account.",
+      "submit": "Confirm my email"
+    },
+    "forgot": {
+      "title": "Forgot your password?",
+      "intro": "Enter your email address. If an account exists, we will send a link to set a new password.",
+      "submit": "Send reset link",
+      "done": "If an account exists for this address, a reset link is on its way. It is valid for 60 minutes."
+    },
+    "reset": {
+      "title": "Set a new password",
+      "intro": "After this, you will be signed out on every device.",
+      "submit": "Save new password"
+    },
+    "login": {
+      "signIn": "Sign in",
+      "back": "Back to sign in",
+      "forgot": "Forgot your password?",
+      "noAccount": "New here?",
+      "verified": "Your email is confirmed. You can sign in now.",
+      "resetDone": "Your password was changed. Please sign in with the new password."
+    },
+    "overview": {
+      "title": "My account",
+      "since": "Member since {date}",
+      "mfaSuggest": "Protect your account with two-step sign-in."
+    },
+    "profile": {
+      "title": "Personal details",
+      "emailFixed": "To change your email address, please contact support.",
+      "language": "Preferred language"
+    },
+    "sessions": {
+      "title": "Where you are signed in",
+      "intro": "Sign out any device you don't recognise, then change your password.",
+      "current": "This device",
+      "revoke": "Sign out"
+    },
+    "mfa": {
+      "title": "Two-step sign-in",
+      "on": "On",
+      "off": "Off",
+      "intro": "After your password, you also enter a 6-digit code from an authenticator app on your phone (for example Google Authenticator, Microsoft Authenticator or FreeOTP). It works without internet or SMS.",
+      "start": "Set up two-step sign-in",
+      "qrLabel": "QR code for your authenticator app",
+      "manual": "Can't scan? Enter this key by hand:",
+      "step1": "Open your authenticator app and add a new account.",
+      "step2": "Scan the QR code, or type the key shown.",
+      "step3": "Enter the 6-digit code the app shows.",
+      "code": "Code",
+      "codeHint": "6-digit code from your app, or a recovery code like ABCDE-12345.",
+      "confirm": "Turn on",
+      "codesTitle": "Your recovery codes. Each works once if you lose your phone. Save them somewhere safe now: they will not be shown again.",
+      "recoveryTitle": "Recovery codes",
+      "recoveryLeft": "{n, plural, =0 {No unused codes left.} one {# unused code left.} other {# unused codes left.}}",
+      "newCodes": "Create new codes",
+      "disableTitle": "Turn off",
+      "disableHint": "Not recommended. Staff accounts will be asked to set it up again.",
+      "disable": "Turn off two-step sign-in",
+      "loginTitle": "Enter your code",
+      "loginIntro": "Open your authenticator app and enter the 6-digit code, or use one of your recovery codes.",
+      "verify": "Continue",
+      "requiredTitle": "Two-step sign-in is required for staff",
+      "requiredBody": "Set it up below to use the staff area."
+    },
+    "org": {
+      "title": "Organisation",
+      "mine": "My organisations",
+      "register": "Register an organisation",
+      "intro": "Employers and law firms can register here. Our team checks the details before the organisation can use employer features.",
+      "type": "Type",
+      "country": "Country (2-letter code)",
+      "countryHint": "For example IR, DE, CA",
+      "legalName": "Legal name",
+      "tradingName": "Trading name (optional)",
+      "registrationNumber": "Registration number",
+      "submit": "Send for verification",
+      "submitted": "Thank you. Your organisation was sent for verification.",
+      "pendingTitle": "Waiting for verification",
+      "pendingBody": "We are checking your organisation's details. You can register another one after this decision.",
+      "types": {
+        "employer": "Employer",
+        "law_firm": "Law firm",
+        "platform": "Platform"
+      },
+      "roles": {
+        "owner": "Owner",
+        "hr_admin": "HR admin",
+        "hr_viewer": "HR viewer",
+        "employee": "Employee"
+      },
+      "status": {
+        "pending_verification": "Waiting for verification",
+        "verified": "Verified",
+        "rejected": "Not approved",
+        "suspended": "Suspended"
+      }
+    },
+    "errors": {
+      "invalid_input": "Please check the fields and try again.",
+      "rate_limited": "Too many attempts. Please wait a while and try again.",
+      "weak_password": "Choose a longer password (at least 12 characters) that doesn't contain your email name.",
+      "invalid_token": "This link is invalid, already used or expired. Please request a new one.",
+      "wrong_password": "The password is not correct.",
+      "invalid_code": "That code isn't valid. Check the time on your phone and try the newest code.",
+      "mfa_not_started": "Two-step sign-in is not set up.",
+      "mfa_already_enabled": "Two-step sign-in is already on.",
+      "not_found": "Not found.",
+      "mismatch": "The two new passwords don't match.",
+      "already_member": "You already have an organisation waiting for verification.",
+      "self_change": "You can't change your own access. Ask another administrator.",
+      "not_assignable": "This role can't be given here.",
+      "last_super_admin": "The last super administrator can't be removed.",
+      "invalid_state": "This action isn't possible in the current state."
+    },
+    "changePw": {
+      "title": "Change password",
+      "current": "Current password",
+      "submit": "Change password",
+      "done": "Password changed. You were signed out on your other devices."
+    },
+    "password": "Password"
+  },
+  "emails": {
+    "verify": {
+      "subject": "Confirm your email address",
+      "body": "Hello,\n\nPlease confirm your email address to activate your account:\n{link}\n\nThe link is valid for 24 hours. If you did not create an account, you can ignore this email."
+    },
+    "reset": {
+      "subject": "Reset your password",
+      "body": "Hello,\n\nWe received a request to reset your password. Set a new one here:\n{link}\n\nThe link is valid for 60 minutes. If you did not ask for this, you can ignore this email; your password stays the same."
+    },
+    "exists": {
+      "subject": "Someone tried to create an account with your email",
+      "body": "Hello,\n\nSomeone tried to create a new account with this email address, which already has an account. If it was you, sign in or reset your password here:\n{link}\n\nIf it wasn't you, no action is needed."
+    }
+  },
+  "people": {
+    "users": "Users",
+    "organisations": "Organisations",
+    "searchEmail": "Search by email",
+    "search": "Search",
+    "email": "Email",
+    "roles": "Roles",
+    "status": "Status",
+    "mfa": "Two-step sign-in",
+    "lastLogin": "Last sign-in",
+    "yes": "Yes",
+    "no": "No",
+    "noUsers": "No users found.",
+    "created": "created",
+    "selfNote": "This is your own account. Another administrator has to change your access.",
+    "revoke": "Remove",
+    "addRole": "Add role",
+    "grant": "Add",
+    "rolesHint": "Only a super administrator can give or remove super and platform administrator roles. Removing a role signs the person out everywhere. Employer roles come from organisation verification.",
+    "accountStatus": "Account status",
+    "statusHint": "Suspending signs the person out everywhere and blocks sign-in until reactivated.",
+    "suspend": "Suspend",
+    "reactivate": "Reactivate",
+    "saved": "Saved.",
+    "forbidden": "You don't have permission for this.",
+    "orgHint": "Check each organisation against its official registry before verifying. Verifying an employer gives its owner the employer admin role for that organisation only.",
+    "noOrgs": "No organisations yet.",
+    "regNo": "Reg. no.",
+    "owner": "Owner",
+    "verifyOrg": "Verify",
+    "rejectOrg": "Reject",
+    "suspendOrg": "Suspend",
+    "userStatus": {
+      "pending_verification": "Email not confirmed",
+      "active": "Active",
+      "suspended": "Suspended",
+      "deactivated": "Deactivated"
+    }
+  },
+  "roles": {
+    "super_admin": "Super administrator",
+    "platform_admin": "Platform administrator",
+    "compliance_admin": "Compliance administrator",
+    "content_editor": "Content editor",
+    "immigration_professional": "Immigration professional",
+    "caseworker": "Caseworker",
+    "finance_manager": "Finance manager",
+    "employer_admin": "Employer admin",
+    "client": "Client"
   }
 }

@@ -18,6 +18,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
+          <a href={`/${locale}/account`} className="flex h-10 items-center rounded-[var(--radius-sm)] px-3 text-sm text-paper hover:text-gold-light">{t("account")}</a>
           <details className="group relative">
             <summary className="flex h-10 cursor-pointer list-none items-center gap-2 rounded-[var(--radius-sm)] border border-white/20 px-3 text-sm text-gold-light hover:border-gold [&::-webkit-details-marker]:hidden">
               <span className="sr-only">{t("language")}: </span>{LOCALES[locale].label}

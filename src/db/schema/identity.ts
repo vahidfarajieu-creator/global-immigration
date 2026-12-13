@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { boolean, date, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid, varchar } from "drizzle-orm/pg-core";
 import { id, softDelete, timestamps } from "./_common";
-import { orgMemberRole, orgStatus, orgType, roleKey, userStatus } from "./enums";
+import { authTokenPurpose, orgMemberRole, orgStatus, orgType, roleKey, userStatus } from "./enums";
 
 export const users = pgTable(
   "users",
@@ -16,6 +16,8 @@ export const users = pgTable(
     mfaEnabled: boolean("mfa_enabled").notNull().default(false),
     /** TOTP secret, encrypted at application level (AES-256-GCM, key from secret manager). */
     mfaSecretEncrypted: text("mfa_secret_encrypted"),
+    /** Last accepted TOTP time step; a code can never be used twice. */
+    mfaLastStep: integer("mfa_last_step"),
     status: userStatus("status").notNull().default("pending_verification"),
     preferredLocale: varchar("preferred_locale", { length: 10 }).notNull().default("fa"),
     preferredCurrency: varchar("preferred_currency", { length: 3 }).notNull().default("IRR"),
@@ -147,4 +149,32 @@ export const userConsents = pgTable(
     ipAddress: varchar("ip_address", { length: 45 }),
   },
   (t) => [index("user_consents_user_type_idx").on(t.userId, t.consentType)],
+);
+
+/** Single-use tokens sent by email. Only the SHA-256 hash is stored. */
+export const authTokens = pgTable(
+  "auth_tokens",
+  {
+    id: id(),
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    purpose: authTokenPurpose("purpose").notNull(),
+    tokenHash: varchar("token_hash", { length: 64 }).notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("auth_tokens_hash_uq").on(t.tokenHash), index("auth_tokens_user_purpose_idx").on(t.userId, t.purpose)],
+);
+
+/** One-time MFA recovery codes (hashed). */
+export const mfaRecoveryCodes = pgTable(
+  "mfa_recovery_codes",
+  {
+    id: id(),
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    codeHash: varchar("code_hash", { length: 64 }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("mfa_recovery_user_idx").on(t.userId)],
 );
