@@ -1,0 +1,27 @@
+{
+  "meta": { "title": "GLOBAL IMMIGRATION", "description": "Verified immigration information and licensed professional support for 19 destination countries." },
+  "nav": { "skip": "Skip to content", "language": "Language", "menu": "Menu", "home": "Home", "designSystem": "Design system", "status": "Platform status" },
+  "home": {
+    "eyebrow": "International immigration consultancy",
+    "title": "Clear, verified guidance for your move abroad",
+    "lead": "Country information drawn only from official government sources, reviewed by people, with the date of every check shown. Advice is given only by professionals verified for the destination country.",
+    "principlesTitle": "How we work",
+    "p1t": "Official sources only", "p1d": "Every requirement links to the government page it came from, with the date it was last verified.",
+    "p2t": "Verified professionals", "p2d": "Advisers appear only after a human check of their identity, qualifications and authorisation.",
+    "p3t": "Your data stays yours", "p3d": "Strict access controls at the database level. Employers see your case only if you allow it.",
+    "destinations": "Destinations in preparation",
+    "destinationsNote": "Country pages will be published one by one as each country's information is verified. None is published yet.",
+    "disclaimerTitle": "Important",
+    "disclaimer": "Information on this website is general and is not legal advice. Immigration decisions are made only by the relevant government authority. We never guarantee an outcome."
+  },
+  "verification": { "unverified": "Not yet verified", "in_review": "In review", "verified": "Verified", "outdated": "Needs re-verification", "rejected": "Rejected" },
+  "regions": { "north_america": "North America", "europe": "Europe", "oceania": "Oceania", "middle_east": "Middle East", "asia": "Asia" },
+  "status": {
+    "title": "Platform status",
+    "lead": "Which integrations are configured in this environment. Features that depend on an unconfigured integration are shown as pending, never simulated.",
+    "configured": "Configured", "pending": "Pending configuration",
+    "storage": "Private document storage (S3-compatible)", "malwareScan": "Malware scanning (ClamAV)", "email": "Email (SMTP)", "sms": "SMS", "payments": "Online payments", "ai": "AI assistant model", "jobs": "Background jobs (Redis)",
+    "envError": "Server configuration is incomplete, so status cannot be shown."
+  },
+  "footer": { "rights": "All rights reserved.", "synthetic": "This is a development build. No client data, testimonials or statistics are shown." }
+}

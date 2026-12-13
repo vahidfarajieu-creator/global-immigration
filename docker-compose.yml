@@ -1,0 +1,25 @@
+# Local development services. Production uses the same images on the Iranian VPS (see docs/DEPLOYMENT.md).
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: devsuper
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: gi-dev
+      MINIO_ROOT_PASSWORD: gi-dev-password
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [miniodata:/data]
+  clamav:
+    image: clamav/clamav:stable
+    ports: ["3310:3310"]
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+volumes:
+  pgdata: {}
+  miniodata: {}

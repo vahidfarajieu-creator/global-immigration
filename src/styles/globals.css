@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/playfair-display";
+@import "@fontsource-variable/vazirmatn";
+
+/* ---------- Design tokens (single source of truth) ---------- */
+@theme {
+  --color-ink: #101010;          /* Black */
+  --color-charcoal: #1c1c1c;
+  --color-gold: #c6a45c;
+  --color-gold-light: #e3cd98;
+  --color-gold-deep: #8a6d2f;    /* gold text on light backgrounds: 4.9:1 on warm white (AA) */
+  --color-paper: #ffffff;
+  --color-warm: #f6f4ef;         /* Warm white */
+  --color-line: #e6e1d6;
+  --color-muted: #5b5750;        /* secondary text on light: 6.6:1 (AA) */
+  --color-success: #2f6b3f;
+  --color-warning: #8a5a00;
+  --color-danger: #9b2c2c;
+
+  --font-display: "Playfair Display Variable", "Vazirmatn Variable", Georgia, serif;
+  --font-sans: "Inter Variable", "Vazirmatn Variable", system-ui, sans-serif;
+  --font-fa: "Vazirmatn Variable", Tahoma, sans-serif;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --ease-quiet: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Persian/Arabic: Vazirmatn everywhere, including headings (Playfair has no Arabic script). */
+:lang(fa), :lang(ar) {
+  --font-display: "Vazirmatn Variable", Tahoma, serif;
+  --font-sans: "Vazirmatn Variable", Tahoma, sans-serif;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-sans);
+  background: var(--color-warm);
+  color: var(--color-ink);
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+:lang(fa) body, :lang(ar) body { line-height: 1.9; }
+
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.animate-rise { animation: rise 600ms var(--ease-quiet) both; }

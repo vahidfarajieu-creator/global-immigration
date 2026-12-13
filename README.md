@@ -1,0 +1,43 @@
+# GLOBAL IMMIGRATION
+
+International immigration business platform: verified immigration information, eligibility engine, professional marketplace, and client / professional / employer / admin portals. Persian-first (RTL), designed for self-hosting on an Iranian server.
+
+**Current state: Phase 1 of 14.** See [docs/FEATURE_CHECKLIST.md](docs/FEATURE_CHECKLIST.md) for exactly what is implemented, tested and pending.
+
+## Stack
+Next.js 16 (App Router, standalone) · React 19 · TypeScript · Tailwind CSS 4 · PostgreSQL 16 + Drizzle ORM · next-intl · zod · Vitest
+
+## Getting started
+```bash
+npm install
+cp .env.example .env.local         # fill SESSION_SECRET and FIELD_ENCRYPTION_KEY
+docker compose up -d               # postgres, minio, clamav, redis
+psql -h localhost -U postgres -v owner_pw="'devowner'" -v app_pw="'devapp'" -v db=gi_dev -f scripts/bootstrap-db.sql
+npm run db:migrate
+npm run dev                        # http://localhost:3000/fa
+```
+
+## Tests
+```bash
+npm test                                    # unit tests
+TEST_DATABASE_MIGRATION_URL=postgres://gi_owner:devowner@localhost:5432/gi_test \
+TEST_DATABASE_URL=postgres://gi_app:devapp@localhost:5432/gi_test npm test   # + RLS integration tests
+```
+
+## Structure
+```
+docs/                 architecture, development plan, feature checklist
+drizzle/              SQL migrations (0000 schema, 0001 RLS/triggers/grants)
+scripts/              bootstrap-db.sql, migrate.ts
+messages/             translations (fa, en; others fall back to en)
+src/app/[locale]/     routes per language (/fa, /en, /ar, ...)
+src/components/ui/    design system components
+src/config/brand.ts   configurable brand
+src/db/schema/        Drizzle schema by domain
+src/db/context.ts     per-request RLS context
+src/i18n/             locales, routing, formatting (Jalali dates, toman)
+src/lib/rbac/         roles and permission matrix
+src/lib/env/          validated server-only configuration
+src/modules/          domain modules (filled from Phase 2 on)
+tests/                unit + integration
+```
