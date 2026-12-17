@@ -50,6 +50,20 @@
       "when": 1797526146562,
       "tag": "0006_client_records",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797526895187,
+      "tag": "0007_cases_documents",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797526971630,
+      "tag": "0008_scan_skipped",
+      "breakpoints": true
     }
   ]
 }

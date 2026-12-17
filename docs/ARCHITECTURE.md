@@ -64,7 +64,7 @@ Each module owns its tables, service functions, validators (zod) and permission 
 2. **Database RLS**: the app connects as `gi_app` (no table ownership, `NOBYPASSRLS`). `withRequestContext()` sets `app.user_id` and `app.roles` transaction-locally; policies in `drizzle/0001_security_rls.sql` restrict clients to their own rows, professionals to **actively assigned** cases, employers to employees who **consented**. Proven by `tests/integration/tenant-isolation.test.ts`.
 3. **Roles come only from the server session**, never from request input (the DB trusts `app.roles`).
 4. **Integrity constraints in SQL**: published route versions immutable and require a second person to verify (four-eyes); professionals cannot be published without verification; refund approver ≠ requester; audit log append-only and hash-chained.
-5. **Files**: private bucket, SSE, object keys only in DB, short-lived signed URLs, ClamAV scan before `available`, MIME sniffing + size limits.
+5. **Files**: scanned by ClamAV (INSTREAM, nothing written to disk) before storage, type detected from content, 20 MB limit; encrypted by the app (AES-256-GCM, key derived from `FIELD_ENCRYPTION_KEY`, storage path as associated data) before reaching a private S3-compatible bucket; only object keys in the database; downloads stream through the app after row-level security allows them, as attachments with a sandbox CSP, and every attempt is written to `access_logs`.
 6. **Secrets**: env vars validated by zod at startup (`src/lib/env/server.ts`), server-only module; nothing without `NEXT_PUBLIC_` reaches the browser. Field-level AES-256-GCM for passport numbers and MFA secrets.
 7. **Sessions**: opaque random token in `HttpOnly; Secure; SameSite=Lax` cookie, SHA-256 stored server-side, rotation on privilege change, MFA required for all staff roles.
 8. **Headers**: strict CSP (`'self'` only), HSTS, frame-deny, nosniff (see `next.config.ts`).
@@ -73,6 +73,10 @@ Each module owns its tables, service functions, validators (zod) and permission 
 - Passwords: argon2id. Session, email and reset tokens: 256-bit random, only SHA-256 hashes stored. Recovery codes: hashed.
 - Two-step sign-in uses authenticator-app codes (TOTP), because SMS delivery is unreliable and costly and works without any foreign service. Secrets are encrypted with AES-256-GCM (`FIELD_ENCRYPTION_KEY`). A session only counts as signed in after the code is entered; staff must have it turned on.
 - Identity tables (`users`, `sessions`, `user_roles`, `organisations`) have no row-level security, because sign-in has to read them before anyone is known. They are only reached through server code. Role changes are additionally checked by a database trigger (`guard_user_roles`): no self-changes, only super admins handle top-level roles, employer roles only for verified organisations, and anonymous requests may only add the `client` role.
+
+### Cases and documents (Phase 6)
+- Database triggers decide who may write: only platform staff open cases and assign people; staff assigned to a case can progress it but never move it to another client; status history and document reviews can't be changed; clients can only mark a request fulfilled with their own document on the same case, and can't set review decisions.
+- Soft deletion of a document goes through `app_soft_delete_document()`, because row-level security hides deleted rows from a normal update.
 
 ## 4. Immigration information integrity
 

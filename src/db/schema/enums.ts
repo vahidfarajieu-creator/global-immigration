@@ -95,7 +95,7 @@ export const documentStatus = pgEnum("document_status", [
   "rejected",
   "expired",
 ]);
-export const scanStatus = pgEnum("scan_status", ["pending", "clean", "infected", "error"]);
+export const scanStatus = pgEnum("scan_status", ["pending", "clean", "infected", "error", "skipped"]);
 export const documentRequestStatus = pgEnum("document_request_status", ["requested", "fulfilled", "cancelled", "overdue"]);
 
 export const professionalStatus = pgEnum("professional_status", [

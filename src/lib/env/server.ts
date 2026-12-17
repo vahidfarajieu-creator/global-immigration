@@ -19,6 +19,10 @@ const schema = z.object({
   S3_ACCESS_KEY_ID: z.string().optional(),
   S3_SECRET_ACCESS_KEY: z.string().optional(),
 
+  /** Development only: store uploaded files in this folder when no S3 bucket is configured. */
+  LOCAL_STORAGE_DIR: z.string().optional(),
+  /** Development only: accept uploads without a virus scan when ClamAV is not configured. Ignored in production. */
+  DEV_SKIP_VIRUS_SCAN: z.enum(["true", "false"]).default("false"),
   CLAMAV_HOST: z.string().optional(),
   CLAMAV_PORT: z.coerce.number().default(3310),
 

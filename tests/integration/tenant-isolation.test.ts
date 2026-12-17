@@ -133,7 +133,7 @@ d("row-level security: tenant isolation", () => {
       withRequestContext(db, { userId: ID.alice, roles: ["client"] }, (tx) =>
         tx.execute(sql`insert into cases (reference, client_id, destination_country_id) values ('GI-X', ${ID.cBob}, ${ID.country})`),
       ),
-    ).rejects.toSatisfy(pgError(/row-level security/));
+    ).rejects.toSatisfy(pgError(/row-level security|case_staff_only/));
   });
 
   it("the audit log is append-only and hash-chained", async () => {
