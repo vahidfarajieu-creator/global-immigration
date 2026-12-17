@@ -103,11 +103,15 @@ export const articleVersions = pgTable(
     summary: text("summary"),
     body: jsonb("body").notNull(),
     seo: jsonb("seo").notNull().default({}),
+    createdBy: uuid("created_by").notNull().references(() => users.id),
     reviewedBy: uuid("reviewed_by").references(() => users.id),
     publishedAt: timestamp("published_at", { withTimezone: true }),
     ...timestamps,
   },
-  (t) => [uniqueIndex("article_versions_uq").on(t.articleId, t.locale, t.versionNumber)],
+  (t) => [
+    uniqueIndex("article_versions_uq").on(t.articleId, t.locale, t.versionNumber),
+    index("article_versions_published_idx").on(t.articleId, t.locale, t.status),
+  ],
 );
 
 export const contentSources = pgTable("content_sources", {

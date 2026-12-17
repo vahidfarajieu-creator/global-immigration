@@ -2,7 +2,7 @@
 
 International immigration business platform: verified immigration information, eligibility engine, professional marketplace, and client / professional / employer / admin portals. Persian-first (RTL), designed for self-hosting on an Iranian server.
 
-**Current state: Phase 1 of 14.** See [docs/FEATURE_CHECKLIST.md](docs/FEATURE_CHECKLIST.md) for exactly what is implemented, tested and pending.
+**Current state: Phase 2 of 14.** See [docs/FEATURE_CHECKLIST.md](docs/FEATURE_CHECKLIST.md) for exactly what is implemented, tested and pending.
 
 ## Stack
 Next.js 16 (App Router, standalone) · React 19 · TypeScript · Tailwind CSS 4 · PostgreSQL 16 + Drizzle ORM · next-intl · zod · Vitest
@@ -14,6 +14,8 @@ cp .env.example .env.local         # fill SESSION_SECRET and FIELD_ENCRYPTION_KE
 docker compose up -d               # postgres, minio, clamav, redis
 psql -h localhost -U postgres -v owner_pw="'devowner'" -v app_pw="'devapp'" -v db=gi_dev -f scripts/bootstrap-db.sql
 npm run db:migrate
+npm run db:seed                    # roles, permissions, currencies, countries
+STAFF_PASSWORD='choose-a-long-one' npx tsx scripts/create-user.ts you@example.com super_admin
 npm run dev                        # http://localhost:3000/fa
 ```
 
@@ -23,6 +25,13 @@ npm test                                    # unit tests
 TEST_DATABASE_MIGRATION_URL=postgres://gi_owner:devowner@localhost:5432/gi_test \
 TEST_DATABASE_URL=postgres://gi_app:devapp@localhost:5432/gi_test npm test   # + RLS integration tests
 ```
+
+## End-to-end test
+```bash
+npm run build && node .next/standalone/server.js   # or: npx next start
+BASE_URL=http://localhost:3000 EDITOR_PW=... COMPLIANCE_PW=... node tests/e2e/cms-flow.mjs
+```
+Needs a staff user `editor@example.test` (content_editor) and `compliance@example.test` (compliance_admin, platform_admin).
 
 ## Structure
 ```

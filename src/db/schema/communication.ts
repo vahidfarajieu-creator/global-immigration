@@ -1,4 +1,4 @@
-import { index, jsonb, pgTable, primaryKey, text, timestamp, uuid, varchar } from "drizzle-orm/pg-core";
+import { boolean, index, jsonb, pgTable, primaryKey, text, timestamp, uuid, varchar } from "drizzle-orm/pg-core";
 import { id, softDelete, timestamps } from "./_common";
 import { deliveryStatus, notificationChannel } from "./enums";
 import { organisations, users } from "./identity";
@@ -91,4 +91,26 @@ export const activityLogs = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("activity_logs_case_idx").on(t.caseId, t.createdAt)],
+);
+
+/** Public contact form submissions. Anyone may insert; only staff may read (RLS). */
+export const contactEnquiries = pgTable(
+  "contact_enquiries",
+  {
+    id: id(),
+    name: varchar("name", { length: 200 }).notNull(),
+    email: varchar("email", { length: 320 }).notNull(),
+    phone: varchar("phone", { length: 32 }),
+    topic: varchar("topic", { length: 40 }).notNull(),
+    destinationCountry: varchar("destination_country", { length: 2 }),
+    message: text("message").notNull(),
+    locale: varchar("locale", { length: 10 }).notNull(),
+    consentPrivacy: boolean("consent_privacy").notNull(),
+    privacyPolicyVersion: varchar("privacy_policy_version", { length: 32 }),
+    status: varchar("status", { length: 20 }).notNull().default("new"),
+    handledBy: uuid("handled_by").references(() => users.id),
+    ipHash: varchar("ip_hash", { length: 64 }),
+    ...timestamps,
+  },
+  (t) => [index("contact_enquiries_status_idx").on(t.status, t.createdAt)],
 );

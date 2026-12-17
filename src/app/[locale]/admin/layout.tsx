@@ -1,0 +1,35 @@
+import type { ReactNode } from "react";
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
+import { currentPrincipal } from "@/lib/server/session";
+import { STAFF_ROLES } from "@/lib/rbac/roles";
+import { logoutAction } from "../login/actions";
+
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = { robots: { index: false, follow: false } };
+
+export default async function AdminLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const p = await currentPrincipal();
+  if (!p) redirect(`/${locale}/login`);
+  if (!p.roles.some((r) => STAFF_ROLES.includes(r))) redirect(`/${locale}/forbidden`);
+  const t = await getTranslations("admin");
+  return (
+    <div className="mx-auto max-w-7xl px-5 py-10 md:px-8">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
+        <nav className="flex gap-5 text-sm font-medium">
+          <a href={`/${locale}/admin`} className="hover:text-gold-deep">{t("dashboard")}</a>
+          <a href={`/${locale}/admin/content`} className="hover:text-gold-deep">{t("content")}</a>
+          <a href={`/${locale}/admin/enquiries`} className="hover:text-gold-deep">{t("enquiries")}</a>
+        </nav>
+        <form action={logoutAction} className="flex items-center gap-3 text-sm text-muted">
+          <span dir="ltr">{p.email}</span>
+          <input type="hidden" name="locale" value={locale} />
+          <button className="underline underline-offset-4 hover:text-ink">{t("signOut")}</button>
+        </form>
+      </div>
+      {children}
+    </div>
+  );
+}

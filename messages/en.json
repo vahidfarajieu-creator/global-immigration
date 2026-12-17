@@ -1,27 +1,249 @@
 {
-  "meta": { "title": "GLOBAL IMMIGRATION", "description": "Verified immigration information and licensed professional support for 19 destination countries." },
-  "nav": { "skip": "Skip to content", "language": "Language", "menu": "Menu", "home": "Home", "designSystem": "Design system", "status": "Platform status" },
+  "meta": {
+    "title": "GLOBAL IMMIGRATION",
+    "description": "Verified immigration information and licensed professional support for 19 destination countries."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "language": "Language",
+    "menu": "Menu",
+    "home": "Home",
+    "designSystem": "Design system",
+    "status": "Platform status",
+    "main": "Main navigation",
+    "about": "About us",
+    "services": "Services",
+    "countries": "Countries",
+    "employers": "Employer solutions",
+    "knowledge": "Knowledge centre",
+    "news": "News",
+    "faq": "FAQs",
+    "contact": "Contact",
+    "pricing": "Pricing",
+    "login": "Sign in"
+  },
   "home": {
     "eyebrow": "International immigration consultancy",
     "title": "Clear, verified guidance for your move abroad",
     "lead": "Country information drawn only from official government sources, reviewed by people, with the date of every check shown. Advice is given only by professionals verified for the destination country.",
     "principlesTitle": "How we work",
-    "p1t": "Official sources only", "p1d": "Every requirement links to the government page it came from, with the date it was last verified.",
-    "p2t": "Verified professionals", "p2d": "Advisers appear only after a human check of their identity, qualifications and authorisation.",
-    "p3t": "Your data stays yours", "p3d": "Strict access controls at the database level. Employers see your case only if you allow it.",
+    "p1t": "Official sources only",
+    "p1d": "Every requirement links to the government page it came from, with the date it was last verified.",
+    "p2t": "Verified professionals",
+    "p2d": "Advisers appear only after a human check of their identity, qualifications and authorisation.",
+    "p3t": "Your data stays yours",
+    "p3d": "Strict access controls at the database level. Employers see your case only if you allow it.",
     "destinations": "Destinations in preparation",
-    "destinationsNote": "Country pages will be published one by one as each country's information is verified. None is published yet.",
+    "destinationsNote": "Each country page shows how far its information has been verified. Information is published only after review against official government sources.",
     "disclaimerTitle": "Important",
-    "disclaimer": "Information on this website is general and is not legal advice. Immigration decisions are made only by the relevant government authority. We never guarantee an outcome."
+    "disclaimer": "Information on this website is general and is not legal advice. Immigration decisions are made only by the relevant government authority. We never guarantee an outcome.",
+    "ctaContact": "Speak to our team",
+    "ctaCountries": "Explore destinations",
+    "latestNews": "Latest immigration news",
+    "allNews": "All news"
   },
-  "verification": { "unverified": "Not yet verified", "in_review": "In review", "verified": "Verified", "outdated": "Needs re-verification", "rejected": "Rejected" },
-  "regions": { "north_america": "North America", "europe": "Europe", "oceania": "Oceania", "middle_east": "Middle East", "asia": "Asia" },
+  "verification": {
+    "unverified": "Not yet verified",
+    "in_review": "In review",
+    "verified": "Verified",
+    "outdated": "Needs re-verification",
+    "rejected": "Rejected"
+  },
+  "regions": {
+    "north_america": "North America",
+    "europe": "Europe",
+    "oceania": "Oceania",
+    "middle_east": "Middle East",
+    "asia": "Asia"
+  },
   "status": {
     "title": "Platform status",
     "lead": "Which integrations are configured in this environment. Features that depend on an unconfigured integration are shown as pending, never simulated.",
-    "configured": "Configured", "pending": "Pending configuration",
-    "storage": "Private document storage (S3-compatible)", "malwareScan": "Malware scanning (ClamAV)", "email": "Email (SMTP)", "sms": "SMS", "payments": "Online payments", "ai": "AI assistant model", "jobs": "Background jobs (Redis)",
+    "configured": "Configured",
+    "pending": "Pending configuration",
+    "storage": "Private document storage (S3-compatible)",
+    "malwareScan": "Malware scanning (ClamAV)",
+    "email": "Email (SMTP)",
+    "sms": "SMS",
+    "payments": "Online payments",
+    "ai": "AI assistant model",
+    "jobs": "Background jobs (Redis)",
     "envError": "Server configuration is incomplete, so status cannot be shown."
   },
-  "footer": { "rights": "All rights reserved.", "synthetic": "This is a development build. No client data, testimonials or statistics are shown." }
+  "footer": {
+    "rights": "All rights reserved.",
+    "tagline": "Verified immigration information and licensed professional support.",
+    "company": "Company",
+    "noAdvice": "General information only, not legal advice."
+  },
+  "common": {
+    "preparingTitle": "This page is being prepared",
+    "preparingBody": "The content for this page has not been published in this language yet. Please check back soon or contact us.",
+    "published": "Published",
+    "version": "version",
+    "emptyTitle": "Nothing published yet"
+  },
+  "legal": {
+    "eyebrow": "Legal",
+    "privacy": "Privacy policy",
+    "terms": "Terms and conditions",
+    "cookies": "Cookie policy",
+    "complaints": "Complaints policy",
+    "refunds": "Refund policy"
+  },
+  "listing": {
+    "services": {
+      "title": "Our services",
+      "lead": "Professional immigration support, delivered only by advisers verified for your destination.",
+      "empty": "Our service descriptions are being prepared and will appear here once published."
+    },
+    "knowledge": {
+      "title": "Knowledge centre",
+      "lead": "Guides that explain immigration concepts, each linked to its official sources.",
+      "empty": "Guides will appear here once reviewed and published."
+    },
+    "news": {
+      "title": "Immigration news",
+      "lead": "Changes to immigration rules and procedures, with links to the official announcements.",
+      "empty": "News items will appear here once published."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "lead": "Answers to common questions about our services and how the platform works.",
+      "empty": "Questions and answers will appear here once published."
+    }
+  },
+  "countries": {
+    "title": "Destination countries",
+    "lead": "Each country shows the status of its information. Only content verified against official government sources is presented as reliable.",
+    "detailTitle": "Immigrating to {name}",
+    "lastReviewed": "Last reviewed",
+    "notReviewed": "not yet reviewed",
+    "notVerifiedTitle": "Information not yet verified",
+    "notVerifiedBody": "We have not yet completed verification of this country's immigration information against official sources, so no requirements, fees or routes are shown.",
+    "authorities": "Immigration authorities",
+    "routes": "Immigration routes",
+    "noneVerified": "Nothing verified has been published yet.",
+    "verifiedOn": "Verified on",
+    "adviceTitle": "Professional advice",
+    "adviceBody": "Regulated advice for this destination is not yet offered on the platform. It will be enabled only once verified, authorised professionals are available."
+  },
+  "pricing": {
+    "title": "Pricing",
+    "lead": "Transparent fees for our services. Government fees are separate and set by each country's authority.",
+    "emptyTitle": "Prices not yet published",
+    "empty": "Service prices will appear here once our finance team has published them. Contact us for a quote.",
+    "govFeesNote": "Our prices do not include government application fees, which are set and collected by the relevant authority.",
+    "interval": {
+      "one_time": "one-off",
+      "monthly": "per month",
+      "quarterly": "per quarter",
+      "yearly": "per year"
+    }
+  },
+  "contact": {
+    "title": "Contact us",
+    "lead": "Tell us about your situation and our team will reply by email.",
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "topic": "Topic",
+    "destination": "Destination country (optional)",
+    "noDestination": "Not sure yet",
+    "message": "Your message",
+    "consent": "I agree that my details are processed to answer my enquiry, as described in the <link>privacy policy</link>.",
+    "notAdvice": "Please do not send identity documents through this form. Our reply is general information and not legal advice.",
+    "send": "Send message",
+    "sending": "Sending…",
+    "success": "Thank you. Your message has been received and our team will reply by email.",
+    "topics": {
+      "general": "General question",
+      "individual": "Individual immigration",
+      "family": "Family and dependants",
+      "employer": "Employer services",
+      "professional": "Joining as a professional",
+      "complaint": "Complaint"
+    },
+    "errors": {
+      "name": "Please enter your name.",
+      "email": "Please enter a valid email address.",
+      "phone": "Please enter a valid phone number.",
+      "message": "Please write at least 10 characters.",
+      "consentPrivacy": "Please agree to the privacy policy.",
+      "topic": "Please choose a topic.",
+      "destinationCountry": "Please choose a country.",
+      "rate_limited": "Too many messages from your connection. Please try again later."
+    }
+  },
+  "auth": {
+    "title": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "registerTitle": "Client and professional accounts",
+    "registerPending": "Self-registration for clients, professionals and employers opens in a later release. Staff accounts are created by an administrator.",
+    "forbiddenTitle": "Access denied",
+    "forbiddenBody": "Your account does not have permission to view this page.",
+    "errors": {
+      "invalid_credentials": "Email or password is incorrect.",
+      "locked": "Too many failed attempts. The account is locked for 15 minutes.",
+      "inactive": "This account is not active. Please contact support.",
+      "rate_limited": "Too many attempts from your connection. Please wait and try again.",
+      "invalid_input": "Please enter a valid email and password."
+    }
+  },
+  "admin": {
+    "dashboard": "Dashboard",
+    "content": "Content",
+    "enquiries": "Enquiries",
+    "signOut": "Sign out",
+    "newArticle": "New content",
+    "noContent": "No content yet. Create the first page.",
+    "noEnquiries": "No enquiries yet.",
+    "type": "Type",
+    "slug": "Address (slug)",
+    "slugHint": "Lowercase letters, numbers and hyphens, e.g. study-in-canada",
+    "systemSlugs": "Fixed addresses used by the website:",
+    "languages": "Languages",
+    "create": "Create",
+    "types": {
+      "page": "Page",
+      "knowledge": "Guide",
+      "news": "News",
+      "faq": "FAQ topic",
+      "legal_policy": "Legal policy",
+      "service": "Service"
+    },
+    "status": {
+      "draft": "Draft",
+      "in_review": "In review",
+      "published": "Published",
+      "archived": "Archived"
+    },
+    "versions": "Versions",
+    "noVersions": "No version in this language yet.",
+    "preview": "Preview",
+    "saveDraft": "Save draft",
+    "saveAsNewVersion": "Save as new draft version",
+    "submit": "Send for review",
+    "publish": "Publish",
+    "return": "Return to draft",
+    "needsOtherReviewer": "Another authorised person must publish a legal policy you wrote.",
+    "legalTitle": "Legal policy",
+    "legalBody": "Use only text approved by your lawyer. Publication requires a second authorised person.",
+    "fields": {
+      "title": "Title",
+      "summary": "Summary",
+      "body": "Body",
+      "bodyHint": "Markdown: ## heading, **bold**, - list, [link](https://...). HTML is not allowed. In FAQ topics each ## heading is a question.",
+      "seoTitle": "Search title (max 70)",
+      "seoDescription": "Search description (max 170)"
+    },
+    "stats": {
+      "inReview": "Versions awaiting review",
+      "published": "Published versions",
+      "newEnquiries": "New enquiries"
+    }
+  }
 }
