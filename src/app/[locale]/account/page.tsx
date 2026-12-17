@@ -3,10 +3,12 @@ import { ActionForm } from "@/components/forms/action-form";
 import { Section, Select } from "@/components/admin/inputs";
 import { Field } from "@/components/ui/field";
 import { db } from "@/db/client";
-import { formatDate } from "@/i18n/format";
+import { formatDate, formatNumber } from "@/i18n/format";
 import { LOCALES, LOCALE_CODES, type Locale } from "@/i18n/locales";
 import { requireUser } from "@/lib/server/session";
 import { getAccount, listSessions } from "@/modules/identity/accounts";
+import { dashboardSummary } from "@/modules/clients/service";
+import { asCurrentUser } from "@/lib/server/db-context";
 import { changePasswordAction, profileAction, revokeSessionAction } from "./actions";
 import { accountErrors } from "./errors";
 
@@ -14,7 +16,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   setRequestLocale(locale);
   const p = await requireUser(locale);
-  const [a, sessions, errors] = await Promise.all([getAccount(db, p.userId), listSessions(db, p.userId), accountErrors()]);
+  const [a, sessions, errors, summary] = await Promise.all([getAccount(db, p.userId), listSessions(db, p.userId), accountErrors(), asCurrentUser((tx) => dashboardSummary(tx, p.userId))]);
   const t = await getTranslations("account");
   return (
     <div className="space-y-8">
@@ -22,6 +24,26 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
         <h1 className="font-[family-name:var(--font-display)] text-3xl">{t("overview.title")}</h1>
         <p className="mt-2 text-sm text-muted">{t("overview.since", { date: formatDate(a.createdAt, locale) })}</p>
       </div>
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          { href: "records", label: t("dash.nationalities"), n: summary.nationalities },
+          { href: "records", label: t("dash.addresses"), n: summary.addresses },
+          { href: "records", label: t("dash.family"), n: summary.dependants },
+          { href: "organisation", label: t("dash.organisations"), n: summary.organisations },
+        ].map((c) => (
+          <li key={c.label}>
+            <a href={`/${locale}/account/${c.href}`} className="block rounded-[var(--radius-md)] border border-line bg-paper p-5 hover:border-gold">
+              <p className="text-sm text-muted">{c.label}</p>
+              <p className="mt-2 font-[family-name:var(--font-display)] text-3xl">{formatNumber(c.n, locale)}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {!summary.hasRecord && (
+        <p className="border-s-2 border-gold bg-gold/5 p-4 text-sm leading-7">
+          {t("dash.start")} <a className="text-gold-deep underline" href={`/${locale}/account/records`}>{t("nav.records")}</a>
+        </p>
+      )}
       {!a.mfaEnabled && (
         <p className="border-s-2 border-gold bg-gold/5 p-4 text-sm leading-7">
           {t("overview.mfaSuggest")} <a className="text-gold-deep underline" href={`/${locale}/account/security`}>{t("nav.security")}</a>
@@ -40,7 +62,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
           </ActionForm>
         </Section>
         <Section title={t("changePw.title")}>
-          <ActionForm action={changePasswordAction} submit={t("changePw.submit")} pendingLabel={t("pending")} errors={errors} doneText={t("changePw.done")}>
+          <ActionForm reset action={changePasswordAction} submit={t("changePw.submit")} pendingLabel={t("pending")} errors={errors} doneText={t("changePw.done")}>
             <input type="hidden" name="locale" value={locale} />
             <Field label={t("changePw.current")} name="current" type="password" autoComplete="current-password" required dir="ltr" />
             <Field label={t("newPassword")} name="password" type="password" autoComplete="new-password" required minLength={12} dir="ltr" hint={t("passwordHint")} />

@@ -26,7 +26,7 @@ export default async function RegisterPage({ params }: { params: Promise<{ local
       {!emailAvailable() ? (
         <Notice tone="warning" title={t("emailOff.title")}>{t("emailOff.body")}</Notice>
       ) : (
-        <ActionForm action={registerAction} submit={t("register.submit")} pendingLabel={t("pending")} errors={await accountErrors()} doneText={t("register.done")}>
+        <ActionForm replace action={registerAction} submit={t("register.submit")} pendingLabel={t("pending")} errors={await accountErrors()} doneText={t("register.done")}>
           <input type="hidden" name="locale" value={locale} />
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label={t("givenName")} name="givenName" autoComplete="given-name" required maxLength={120} />
