@@ -30,3 +30,13 @@ export async function getCountryPublic(db: DbLike, iso: string) {
     .where(and(eq(immigrationRoutes.countryId, c.id), eq(immigrationRoutes.isActive, true), eq(routeVersions.status, "published")));
   return { country: c, authorities: auth, routes };
 }
+
+/** Routes whose current version is published AND verified (outdated ones are left out of the sitemap). */
+export async function listPublishedRoutesForSitemap(db: DbLike) {
+  return db
+    .select({ isoCode: countries.isoCode, slug: immigrationRoutes.slug, verifiedAt: routeVersions.verifiedAt })
+    .from(immigrationRoutes)
+    .innerJoin(countries, eq(countries.id, immigrationRoutes.countryId))
+    .innerJoin(routeVersions, eq(routeVersions.id, immigrationRoutes.currentVersionId))
+    .where(and(eq(immigrationRoutes.isActive, true), eq(routeVersions.status, "published"), eq(routeVersions.verificationStatus, "verified")));
+}

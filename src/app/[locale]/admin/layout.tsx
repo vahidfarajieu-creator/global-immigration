@@ -21,6 +21,7 @@ export default async function AdminLayout({ children, params }: { children: Reac
         <nav className="flex gap-5 text-sm font-medium">
           <a href={`/${locale}/admin`} className="hover:text-gold-deep">{t("dashboard")}</a>
           <a href={`/${locale}/admin/content`} className="hover:text-gold-deep">{t("content")}</a>
+          <a href={`/${locale}/admin/countries`} className="hover:text-gold-deep">{t("countries")}</a>
           <a href={`/${locale}/admin/enquiries`} className="hover:text-gold-deep">{t("enquiries")}</a>
         </nav>
         <form action={logoutAction} className="flex items-center gap-3 text-sm text-muted">

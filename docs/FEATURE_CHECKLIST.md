@@ -47,6 +47,25 @@ Nothing is marked integrated or complete unless it has been run and tested.
 | Rate limits shared across several app instances | | | | ✓ | | Redis store, Phase 13 |
 | Actual page text (about, services, legal policies, FAQs) | | | | | ✓ | written by you / your lawyer and entered in the CMS |
 
+## Phase 3: country and immigration route database
+
+| Feature | I | T | Int | P | B | Evidence |
+|---|---|---|---|---|---|---|
+| Immigration tables readable by everyone, writable only by content/compliance staff (RLS) | ✓ | ✓ | ✓ | | | `drizzle/0003_intelligence_security.sql`, `tests/integration/intelligence.test.ts` |
+| Country profiles per language; editing a verified profile sends it back to review | ✓ | ✓ | ✓ | | | integration test |
+| Country verification and "advice enabled" switch (advice only for verified countries, DB check) | ✓ | ✓ | ✓ | | | integration test |
+| Official authorities (https only, government-domain check per country, verification) | ✓ | ✓ | ✓ | | | `tests/unit/official-domains.test.ts`, integration test |
+| Routes with versioned content (10 sections × 7 languages), requirements, fees, sources | ✓ | ✓ | ✓ | | | integration + `tests/e2e/intel-flow.mjs` |
+| Publishing needs a second person, at least one verified source, every source verified, every fee citing a source (service + DB triggers) | ✓ | ✓ | ✓ | | | integration + E2E steps 4–6 |
+| Published versions frozen, including their requirements, fees and rules (DB trigger); new version copies the old one | ✓ | ✓ | ✓ | | | integration + E2E step 8 |
+| Public route page: content, requirements, fees with source and effective date, sources with check dates, version, disclaimer, JSON-LD citations | ✓ | ✓ | ✓ | | | E2E step 7 |
+| Country page links published routes and shows the verified profile summary | ✓ | ✓ | ✓ | | | E2E step 7 |
+| Sitemap lists verified published routes | ✓ | | ✓ | | | `src/app/sitemap.ts` |
+| Source monitor: fetches official pages, detects changes by hash, marks source and route "needs re-verification", audit entry | ✓ | ✓ | | | | unit-tested with a fake fetcher; `npm run` via `scripts/check-sources.ts` |
+| Source monitor scheduled on the server | | | | | ✓ | needs a cron job and a host that can reach foreign government sites (many are blocked from Iran) |
+| Eligibility rules editor | | | | ✓ | | Phase 5 (eligibility engine) |
+| Actual country and route data | | | | | ✓ | entered by qualified editors and verified by a compliance reviewer; no data is invented |
+
 ## Later phases
 All other spec features are **P (pending)**. External blockers already known:
 

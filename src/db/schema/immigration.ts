@@ -107,7 +107,7 @@ export const routeVersions = pgTable(
     uniqueIndex("route_versions_route_num_uq").on(t.routeId, t.versionNumber),
     check(
       "route_versions_publish_requires_verification",
-      sql`${t.status} <> 'published' OR (${t.verificationStatus} = 'verified' AND ${t.verifiedBy} IS NOT NULL)`,
+      sql`${t.status} NOT IN ('published','superseded') OR (${t.verificationStatus} IN ('verified','outdated') AND ${t.verifiedBy} IS NOT NULL)`,
     ),
     check("route_versions_four_eyes", sql`${t.verifiedBy} IS NULL OR ${t.verifiedBy} <> ${t.createdBy}`),
   ],
