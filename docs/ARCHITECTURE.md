@@ -78,6 +78,11 @@ Each module owns its tables, service functions, validators (zod) and permission 
 - Database triggers decide who may write: only platform staff open cases and assign people; staff assigned to a case can progress it but never move it to another client; status history and document reviews can't be changed; clients can only mark a request fulfilled with their own document on the same case, and can't set review decisions.
 - Soft deletion of a document goes through `app_soft_delete_document()`, because row-level security hides deleted rows from a normal update.
 
+### Professionals (Phase 7)
+- `professionals` and its detail tables have row-level security: the public sees only verified and listed profiles, and only approved countries; evidence and review results are visible to the professional and platform staff only.
+- Triggers (`drizzle/0009_professionals.sql`): professionals cannot change their status, listing, approvals or check results; verifying needs passed identity and licence checks recorded by a reviewer; reviewers can't act on their own profile; the `immigration_professional` role can only be held by a verified professional; case assignment of a professional needs an approved, unexpired country matching the case.
+- Platform admins can no longer verify professionals; that is compliance work.
+
 ## 4. Immigration information integrity
 
 - Country rows hold structure only. Requirements, fees and pathways live in **versioned** `route_versions` with `route_sources` (official URLs, content hash, retrieval date).

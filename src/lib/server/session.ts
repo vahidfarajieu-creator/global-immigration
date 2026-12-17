@@ -36,9 +36,15 @@ export function staffMfaRequired() {
   return process.env.STAFF_MFA_REQUIRED !== "false";
 }
 
-async function enforceStaffMfa(p: SessionPrincipal, locale: string) {
+/** Roles that see other people's files: staff and verified immigration professionals. */
+async function mfaRoles() {
   const { STAFF_ROLES } = await import("@/lib/rbac/roles");
-  if (staffMfaRequired() && !p.mfaEnabled && p.roles.some((r) => STAFF_ROLES.includes(r))) redirect(`/${locale}/account/security?required=1`);
+  return [...STAFF_ROLES, "immigration_professional"];
+}
+
+async function enforceStaffMfa(p: SessionPrincipal, locale: string) {
+  const roles = await mfaRoles();
+  if (staffMfaRequired() && !p.mfaEnabled && p.roles.some((r) => roles.includes(r))) redirect(`/${locale}/account/security?required=1`);
 }
 
 /** For account pages: any signed-in user. */
@@ -82,11 +88,19 @@ export async function requireStaff(locale: string): Promise<SessionPrincipal> {
   return p;
 }
 
-/** For staff server actions: the signed-in user, refused when required two-step sign-in is not set up. */
+/** For staff and professional server actions: the signed-in user, refused when required two-step sign-in is not set up. */
 export async function staffActionPrincipal(): Promise<SessionPrincipal> {
   const p = await currentPrincipal();
   if (!p) throw new Error("unauthenticated");
-  const { STAFF_ROLES } = await import("@/lib/rbac/roles");
-  if (staffMfaRequired() && !p.mfaEnabled && p.roles.some((r) => STAFF_ROLES.includes(r))) throw new Error("mfa_setup_required");
+  const roles = await mfaRoles();
+  if (staffMfaRequired() && !p.mfaEnabled && p.roles.some((r) => roles.includes(r))) throw new Error("mfa_setup_required");
+  return p;
+}
+
+/** Case pages: staff who work cases, and verified professionals (row-level security limits both to what they may see). */
+export async function requireCaseWorker(locale: string): Promise<SessionPrincipal> {
+  const p = await requireUser(locale);
+  if (!can(p.roles, "case:read:any") && !can(p.roles, "case:read:assigned")) redirect(`/${locale}/forbidden`);
+  await enforceStaffMfa(p, locale);
   return p;
 }

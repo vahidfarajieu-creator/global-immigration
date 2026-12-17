@@ -21,7 +21,8 @@
     "contact": "Contact",
     "pricing": "Pricing",
     "login": "Sign in",
-    "account": "Account"
+    "account": "Account",
+    "professionals": "Professionals"
   },
   "home": {
     "eyebrow": "International immigration consultancy",
@@ -250,7 +251,8 @@
     "users": "Users",
     "myAccount": "My account",
     "dataRequests": "Data requests",
-    "cases": "Cases"
+    "cases": "Cases",
+    "professionals": "Professionals"
   },
   "intel": {
     "countries": "Countries",
@@ -422,7 +424,9 @@
       "records": "My records",
       "privacy": "Privacy",
       "cases": "My cases",
-      "documents": "My documents"
+      "documents": "My documents",
+      "professional": "Professional profile",
+      "myClientCases": "My client cases"
     },
     "emailOff": {
       "title": "Email is not connected yet",
@@ -881,7 +885,8 @@
       "reason_required": "Please give a reason.",
       "not_assignable": "That person does not hold a caseworker or professional role.",
       "already_assigned": "That person is already on this case.",
-      "case_closed": "This case is closed."
+      "case_closed": "This case is closed.",
+      "not_verified_for_country": "This professional is not approved for this case's destination country."
     }
   },
   "documents": {
@@ -958,6 +963,158 @@
       "request_closed": "That request is no longer open.",
       "reason_required": "Please say why the document is rejected.",
       "forbidden": "You don't have permission for this."
+    }
+  },
+  "professionals": {
+    "eyebrow": "Verified professionals",
+    "title": "Immigration lawyers and advisers",
+    "lead": "Licensed professionals whose identity and licence our compliance team has checked by hand.",
+    "howVerified": "Each person listed here showed us identity documents and a current licence from an official regulator. They are listed only for the countries we approved them for. You can check any licence on the regulator's own public register.",
+    "filterCountry": "Destination country",
+    "filterLanguage": "Language",
+    "filterSpecialism": "Area",
+    "any": "Any",
+    "search": "Search",
+    "noneYet": "No professionals are listed yet. Verified professionals will appear here once our compliance team has approved them.",
+    "noneMatch": "No verified professional matches these filters.",
+    "verified": "Verified",
+    "verifiedOn": "Verified on {date}",
+    "actsFor": "Approved for",
+    "specialismsTitle": "Areas of work",
+    "qualificationsTitle": "Qualifications",
+    "licencesTitle": "Licences",
+    "languagesTitle": "Languages",
+    "checkRegister": "Check on the official register",
+    "contactCta": "Contact us about working with them",
+    "disclaimer": "Professionals give their own advice and are responsible for it under the rules of their regulator. No outcome of any application is guaranteed.",
+    "specialisms": {
+      "work": "Work",
+      "study": "Study",
+      "family": "Family",
+      "business_investment": "Business and investment",
+      "visitor": "Visit",
+      "permanent_residence": "Permanent residence",
+      "citizenship": "Citizenship",
+      "humanitarian": "Humanitarian",
+      "appeals": "Appeals and refusals",
+      "employer_compliance": "Employer compliance"
+    },
+    "proficiency": {
+      "native": "native",
+      "fluent": "fluent",
+      "professional": "working level"
+    },
+    "joinTitle": "Join as a professional",
+    "joinIntro": "Licensed immigration lawyers and advisers can apply to be listed in our directory and work on client cases. You will add your licences and upload evidence; our compliance team checks everything by hand before anything is published.",
+    "joinButton": "Start my professional profile",
+    "myTitle": "My professional profile",
+    "viewPublic": "View my public profile",
+    "nameMissing": "Your name is missing from your account. It is shown on your public profile, so please contact us to add it.",
+    "status": {
+      "registered": "Not yet submitted",
+      "under_verification": "Being checked",
+      "verified": "Verified",
+      "rejected": "Not approved",
+      "suspended": "Suspended"
+    },
+    "statusHint": {
+      "registered": "Fill in the sections below, then send your profile for checking.",
+      "under_verification": "Our compliance team is checking your evidence. Your licences, countries and evidence can't be changed until they finish.",
+      "verified": "You are verified. Countries approved for you are listed below. Our team decides when your profile appears in the public directory.",
+      "rejected": "Your profile was not approved. See the notes on your evidence, correct what is needed and send it again.",
+      "suspended": "Your profile is suspended and hidden from the directory. Please contact us."
+    },
+    "submitTitle": "Send for checking",
+    "stillMissing": "Before you can send your profile, please add:",
+    "missing": {
+      "bio": "a short description of your work",
+      "name": "your name (contact us)",
+      "registration": "at least one licence",
+      "country": "at least one destination country",
+      "evidence_identity": "identity evidence",
+      "evidence_regulatory_registration": "licence evidence",
+      "profile": "a profile"
+    },
+    "submitHint": "Everything required is in place. Once sent, our compliance team will check it.",
+    "submitButton": "Send for checking",
+    "aboutTitle": "About you",
+    "bioFa": "Description in Persian",
+    "bioEn": "Description in English",
+    "licencesHint": "Your registration with an official regulator, for example a licensed immigration consultant number or a bar membership.",
+    "regulator": "Regulator",
+    "licenceNumber": "Licence number",
+    "licenceCountry": "Country of the regulator",
+    "validToLabel": "Valid until",
+    "registerUrl": "Link to your entry on the regulator's public register",
+    "registerUrlHint": "Must start with https://. We use it to check your licence.",
+    "validTo": "valid until {date}",
+    "add": "Add",
+    "remove": "Remove",
+    "choose": "Choose…",
+    "countriesTitle": "Countries you act for",
+    "countriesHint": "Choose the destination countries your licence allows you to advise on. Our compliance team approves each one; you can only be assigned to cases in approved countries.",
+    "destination": "Destination country",
+    "coveringLicence": "Licence that covers it",
+    "approved": "approved",
+    "awaitingApproval": "waiting for approval",
+    "evidenceTitle": "Evidence",
+    "evidenceHint": "Upload clear copies. Files are virus-checked, encrypted, and only seen by our compliance team.",
+    "checks": {
+      "identity": "Identity (passport or national ID)",
+      "regulatory_registration": "Licence certificate",
+      "qualification": "Qualification",
+      "insurance": "Professional insurance"
+    },
+    "checkResult": {
+      "pending": "waiting for review",
+      "passed": "accepted",
+      "failed": "not accepted",
+      "expired": "expired"
+    },
+    "required": "required",
+    "notUploaded": "Not uploaded yet.",
+    "qualTitle": "Qualification",
+    "institution": "Institution",
+    "qualCountry": "Country",
+    "awardedOn": "Awarded on",
+    "language": "Language",
+    "level": "Level",
+    "queueTitle": "Professional verification",
+    "queueIntro": "Check each professional's identity and licence by hand, approve the countries they may act for, then decide. Nobody can review their own profile.",
+    "filterAll": "All",
+    "queueEmpty": "Nothing waiting.",
+    "listed": "listed",
+    "backToQueue": "← All professionals",
+    "noEvidence": "No evidence uploaded yet.",
+    "reviewNotes": "Notes (required if not accepted)",
+    "checkExpires": "Valid until",
+    "pass": "Accept",
+    "fail": "Not accepted",
+    "checkRegisterHint": "Open the regulator's register and confirm the name and number match before accepting the licence evidence.",
+    "approvedUntil": "Approved until",
+    "approve": "Approve",
+    "withdraw": "Withdraw approval",
+    "profileTitle": "Profile",
+    "decisionTitle": "Decision",
+    "checksFirst": "Accept the identity and licence evidence first.",
+    "decisionNotes": "Notes",
+    "decisionNotesHint": "Required to reject or suspend; the professional is told the reason.",
+    "verify": "Verify",
+    "reject": "Reject",
+    "suspend": "Suspend",
+    "isListed": "Shown in the public directory.",
+    "notListed": "Not shown in the public directory.",
+    "list": "Show in directory",
+    "unlist": "Hide from directory",
+    "errors": {
+      "already_registered": "You already have a professional profile.",
+      "incomplete": "Some required information is still missing.",
+      "invalid_state": "This can't be changed right now.",
+      "duplicate": "That is already on your profile.",
+      "not_found": "Not found.",
+      "self_review": "You can't review your own professional profile.",
+      "verification_incomplete": "Identity and licence evidence must both be accepted first.",
+      "notes_required": "Please write a note explaining the decision."
     }
   }
 }

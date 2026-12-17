@@ -3,6 +3,7 @@ import { id, softDelete, timestamps } from "./_common";
 import { documentRequestStatus, documentStatus, scanStatus } from "./enums";
 import { organisations, users } from "./identity";
 import { cases, clients } from "./clients";
+import { professionals } from "./professionals";
 
 export const documents = pgTable(
   "documents",
@@ -10,6 +11,8 @@ export const documents = pgTable(
     id: id(),
     ownerClientId: uuid("owner_client_id").references(() => clients.id, { onDelete: "restrict" }),
     caseId: uuid("case_id").references(() => cases.id, { onDelete: "set null" }),
+    /** Evidence a professional provides for verification (licence, ID, qualifications). Never on a case. */
+    ownerProfessionalId: uuid("owner_professional_id").references(() => professionals.id, { onDelete: "restrict" }),
     organisationId: uuid("organisation_id").references(() => organisations.id),
     documentType: varchar("document_type", { length: 80 }).notNull(),
     title: text("title").notNull(),
@@ -20,7 +23,7 @@ export const documents = pgTable(
     ...timestamps,
     ...softDelete,
   },
-  (t) => [index("documents_owner_idx").on(t.ownerClientId), index("documents_case_idx").on(t.caseId)],
+  (t) => [index("documents_owner_idx").on(t.ownerClientId), index("documents_case_idx").on(t.caseId), index("documents_professional_idx").on(t.ownerProfessionalId)],
 );
 
 /** Files live in private, server-side-encrypted object storage. Only the object key is stored; downloads use short-lived signed URLs. */

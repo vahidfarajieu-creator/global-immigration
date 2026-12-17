@@ -33,6 +33,7 @@ BASE_URL=http://localhost:3000 EDITOR_PW=... COMPLIANCE_PW=... node tests/e2e/cm
 BASE_URL=http://localhost:3000 EDITOR_PW=... COMPLIANCE_PW=... node tests/e2e/intel-flow.mjs   # creates clearly-labelled test routes: dev/test DB only
 BASE_URL=http://localhost:3000 DEV_MAIL_DIR=/tmp/gi-mail COMPLIANCE_PW=... node tests/e2e/client-records-flow.mjs   # STAFF_MFA_REQUIRED=false
 BASE_URL=http://localhost:3000 ADMIN_EMAIL=... ADMIN_PW=... CW_EMAIL=... CW_PW=... node tests/e2e/cases-documents-flow.mjs   # server needs LOCAL_STORAGE_DIR, DEV_SKIP_VIRUS_SCAN=true, DEV_MAIL_DIR; a platform admin and a caseworker
+BASE_URL=http://localhost:3000 COMPLIANCE_EMAIL=... COMPLIANCE_PW=... ADMIN_EMAIL=... ADMIN_PW=... node tests/e2e/professionals-flow.mjs   # same server settings as cases-documents-flow
 BASE_URL=http://localhost:3000 DEV_MAIL_DIR=/tmp/gi-mail ADMIN_PW=... node tests/e2e/accounts-flow.mjs   # server needs DEV_MAIL_DIR and STAFF_MFA_REQUIRED=true; platform admin admin-e2e@example.test
 ```
 `cms-flow` needs a freshly seeded database (it checks the About page before it is published). The first three need STAFF_MFA_REQUIRED=false on a dev server and staff users `editor@example.test` (content_editor) and `compliance@example.test` (compliance_admin, platform_admin).

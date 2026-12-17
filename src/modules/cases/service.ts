@@ -16,7 +16,7 @@ import type { DbLike } from "@/modules/identity/types";
  * write (platform staff, or staff assigned to the case). The checks here are the first line, with clearer errors.
  */
 export class CaseError extends Error {
-  constructor(public code: "not_found" | "client_not_found" | "country_not_found" | "route_mismatch" | "invalid_transition" | "reason_required" | "not_assignable" | "already_assigned" | "case_closed") {
+  constructor(public code: "not_found" | "client_not_found" | "country_not_found" | "route_mismatch" | "invalid_transition" | "reason_required" | "not_assignable" | "already_assigned" | "case_closed" | "not_verified_for_country") {
     super(code);
   }
 }
@@ -134,7 +134,13 @@ export async function assignCase(db: DbLike, actor: Actor, caseId: string, userI
   if (!r) throw new CaseError("not_assignable");
   const [existing] = await db.select({ id: caseAssignments.id }).from(caseAssignments).where(and(eq(caseAssignments.caseId, caseId), eq(caseAssignments.userId, userId), isNull(caseAssignments.endedAt)));
   if (existing) throw new CaseError("already_assigned");
-  await db.insert(caseAssignments).values({ caseId, userId, assignmentRole: r.key, assignedBy: actor.userId });
+  try {
+    await db.insert(caseAssignments).values({ caseId, userId, assignmentRole: r.key, assignedBy: actor.userId });
+  } catch (e) {
+    // Professionals must be verified for the case's destination country (database rule).
+    if (/professional_not_verified_for_country/.test(`${(e as Error).message} ${(e as { cause?: Error }).cause?.message ?? ""}`)) throw new CaseError("not_verified_for_country");
+    throw e;
+  }
   await writeAudit(db, { actorId: actor.userId, action: "case.assign", entityType: "case", entityId: caseId, after: { userId, role: r.key } });
 }
 

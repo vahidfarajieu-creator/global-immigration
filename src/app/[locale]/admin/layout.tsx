@@ -14,17 +14,20 @@ export default async function AdminLayout({ children, params }: { children: Reac
   const { locale } = await params;
   const p = await currentPrincipal();
   if (!p) redirect(`/${locale}/login`);
-  if (!p.roles.some((r) => STAFF_ROLES.includes(r))) redirect(`/${locale}/forbidden`);
+  const staff = p.roles.some((r) => STAFF_ROLES.includes(r));
+  // Verified professionals use the case pages here; every other page checks staff access itself.
+  if (!staff && !p.roles.includes("immigration_professional")) redirect(`/${locale}/forbidden`);
   const t = await getTranslations("admin");
   return (
     <div className="mx-auto max-w-7xl px-5 py-10 md:px-8">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
         <nav className="flex flex-wrap gap-5 text-sm font-medium">
-          <a href={`/${locale}/admin`} className="hover:text-gold-deep">{t("dashboard")}</a>
+          {staff && <a href={`/${locale}/admin`} className="hover:text-gold-deep">{t("dashboard")}</a>}
           {(can(p.roles, "case:read:any") || can(p.roles, "case:read:assigned")) && <a href={`/${locale}/admin/cases`} className="hover:text-gold-deep">{t("cases")}</a>}
-          <a href={`/${locale}/admin/content`} className="hover:text-gold-deep">{t("content")}</a>
-          <a href={`/${locale}/admin/countries`} className="hover:text-gold-deep">{t("countries")}</a>
-          <a href={`/${locale}/admin/enquiries`} className="hover:text-gold-deep">{t("enquiries")}</a>
+          {staff && <a href={`/${locale}/admin/content`} className="hover:text-gold-deep">{t("content")}</a>}
+          {staff && <a href={`/${locale}/admin/countries`} className="hover:text-gold-deep">{t("countries")}</a>}
+          {staff && <a href={`/${locale}/admin/enquiries`} className="hover:text-gold-deep">{t("enquiries")}</a>}
+          {can(p.roles, "professional:verify") && <a href={`/${locale}/admin/professionals`} className="hover:text-gold-deep">{t("professionals")}</a>}
           {can(p.roles, "org:verify") && <a href={`/${locale}/admin/organisations`} className="hover:text-gold-deep">{t("organisations")}</a>}
           {can(p.roles, "data_request:handle") && <a href={`/${locale}/admin/data-requests`} className="hover:text-gold-deep">{t("dataRequests")}</a>}
           {can(p.roles, "user:manage") && <a href={`/${locale}/admin/users`} className="hover:text-gold-deep">{t("users")}</a>}
