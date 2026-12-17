@@ -1,3 +1,6 @@
+import { hasLocale } from "next-intl";
+import { routing } from "@/i18n/routing";
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Card, Eyebrow, GoldRule, Heading } from "@/components/ui/card";
@@ -25,6 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 
 export default async function HomePage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
+  // Layout and page render in parallel, so the page must reject unknown locales itself (e.g. /favicon.ico).
+  if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("home");
   const tv = await getTranslations("verification");

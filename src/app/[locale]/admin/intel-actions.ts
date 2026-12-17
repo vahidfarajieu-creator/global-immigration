@@ -5,7 +5,7 @@ import { ZodError } from "zod";
 import * as intel from "@/modules/intelligence/service";
 import { ForbiddenError } from "@/lib/rbac/permissions";
 import { asCurrentUser } from "@/lib/server/db-context";
-import { currentPrincipal } from "@/lib/server/session";
+import { staffActionPrincipal } from "@/lib/server/session";
 import { LOCALE_CODES } from "@/i18n/locales";
 import { ROUTE_SECTIONS } from "@/modules/intelligence/route-content";
 
@@ -18,8 +18,7 @@ const localised = (f: FormData, prefix: string) =>
  * so the page can show a translated message; unexpected errors still surface as 500s.
  */
 async function run(form: FormData, op: (tx: Parameters<Parameters<typeof asCurrentUser>[0]>[0], actor: intel.Actor) => Promise<unknown>) {
-  const p = await currentPrincipal();
-  if (!p) throw new Error("unauthenticated");
+  const p = await staffActionPrincipal();
   const back = s(form, "back").startsWith("/") ? s(form, "back").split("?")[0]! : "/";
   let error: string | null = null;
   try {
@@ -50,8 +49,7 @@ export async function verifyAuthorityAction(f: FormData) {
   await run(f, (tx, a) => intel.verifyAuthority(tx, a, s(f, "id"), s(f, "decision") as "verified"));
 }
 export async function createRouteAction(f: FormData) {
-  const p = await currentPrincipal();
-  if (!p) throw new Error("unauthenticated");
+  const p = await staffActionPrincipal();
   const back = s(f, "back").split("?")[0]!;
   let routeId: string;
   try {

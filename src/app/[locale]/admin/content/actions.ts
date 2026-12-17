@@ -3,11 +3,10 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import * as cms from "@/modules/content/service";
 import { asCurrentUser } from "@/lib/server/db-context";
-import { currentPrincipal } from "@/lib/server/session";
+import { staffActionPrincipal } from "@/lib/server/session";
 
 async function actor(): Promise<cms.Actor> {
-  const p = await currentPrincipal();
-  if (!p) throw new Error("unauthenticated");
+  const p = await staffActionPrincipal();
   return { userId: p.userId, roles: p.roles };
 }
 

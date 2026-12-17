@@ -66,6 +66,30 @@ Nothing is marked integrated or complete unless it has been run and tested.
 | Eligibility rules editor | | | | ✓ | | Phase 5 (eligibility engine) |
 | Actual country and route data | | | | | ✓ | entered by qualified editors and verified by a compliance reviewer; no data is invented |
 
+## Phase 4: accounts, organisations and permissions
+
+| Feature | I | T | Int | P | B | Evidence |
+|---|---|---|---|---|---|---|
+| Client sign-up with privacy consent record, no account enumeration (same answer for existing emails; owner is emailed instead) | ✓ | ✓ | ✓ | | | `tests/integration/accounts.test.ts`, `tests/e2e/accounts-flow.mjs` steps 1–2 |
+| Email confirmation with single-use, hashed, expiring tokens (24 h); link opens a confirm button so mail scanners can't use it | ✓ | ✓ | ✓ | | | integration + E2E step 3 |
+| Password reset (60 min token, single use, signs out every session, clears lockout) | ✓ | ✓ | ✓ | | | integration + E2E step 4 |
+| Password change (needs current password, signs out other devices); password rules (12+ characters, not the email name) | ✓ | ✓ | ✓ | | | integration |
+| Active sessions list with sign-out per device | ✓ | ✓ | ✓ | | | integration |
+| Two-step sign-in with authenticator apps (RFC 6238 TOTP, no SMS or internet needed), secret encrypted with AES-256-GCM, codes usable once, QR drawn on our server | ✓ | ✓ | ✓ | | | `tests/unit/crypto.test.ts` (RFC test vectors), integration, E2E step 5 |
+| 10 single-use recovery codes (stored hashed), regenerate with password | ✓ | ✓ | ✓ | | | integration + E2E step 5 |
+| Two-step sign-in required for all staff (`STAFF_MFA_REQUIRED`, on by default); enforced on staff pages and staff actions | ✓ | ✓ | ✓ | | | E2E step 7 |
+| Organisation registration (employer, law firm), verification by staff; the registrant can't verify their own | ✓ | ✓ | ✓ | | | integration + E2E steps 6, 8 |
+| Verified employer: owner gets `employer_admin` scoped to that organisation; suspension removes it. Database refuses org-scoped roles for unverified organisations | ✓ | ✓ | ✓ | | | integration |
+| Staff and role management: search users, grant/remove staff roles, suspend/reactivate; nobody changes their own access; only a super admin handles super/platform admin roles; last super admin can't be removed | ✓ | ✓ | ✓ | | | integration + E2E step 9 |
+| The same role rules enforced by a database trigger, so a bug in the app can't bypass them | ✓ | ✓ | ✓ | | | integration ("database refuses self-promotion…") |
+| Removing a role or suspending a user signs them out everywhere | ✓ | ✓ | ✓ | | | integration |
+| Every account and role event written to the audit log | ✓ | ✓ | ✓ | | | integration |
+| Email sending through any SMTP server (nodemailer); delivery log without message bodies | ✓ | | | | ✓ | needs `SMTP_URL`. Until then sign-up and password reset show "email not connected yet" in production; development writes emails to `DEV_MAIL_DIR` |
+| Phone number verification and SMS codes | | | | | ✓ | needs Kavenegar or SMS.ir account |
+| Inviting HR staff and employees to an organisation; employee consent screen | | | | ✓ | | Phase 7 (employer portal) |
+| Professional sign-up and licence verification | | | | ✓ | | Phase 6 (marketplace) |
+| Rate limits shared across several app instances | | | | ✓ | | in-memory today; Redis store in Phase 13 |
+
 ## Later phases
 All other spec features are **P (pending)**. External blockers already known:
 

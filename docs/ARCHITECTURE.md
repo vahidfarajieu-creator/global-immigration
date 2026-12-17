@@ -69,6 +69,11 @@ Each module owns its tables, service functions, validators (zod) and permission 
 7. **Sessions**: opaque random token in `HttpOnly; Secure; SameSite=Lax` cookie, SHA-256 stored server-side, rotation on privilege change, MFA required for all staff roles.
 8. **Headers**: strict CSP (`'self'` only), HSTS, frame-deny, nosniff (see `next.config.ts`).
 
+### Accounts and access (Phase 4)
+- Passwords: argon2id. Session, email and reset tokens: 256-bit random, only SHA-256 hashes stored. Recovery codes: hashed.
+- Two-step sign-in uses authenticator-app codes (TOTP), because SMS delivery is unreliable and costly and works without any foreign service. Secrets are encrypted with AES-256-GCM (`FIELD_ENCRYPTION_KEY`). A session only counts as signed in after the code is entered; staff must have it turned on.
+- Identity tables (`users`, `sessions`, `user_roles`, `organisations`) have no row-level security, because sign-in has to read them before anyone is known. They are only reached through server code. Role changes are additionally checked by a database trigger (`guard_user_roles`): no self-changes, only super admins handle top-level roles, employer roles only for verified organisations, and anonymous requests may only add the `client` role.
+
 ## 4. Immigration information integrity
 
 - Country rows hold structure only. Requirements, fees and pathways live in **versioned** `route_versions` with `route_sources` (official URLs, content hash, retrieval date).

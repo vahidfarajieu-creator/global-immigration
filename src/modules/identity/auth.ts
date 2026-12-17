@@ -9,7 +9,7 @@ export const SESSION_TTL_HOURS = 12;
 export const MAX_FAILED_LOGINS = 5;
 export const LOCKOUT_MINUTES = 15;
 
-export type AuthFailure = "invalid_credentials" | "locked" | "inactive";
+export type AuthFailure = "invalid_credentials" | "locked" | "inactive" | "unverified";
 export type AuthResult = { ok: true; userId: string } | { ok: false; reason: AuthFailure };
 
 /**
@@ -36,6 +36,7 @@ export async function authenticate(db: DbLike, email: string, password: string, 
       .where(eq(users.id, user.id));
     return { ok: false, reason: failures >= MAX_FAILED_LOGINS ? "locked" : "invalid_credentials" };
   }
+  if (user.status === "pending_verification") return { ok: false, reason: "unverified" };
   if (user.status !== "active") return { ok: false, reason: "inactive" };
   await db.update(users).set({ failedLoginCount: 0, lockedUntil: null, lastLoginAt: now }).where(eq(users.id, user.id));
   return { ok: true, userId: user.id };
@@ -61,12 +62,13 @@ export interface SessionPrincipal {
   email: string;
   roles: RoleKey[];
   mfaPassed: boolean;
+  mfaEnabled: boolean;
 }
 
 export async function resolveSession(db: DbLike, token: string | undefined | null, now = new Date()): Promise<SessionPrincipal | null> {
   if (!token || token.length > 200) return null;
   const [row] = await db
-    .select({ sessionId: sessions.id, userId: users.id, email: users.email, status: users.status, mfaPassed: sessions.mfaPassed })
+    .select({ sessionId: sessions.id, userId: users.id, email: users.email, status: users.status, mfaPassed: sessions.mfaPassed, mfaEnabled: users.mfaEnabled })
     .from(sessions)
     .innerJoin(users, eq(users.id, sessions.userId))
     .where(and(eq(sessions.tokenHash, sha256Hex(token)), isNull(sessions.revokedAt), gt(sessions.expiresAt, now), isNull(users.deletedAt)))
@@ -79,6 +81,7 @@ export async function resolveSession(db: DbLike, token: string | undefined | nul
     email: row.email,
     roles: [...new Set(roleRows.map((r) => r.key).filter(isRoleKey))],
     mfaPassed: row.mfaPassed,
+    mfaEnabled: row.mfaEnabled,
   };
 }
 

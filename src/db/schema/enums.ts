@@ -145,3 +145,5 @@ export const dataRequestStatus = pgEnum("data_request_status", ["received", "ide
 export const incidentSeverity = pgEnum("incident_severity", ["low", "medium", "high", "critical"]);
 export const incidentStatus = pgEnum("incident_status", ["open", "contained", "resolved", "closed"]);
 export const appointmentStatus = pgEnum("appointment_status", ["requested", "confirmed", "completed", "cancelled", "no_show"]);
+
+export const authTokenPurpose = pgEnum("auth_token_purpose", ["email_verify", "password_reset"]);
