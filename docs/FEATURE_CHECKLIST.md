@@ -108,6 +108,27 @@ Nothing is marked integrated or complete unless it has been run and tested.
 | Email to the person when their request is answered | | | | | ✓ | needs SMTP |
 | Phone number on the profile | | | | ✓ | | with SMS verification (needs SMS provider) |
 
+## Phase 6: cases and documents
+
+| Feature | I | T | Int | P | B | Evidence |
+|---|---|---|---|---|---|---|
+| Staff open a case for a registered client (readable reference GI-YYYY-XXXXXX, destination, optional route, priority); only case managers can, enforced in the database too | ✓ | ✓ | ✓ | | | `tests/integration/cases-documents.test.ts`, `tests/e2e/cases-documents-flow.mjs` step 1 |
+| Assign caseworkers or immigration professionals; they see only cases they are actively assigned to; ending an assignment removes access | ✓ | ✓ | ✓ | | | integration + E2E steps 1–2 |
+| Case stages with allowed moves only (11 stages, hold and close need a reason); history can't be edited or deleted | ✓ | ✓ | ✓ | | | integration + E2E step 2 |
+| Tasks (optionally shown to the client), deadlines (statutory flag, overdue highlighted), internal notes and messages to the client | ✓ | ✓ | ✓ | | | integration + E2E steps 2–3 |
+| Internal notes and hidden tasks never reach the client, also when the service is bypassed (row-level security) | ✓ | ✓ | ✓ | | | integration + E2E step 3 |
+| Client case pages: stage, what is needed, next steps, dates, messages, history, with a "no outcome is guaranteed" note | ✓ | ✓ | ✓ | | | E2E steps 3, 5, 7 |
+| Document requests from staff; client uploads against a request; rejection with a reason reopens it; new file versions; acceptance locks the document | ✓ | ✓ | ✓ | | | integration + E2E steps 3–5 |
+| Upload checks: real file type from content (PDF, JPG, PNG), 20 MB limit, safe file names | ✓ | ✓ | ✓ | | | `tests/unit/files.test.ts`, integration, E2E step 3 |
+| Files encrypted before storage (AES-256-GCM, bound to the storage path); nothing stored if the record can't be written | ✓ | ✓ | ✓ | | | unit + integration |
+| Virus scanning with ClamAV before storing; infected files refused; scanner errors never count as clean | ✓ | ✓ | | | ✓ | unit tests against a fake scanner; needs ClamAV on the server |
+| S3-compatible storage (MinIO, ArvanCloud and similar) | ✓ | | | | ✓ | needs a bucket and keys; development uses a local folder |
+| Downloads only for people allowed to see the document, always as an attachment in a sandbox, every attempt logged (allowed or refused) | ✓ | ✓ | ✓ | | | integration + E2E step 6 |
+| Without storage or scanner the upload form says so honestly; in development files can be stored unscanned and are marked "not scanned" | ✓ | ✓ | ✓ | | | integration |
+| Email or SMS to the client when a document is requested or a stage changes | | | | | ✓ | needs SMTP / SMS provider |
+| Professional portal (professionals who are not staff) | | | | ✓ | | Phase 8 |
+| Employer view of sponsored employees' cases | | | | ✓ | | Phase 7 |
+
 ## Later phases
 All other spec features are **P (pending)**. External blockers already known:
 
@@ -116,7 +137,7 @@ All other spec features are **P (pending)**. External blockers already known:
 | Online payments | Zarinpal merchant ID (and a lawful route for foreign-currency payments) |
 | AI assistants | Reachable OpenAI-compatible model endpoint |
 | Email / SMS / MFA by SMS | SMTP relay, Kavenegar or SMS.ir account |
-| Document storage, malware scan | MinIO/S3-compatible bucket, ClamAV on the server |
+| Document storage, malware scan (built; waiting for setup) | MinIO/S3-compatible bucket, ClamAV on the server |
 | Country legal content | Qualified editors + compliance reviewer |
 | Regulated advice per destination | Compliance confirmation of professional coverage and legality |
 | Legal policies | Approved texts from your lawyer |

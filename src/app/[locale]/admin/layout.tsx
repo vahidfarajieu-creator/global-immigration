@@ -21,6 +21,7 @@ export default async function AdminLayout({ children, params }: { children: Reac
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
         <nav className="flex flex-wrap gap-5 text-sm font-medium">
           <a href={`/${locale}/admin`} className="hover:text-gold-deep">{t("dashboard")}</a>
+          {(can(p.roles, "case:read:any") || can(p.roles, "case:read:assigned")) && <a href={`/${locale}/admin/cases`} className="hover:text-gold-deep">{t("cases")}</a>}
           <a href={`/${locale}/admin/content`} className="hover:text-gold-deep">{t("content")}</a>
           <a href={`/${locale}/admin/countries`} className="hover:text-gold-deep">{t("countries")}</a>
           <a href={`/${locale}/admin/enquiries`} className="hover:text-gold-deep">{t("enquiries")}</a>

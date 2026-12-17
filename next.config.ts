@@ -17,8 +17,14 @@ const securityHeaders = [
 const config: NextConfig = {
   output: "standalone", // self-hosted Node server / Docker on the Iranian host
   poweredByHeader: false,
+  // Document uploads go through server actions; 20 MB files plus form overhead.
+  experimental: { serverActions: { bodySizeLimit: "21mb" } },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Document downloads: never rendered as a page, so the browser gets a fully sandboxed policy.
+      { source: "/:locale/files/:id", headers: [{ key: "Content-Security-Policy", value: "sandbox; default-src 'none'" }] },
+    ];
   },
 };
 
