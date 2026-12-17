@@ -90,6 +90,24 @@ Nothing is marked integrated or complete unless it has been run and tested.
 | Professional sign-up and licence verification | | | | ✓ | | Phase 6 (marketplace) |
 | Rate limits shared across several app instances | | | | ✓ | | in-memory today; Redis store in Phase 13 |
 
+## Phase 5: client dashboard and records
+
+| Feature | I | T | Int | P | B | Evidence |
+|---|---|---|---|---|---|---|
+| Client dashboard with live counts (nationalities, addresses, family members, organisations) | ✓ | ✓ | ✓ | | | `tests/e2e/client-records-flow.mjs` step 1 |
+| Personal details: date of birth, country of residence, marital status, occupation | ✓ | ✓ | ✓ | | | `tests/integration/client-records.test.ts`, E2E |
+| Nationalities with passport number encrypted (AES-256-GCM) and only shown masked; one main nationality | ✓ | ✓ | ✓ | | | integration + E2E |
+| Addresses (home, postal, previous) and family members, add and remove | ✓ | ✓ | ✓ | | | integration + E2E |
+| Row-level security: a client sees and changes only their own records, also when the service is bypassed | ✓ | ✓ | ✓ | | | integration |
+| Clients can't link themselves to an employer or edit staff notes (database trigger) | ✓ | ✓ | ✓ | | | integration |
+| Optional consents (marketing, AI processing): give and withdraw with full history; consent records can't be deleted or rewritten (database trigger) | ✓ | ✓ | ✓ | | | integration + E2E step 2 |
+| Data download (JSON) of everything held about the person, without security secrets; recorded as a completed request | ✓ | ✓ | ✓ | | | integration + E2E step 3 |
+| Data requests (erasure, correction, restriction, objection, access) with a 30-day due date; one open request per type; people can't change their own requests (database trigger) | ✓ | ✓ | ✓ | | | integration + E2E step 4 |
+| Compliance queue: identity check, in progress, complete or decline with a written note, overdue highlighted; nobody handles their own request | ✓ | ✓ | ✓ | | | integration + E2E step 5 |
+| Erasure: refused under a legal hold or while a case is open; deletes personal details, closes the account, keeps cases, invoices and audit log | ✓ | ✓ | ✓ | | | integration + E2E steps 5–6 |
+| Email to the person when their request is answered | | | | | ✓ | needs SMTP |
+| Phone number on the profile | | | | ✓ | | with SMS verification (needs SMS provider) |
+
 ## Later phases
 All other spec features are **P (pending)**. External blockers already known:
 

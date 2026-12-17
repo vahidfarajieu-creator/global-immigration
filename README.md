@@ -31,9 +31,10 @@ TEST_DATABASE_URL=postgres://gi_app:devapp@localhost:5432/gi_test npm test   # +
 npm run build && node .next/standalone/server.js   # or: npx next start
 BASE_URL=http://localhost:3000 EDITOR_PW=... COMPLIANCE_PW=... node tests/e2e/cms-flow.mjs
 BASE_URL=http://localhost:3000 EDITOR_PW=... COMPLIANCE_PW=... node tests/e2e/intel-flow.mjs   # creates clearly-labelled test routes: dev/test DB only
+BASE_URL=http://localhost:3000 DEV_MAIL_DIR=/tmp/gi-mail COMPLIANCE_PW=... node tests/e2e/client-records-flow.mjs   # STAFF_MFA_REQUIRED=false
 BASE_URL=http://localhost:3000 DEV_MAIL_DIR=/tmp/gi-mail ADMIN_PW=... node tests/e2e/accounts-flow.mjs   # server needs DEV_MAIL_DIR and STAFF_MFA_REQUIRED=true; platform admin admin-e2e@example.test
 ```
-The first two need STAFF_MFA_REQUIRED=false on a dev server and staff users `editor@example.test` (content_editor) and `compliance@example.test` (compliance_admin, platform_admin).
+`cms-flow` needs a freshly seeded database (it checks the About page before it is published). The first three need STAFF_MFA_REQUIRED=false on a dev server and staff users `editor@example.test` (content_editor) and `compliance@example.test` (compliance_admin, platform_admin).
 
 ## Structure
 ```

@@ -248,7 +248,8 @@
     "countries": "Countries",
     "organisations": "Organisations",
     "users": "Users",
-    "myAccount": "My account"
+    "myAccount": "My account",
+    "dataRequests": "Data requests"
   },
   "intel": {
     "countries": "Countries",
@@ -416,7 +417,9 @@
       "overview": "My account",
       "security": "Security",
       "organisation": "Organisation",
-      "admin": "Staff area"
+      "admin": "Staff area",
+      "records": "My records",
+      "privacy": "Privacy"
     },
     "emailOff": {
       "title": "Email is not connected yet",
@@ -553,7 +556,14 @@
       "submit": "Change password",
       "done": "Password changed. You were signed out on your other devices."
     },
-    "password": "Password"
+    "password": "Password",
+    "dash": {
+      "nationalities": "Nationalities",
+      "addresses": "Addresses",
+      "family": "Family members",
+      "organisations": "Organisations",
+      "start": "Start by adding your details:"
+    }
   },
   "emails": {
     "verify": {
@@ -618,5 +628,138 @@
     "finance_manager": "Finance manager",
     "employer_admin": "Employer admin",
     "client": "Client"
+  },
+  "records": {
+    "title": "My records",
+    "intro": "These details help your adviser prepare your case. Only you and the staff working on your case can see them. Passport numbers are stored encrypted.",
+    "personal": "Personal details",
+    "dateOfBirth": "Date of birth",
+    "residence": "Country of residence",
+    "marital": "Marital status",
+    "occupation": "Occupation",
+    "choose": "Choose…",
+    "nationalities": "Nationalities and passports",
+    "primary": "Main",
+    "passport": "Passport",
+    "expires": "expires",
+    "country": "Country",
+    "acquiredBy": "How you got this nationality",
+    "passportNumber": "Passport number (optional)",
+    "passportHint": "Letters and numbers only. Stored encrypted; only the last 3 characters are shown.",
+    "passportExpiry": "Passport expiry date",
+    "primaryLabel": "This is my main nationality",
+    "add": "Add",
+    "remove": "Remove",
+    "addresses": "Addresses",
+    "addressType": "Type",
+    "line1": "Address",
+    "line2": "Address line 2",
+    "city": "City",
+    "region": "Province or state",
+    "postalCode": "Postal code",
+    "from": "From",
+    "to": "Until",
+    "family": "Family members",
+    "familyHint": "Add the people who may move with you, such as your spouse and children.",
+    "relationshipLabel": "Relationship",
+    "nationality": "Nationality",
+    "maritalStatus": {
+      "single": "Single",
+      "married": "Married",
+      "civil_partnership": "Civil partnership",
+      "divorced": "Divorced",
+      "widowed": "Widowed",
+      "separated": "Separated"
+    },
+    "acquired": {
+      "birth": "By birth",
+      "descent": "By descent",
+      "naturalisation": "By naturalisation",
+      "marriage": "By marriage",
+      "other": "Other"
+    },
+    "addressKind": {
+      "residential": "Home",
+      "postal": "Postal",
+      "previous": "Previous"
+    },
+    "relationship": {
+      "spouse": "Spouse",
+      "partner": "Partner",
+      "child": "Child",
+      "parent": "Parent",
+      "sibling": "Brother or sister",
+      "other": "Other"
+    },
+    "errors": {
+      "duplicate": "You have already added this nationality."
+    }
+  },
+  "privacy": {
+    "title": "Privacy and my data",
+    "intro": "See what you have agreed to, change your choices, download your data or ask us to correct or delete it.",
+    "consents": "Your choices",
+    "required": "Needed to have an account",
+    "readPolicy": "Read the policy",
+    "given": "Given on {date}",
+    "notGiven": "Not given",
+    "give": "Allow",
+    "withdraw": "Withdraw",
+    "types": {
+      "privacy": "Privacy policy",
+      "marketing": "News and offers by email",
+      "ai_processing": "Use of AI assistants on my information"
+    },
+    "descriptions": {
+      "marketing": "Occasional emails about new services. You can withdraw at any time.",
+      "ai_processing": "Lets our AI assistants read your records to help prepare your case. Staff always review their output."
+    },
+    "exportTitle": "Download my data",
+    "exportBody": "Get a copy of everything we hold about you, in a file you can open or move to another service. It includes your passport numbers, so keep it safe.",
+    "exportButton": "Download (JSON file)",
+    "requestTitle": "Ask us about your data",
+    "requestBody": "We answer within {days} days. We may first check that the request really comes from you.",
+    "requestType": "What would you like?",
+    "details": "Details",
+    "detailsHint": "Needed for corrections, objections and restrictions: tell us what and why.",
+    "requestSubmit": "Send request",
+    "requestDone": "Your request was received. We will answer within {days} days.",
+    "requestTypes": {
+      "erasure": "Delete my account and data",
+      "rectification": "Correct my data",
+      "restriction": "Limit how my data is used",
+      "objection": "Object to how my data is used",
+      "access": "Tell me what you hold and why",
+      "portability": "Data download"
+    },
+    "history": "My requests",
+    "dueBy": "answer by {date}",
+    "status": {
+      "received": "Received",
+      "identity_check": "Checking identity",
+      "in_progress": "In progress",
+      "completed": "Completed",
+      "rejected": "Declined"
+    },
+    "queue": "Data requests",
+    "queueHint": "Requests from people about their data. Answer each one by its due date. Check identity before acting, and write down what you did.",
+    "showAll": "Show all",
+    "showOpen": "Show open only",
+    "noRequests": "No requests.",
+    "startIdentity": "Check identity",
+    "startWork": "Start work",
+    "outcomeNote": "What was done, or why it is declined",
+    "complete": "Mark completed",
+    "reject": "Decline",
+    "eraseWarning": "Deletes this person's personal details and closes the account for good. Cases, invoices and the audit log are kept as the law requires. This cannot be undone.",
+    "eraseConfirm": "I checked the person's identity",
+    "erase": "Delete personal data",
+    "errors": {
+      "already_open": "You already have an open request of this kind.",
+      "reason_required": "Please add details.",
+      "legal_hold": "A legal hold applies to this person. Their data can't be deleted until it is released.",
+      "open_cases": "This person has a case that isn't closed yet. Close it first.",
+      "self_handling": "You can't handle your own request."
+    }
   }
 }

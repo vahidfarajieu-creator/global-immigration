@@ -19,7 +19,7 @@ export default async function ForgotPasswordPage({ params }: { params: Promise<{
       {!emailAvailable() ? (
         <Notice tone="warning" title={t("emailOff.title")}>{t("emailOff.body")}</Notice>
       ) : (
-        <ActionForm action={forgotPasswordAction} submit={t("forgot.submit")} pendingLabel={t("pending")} errors={await accountErrors()} doneText={t("forgot.done")}>
+        <ActionForm replace action={forgotPasswordAction} submit={t("forgot.submit")} pendingLabel={t("pending")} errors={await accountErrors()} doneText={t("forgot.done")}>
           <input type="hidden" name="locale" value={locale} />
           <Field label={t("email")} name="email" type="email" autoComplete="email" required dir="ltr" />
         </ActionForm>

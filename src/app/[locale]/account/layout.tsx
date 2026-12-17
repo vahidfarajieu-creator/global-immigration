@@ -16,6 +16,8 @@ export default async function AccountLayout({ children, params }: { children: Re
   const t = await getTranslations("account");
   const links = [
     { href: `/${locale}/account`, label: t("nav.overview") },
+    { href: `/${locale}/account/records`, label: t("nav.records") },
+    { href: `/${locale}/account/privacy`, label: t("nav.privacy") },
     { href: `/${locale}/account/security`, label: t("nav.security") },
     { href: `/${locale}/account/organisation`, label: t("nav.organisation") },
     ...(p.roles.some((r) => STAFF_ROLES.includes(r)) ? [{ href: `/${locale}/admin`, label: t("nav.admin") }] : []),
