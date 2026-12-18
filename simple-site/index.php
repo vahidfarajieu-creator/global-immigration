@@ -11,7 +11,7 @@ page_head('', 'index.php', 'مشاورهٔ بین‌المللی مهاجرت: �
       <a class="btn btn-line" href="destinations.php">کشورها و شرایط</a>
     </div>
    </div>
-   <img class="hero-logo" src="assets/logo-400.png" alt="لوگوی <?= e($C['brand']) ?>" width="382" height="400">
+   <img class="hero-logo" src="assets/poster-600.jpg" alt="لوگوی <?= e($C['brand']) ?>" width="600" height="900">
   </div>
 </div>
 
