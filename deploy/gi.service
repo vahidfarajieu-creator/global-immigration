@@ -1,0 +1,26 @@
+[Unit]
+Description=GLOBAL IMMIGRATION website
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+User=gi
+Group=gi
+WorkingDirectory=/opt/gi/current
+EnvironmentFile=/etc/gi/gi.env
+ExecStart=/opt/gi/current/node/bin/node server.js
+Restart=always
+RestartSec=3
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/gi /opt/gi
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
