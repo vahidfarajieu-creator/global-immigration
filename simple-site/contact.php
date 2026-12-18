@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 page_head('تماس با ما', 'contact.php', 'راه‌های تماس با ' . $C['brand'] . '.'); ?>
 <div class="page-head"><div class="wrap">
   <h1>تماس با ما</h1>
-  <p>پرسش یا پیامی دارید؟ از فرم زیر یا راه‌های تماس استفاده کنید. برای گرفتن وقت مشاوره، <a href="appointment.php" style="color:var(--gold-light)">فرم درخواست وقت</a> را پر کنید.</p>
+  <p>پرسش یا پیامی دارید؟ از فرم زیر یا راه‌های تماس استفاده کنید. برای گرفتن وقت مشاوره، <a href="appointment.php" style="color:var(--green)">فرم درخواست وقت</a> را پر کنید.</p>
 </div></div>
 <section><div class="wrap two">
   <div>

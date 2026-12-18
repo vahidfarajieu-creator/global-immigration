@@ -14,7 +14,7 @@ page_head('همکاران ما', 'team.php', 'آشنایی با همکاران �
         <div class="card">
           <?php if (!empty($m['photo'])): ?><img src="<?= e($m['photo']) ?>" alt="<?= e($m['name']) ?>" style="width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:14px" loading="lazy"><?php endif; ?>
           <h3><?= e($m['name']) ?></h3>
-          <p style="color:var(--gold-deep);margin-bottom:8px"><?= e($m['role'] ?? '') ?></p>
+          <p style="color:var(--green);margin-bottom:8px"><?= e($m['role'] ?? '') ?></p>
           <?php if (!empty($m['bio'])): ?><p><?= e(fa_digits($m['bio'])) ?></p><?php endif; ?>
           <?php if (!empty($m['licence'])): ?><p class="hint" style="margin-top:8px">مجوز: <?= e(fa_digits($m['licence'])) ?></p><?php endif; ?>
         </div>

@@ -18,9 +18,9 @@ function page_head(string $title, string $active, string $description): void {
 <meta property="og:title" content="<?= e($full) ?>">
 <meta property="og:description" content="<?= e($description) ?>">
 <meta property="og:locale" content="fa_IR">
-<meta name="theme-color" content="#101010">
+<meta name="theme-color" content="#4E7D32">
 <link rel="preload" href="assets/fonts/Vazirmatn-FD-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=1">
+<link rel="stylesheet" href="assets/style.css?v=2">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
 <body>
