@@ -1,3 +1,5 @@
+/* Noto Nastaliq Urdu (OFL), cut down to the letters of the brand name only. If the name changes, regenerate it (see README). */
+@font-face{font-family:BrandNastaliq;src:url(fonts/nastaliq-brand.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-FD-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-FD-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-FD-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -85,3 +87,9 @@ textarea{min-height:150px;resize:vertical}
 .hero-grid{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;position:relative;z-index:1}
 .hero-logo{width:300px;height:auto;border-radius:32px;box-shadow:0 18px 40px rgba(15,40,90,.28)}
 @media(max-width:820px){.hero-grid{grid-template-columns:1fr}.hero-logo{width:200px;justify-self:center;grid-row:1;border-radius:24px}}
+
+.brand span{font-family:BrandNastaliq,Vazirmatn,serif;font-weight:700;font-size:2.3rem;line-height:1.6;padding-bottom:6px}
+.site-header .brand img{height:60px;width:60px}
+.header-row{min-height:92px}
+.site-footer .brand span{font-size:2rem;color:#fff}
+@media(max-width:820px){nav{top:84px}.header-row{min-height:84px}.brand span{font-size:1.8rem}.site-header .brand img{height:48px;width:48px}}
