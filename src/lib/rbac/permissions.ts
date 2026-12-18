@@ -52,7 +52,7 @@ export const ROLE_PERMISSIONS: Record<RoleKey, readonly Permission[]> = {
   platform_admin: [
     "country:read", "country:manage", "route:read", "route:draft", "source:manage", "content:draft", "content:publish",
     "translation:manage", "client:read:any", "case:read:any", "case:assign", "document:read:any", "user:manage",
-    "staff:manage", "org:verify", "professional:verify", "subscription:manage", "settings:manage", "report:read",
+    "staff:manage", "org:verify", "subscription:manage", "settings:manage", "report:read",
     "notification:manage", "appointment:manage", "ai:configure", "security:monitor",
   ],
   compliance_admin: [

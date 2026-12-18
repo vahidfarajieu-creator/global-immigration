@@ -22,7 +22,9 @@ export default async function AccountLayout({ children, params }: { children: Re
     { href: `/${locale}/account/privacy`, label: t("nav.privacy") },
     { href: `/${locale}/account/security`, label: t("nav.security") },
     { href: `/${locale}/account/organisation`, label: t("nav.organisation") },
+    { href: `/${locale}/account/professional`, label: t("nav.professional") },
     ...(p.roles.some((r) => STAFF_ROLES.includes(r)) ? [{ href: `/${locale}/admin`, label: t("nav.admin") }] : []),
+    ...(p.roles.includes("immigration_professional") ? [{ href: `/${locale}/admin/cases`, label: t("nav.myClientCases") }] : []),
   ];
   return (
     <div className="mx-auto max-w-5xl px-5 py-10 md:px-8">

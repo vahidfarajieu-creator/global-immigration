@@ -52,14 +52,69 @@ async function myClientId(db: DbLike, userId: string) {
 }
 
 /** Checks the file, scans it, encrypts it, stores it, then records it. Returns the document id. */
-export async function uploadMyDocument(db: DbLike, actor: Actor, deps: FileDeps, input: z.input<typeof uploadInput>, file: { name: string; data: Buffer }) {
-  if (!can(actor.roles, "document:upload:own")) throw new ForbiddenError("document:upload:own");
-  const d = uploadInput.parse(input);
+type FileIn = { name: string; data: Buffer };
+
+/** Size and real-type checks. The browser's claimed type and file name are never trusted. */
+export function checkFile(deps: FileDeps, file: FileIn) {
   if (file.data.length === 0) throw new DocumentError("empty");
   if (file.data.length > MAX_UPLOAD_BYTES) throw new DocumentError("too_large");
   const type = sniffType(file.data);
   if (!type) throw new DocumentError("unsupported_type");
   if (!deps.store) throw new DocumentError("storage_unavailable");
+  return type;
+}
+
+/** Virus scan before anything is stored. A scanner problem never counts as clean. */
+export async function scanFile(db: DbLike, deps: FileDeps, actorId: string, data: Buffer, subject: { type: string; id: string }): Promise<"clean" | "skipped"> {
+  if (deps.scan) {
+    const r = await deps.scan(data);
+    if (r.status === "infected") {
+      await writeAudit(db, { actorId, action: "document.upload.infected", entityType: subject.type, entityId: subject.id, after: { signature: r.signature } });
+      throw new DocumentError("infected");
+    }
+    if (r.status !== "clean") throw new DocumentError("scan_unavailable");
+    return "clean";
+  }
+  if (deps.allowUnscanned) return "skipped";
+  throw new DocumentError("scan_unavailable");
+}
+
+/**
+ * Encrypts and stores the file, then records the document (when `createDocument` is given) and its new version.
+ * If recording fails, the stored object is removed again.
+ */
+async function storeAndRecord(
+  db: DbLike, deps: FileDeps, actorId: string, file: FileIn, type: { mime: string; ext: string }, scanStatus: "clean" | "skipped",
+  folder: string, docId: string, createDocument: (() => Promise<unknown>) | null, after: () => Promise<unknown>,
+) {
+  const versionNumber = createDocument ? 1 : ((await db.select({ n: max(documentVersions.versionNumber) }).from(documentVersions).where(eq(documentVersions.documentId, docId)))[0]?.n ?? 0) + 1;
+  const key = `docs/${folder}/${docId}/${versionNumber}-${randomBytes(8).toString("hex")}`;
+  await deps.store!.put(key, encryptFile(file.data, key));
+  try {
+    if (createDocument) await createDocument();
+    const [v] = await db
+      .insert(documentVersions)
+      .values({
+        documentId: docId, versionNumber, objectKey: key, originalFilename: safeFilename(file.name, type.ext), mimeType: type.mime,
+        sizeBytes: file.data.length, sha256: createHash("sha256").update(file.data).digest("hex"), scanStatus, scannedAt: scanStatus === "clean" ? new Date() : null,
+        encryptionKeyId: FILE_KEY_ID, uploadedBy: actorId,
+      })
+      .returning({ id: documentVersions.id });
+    await db.update(documents).set({ currentVersionId: v!.id, status: "available" }).where(eq(documents.id, docId));
+    await after();
+  } catch (e) {
+    // The record could not be written: do not leave an orphaned file behind.
+    await deps.store!.remove(key).catch(() => {});
+    throw e;
+  }
+  return versionNumber;
+}
+
+/** Checks the file, scans it, encrypts it, stores it, then records it. Returns the document id. */
+export async function uploadMyDocument(db: DbLike, actor: Actor, deps: FileDeps, input: z.input<typeof uploadInput>, file: FileIn) {
+  if (!can(actor.roles, "document:upload:own")) throw new ForbiddenError("document:upload:own");
+  const d = uploadInput.parse(input);
+  const type = checkFile(deps, file);
 
   const clientId = await myClientId(db, actor.userId);
   let caseId = d.caseId;
@@ -82,49 +137,41 @@ export async function uploadMyDocument(db: DbLike, actor: Actor, deps: FileDeps,
     if (!existing) throw new DocumentError("not_found");
     if (existing.status === "under_review" || existing.status === "accepted") throw new DocumentError("locked");
   }
-
-  // Virus scan before anything is stored.
-  let scanStatus: "clean" | "skipped";
-  if (deps.scan) {
-    const r = await deps.scan(file.data);
-    if (r.status === "infected") {
-      await writeAudit(db, { actorId: actor.userId, action: "document.upload.infected", entityType: "client", entityId: clientId, after: { signature: r.signature } });
-      throw new DocumentError("infected");
-    }
-    if (r.status !== "clean") throw new DocumentError("scan_unavailable");
-    scanStatus = "clean";
-  } else if (deps.allowUnscanned) {
-    scanStatus = "skipped";
-  } else {
-    throw new DocumentError("scan_unavailable");
-  }
-
+  const scanStatus = await scanFile(db, deps, actor.userId, file.data, { type: "client", id: clientId });
   const docId = existing?.id ?? randomUUID();
-  const versionNumber = existing ? ((await db.select({ n: max(documentVersions.versionNumber) }).from(documentVersions).where(eq(documentVersions.documentId, docId)))[0]?.n ?? 0) + 1 : 1;
-  const key = `docs/${clientId}/${docId}/${versionNumber}-${randomBytes(8).toString("hex")}`;
-  await deps.store.put(key, encryptFile(file.data, key));
-  try {
-    if (!existing) {
-      await db.insert(documents).values({ id: docId, ownerClientId: clientId, caseId, documentType, title: d.title, status: "uploaded", uploadedBy: actor.userId });
-    }
-    const [v] = await db
-      .insert(documentVersions)
-      .values({
-        documentId: docId, versionNumber, objectKey: key, originalFilename: safeFilename(file.name, type.ext), mimeType: type.mime,
-        sizeBytes: file.data.length, sha256: createHash("sha256").update(file.data).digest("hex"), scanStatus, scannedAt: scanStatus === "clean" ? new Date() : null,
-        encryptionKeyId: FILE_KEY_ID, uploadedBy: actor.userId,
-      })
-      .returning({ id: documentVersions.id });
-    await db.update(documents).set({ currentVersionId: v!.id, status: "available" }).where(eq(documents.id, docId));
-    if (request) {
-      await db.update(documentRequests).set({ status: "fulfilled", fulfilledByDocumentId: docId }).where(eq(documentRequests.id, request.id));
-    }
-    await writeAudit(db, { actorId: actor.userId, action: existing ? "document.new_version" : "document.upload", entityType: "document", entityId: docId, after: { versionNumber, caseId, scan: scanStatus, requestId: request?.id ?? null } });
-  } catch (e) {
-    // The record could not be written: do not leave an orphaned file behind.
-    await deps.store.remove(key).catch(() => {});
-    throw e;
+  await storeAndRecord(
+    db, deps, actor.userId, file, type, scanStatus, clientId, docId,
+    existing ? null : () => db.insert(documents).values({ id: docId, ownerClientId: clientId, caseId, documentType, title: d.title, status: "uploaded", uploadedBy: actor.userId }),
+    async () => {
+      if (request) await db.update(documentRequests).set({ status: "fulfilled", fulfilledByDocumentId: docId }).where(eq(documentRequests.id, request.id));
+      await writeAudit(db, { actorId: actor.userId, action: existing ? "document.new_version" : "document.upload", entityType: "document", entityId: docId, after: { caseId, scan: scanStatus, requestId: request?.id ?? null } });
+    },
+  );
+  return docId;
+}
+
+/**
+ * Evidence for professional verification (licence, ID, qualification). Stored like client documents, owned by the
+ * professional, never on a case. Replacing evidence adds a new version.
+ */
+export async function uploadProfessionalEvidence(
+  db: DbLike, actor: Actor, deps: FileDeps, professionalId: string, input: { title: string; documentType: string; documentId?: string | null }, file: FileIn,
+) {
+  const type = checkFile(deps, file);
+  let existingId: string | null = null;
+  if (input.documentId) {
+    const [e] = await db.select({ id: documents.id, status: documents.status }).from(documents).where(and(eq(documents.id, input.documentId), eq(documents.ownerProfessionalId, professionalId), isNull(documents.deletedAt)));
+    if (!e) throw new DocumentError("not_found");
+    if (e.status === "under_review" || e.status === "accepted") throw new DocumentError("locked");
+    existingId = e.id;
   }
+  const scanStatus = await scanFile(db, deps, actor.userId, file.data, { type: "professional", id: professionalId });
+  const docId = existingId ?? randomUUID();
+  await storeAndRecord(
+    db, deps, actor.userId, file, type, scanStatus, `pro-${professionalId}`, docId,
+    existingId ? null : () => db.insert(documents).values({ id: docId, ownerProfessionalId: professionalId, documentType: input.documentType, title: input.title, status: "uploaded", uploadedBy: actor.userId }),
+    () => writeAudit(db, { actorId: actor.userId, action: "professional.evidence.upload", entityType: "professional", entityId: professionalId, after: { documentId: docId, scan: scanStatus } }),
+  );
   return docId;
 }
 

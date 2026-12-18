@@ -7,7 +7,7 @@ import { appUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-const STATIC_PATHS = ["", "/countries", "/services", "/knowledge", "/news", "/faq", "/pricing", "/contact"];
+const STATIC_PATHS = ["", "/countries", "/professionals", "/services", "/knowledge", "/news", "/faq", "/pricing", "/contact"];
 const ARTICLE_PATH: Record<string, (slug: string) => string | null> = {
   page: (s) => ({ about: "/about", "employer-solutions": "/employers" })[s] ?? null,
   legal_policy: (s) => `/legal/${s}`,

@@ -129,6 +129,25 @@ Nothing is marked integrated or complete unless it has been run and tested.
 | Professional portal (professionals who are not staff) | | | | ✓ | | Phase 8 |
 | Employer view of sponsored employees' cases | | | | ✓ | | Phase 7 |
 
+## Phase 7: professional directory and verification
+
+| Feature | I | T | Int | P | B | Evidence |
+|---|---|---|---|---|---|---|
+| Any signed-in person can start a professional profile: Persian and English description, areas of work, languages, qualifications | ✓ | ✓ | ✓ | | | `tests/integration/professionals.test.ts`, `tests/e2e/professionals-flow.mjs` steps 0–1 |
+| Licences with regulator, number, country, expiry and a link to the regulator's public register (https only) | ✓ | ✓ | ✓ | | | integration + E2E step 1 |
+| Destination countries requested per licence; each one approved separately by compliance, with an optional end date | ✓ | ✓ | ✓ | | | integration + E2E steps 1, 4 |
+| Evidence uploads (identity, licence, qualification, insurance) through the same scanned and encrypted storage as client documents; replacing makes a new version | ✓ | ✓ | ✓ | | | integration + E2E step 2 |
+| Sending for review only when everything required is present; profile frozen while being checked | ✓ | ✓ | ✓ | | | integration + E2E step 2 |
+| Compliance queue: accept or reject each piece of evidence (reason required), approve countries, verify, reject, suspend; nobody reviews themselves | ✓ | ✓ | ✓ | | | integration + E2E step 4 |
+| Database refuses verification unless identity and licence checks were passed by a reviewer; professionals can't change their own status, publication, approvals or checks | ✓ | ✓ | ✓ | | | integration |
+| Verification grants the professional role; rejection or suspension removes it, hides the profile and ends every case assignment | ✓ | ✓ | ✓ | | | integration + E2E step 7 |
+| Public directory with filters (country, language, area); only verified and listed professionals; only approved countries and checked licences shown | ✓ | ✓ | ✓ | | | integration + E2E step 5 |
+| Professionals can only be assigned to cases in countries they are approved for (database rule); they see only their assigned cases and no staff pages | ✓ | ✓ | ✓ | | | integration + E2E step 6 |
+| Two-step sign-in required for professionals, like staff | ✓ | | ✓ | | | `src/lib/server/session.ts` |
+| Automatic reminder when a licence or approval is about to expire | | | | | ✓ | needs the background worker (Redis) |
+| Professional services, prices and booking | | | | ✓ | | Phase 10 (payments and appointments) |
+| Changing your name on the account | | | | ✓ | | name comes from sign-up; edit form to follow |
+
 ## Later phases
 All other spec features are **P (pending)**. External blockers already known:
 
