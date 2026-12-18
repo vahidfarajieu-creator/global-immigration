@@ -20,14 +20,16 @@ function page_head(string $title, string $active, string $description): void {
 <meta property="og:locale" content="fa_IR">
 <meta name="theme-color" content="#4E7D32">
 <link rel="preload" href="assets/fonts/Vazirmatn-FD-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=2">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="icon" href="assets/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:image" content="https://amitisazar.com/assets/logo-400.png">
 </head>
 <body>
 <a class="skip" href="#main">رفتن به محتوای اصلی</a>
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="index.php"><?= e($C['brand']) ?></a>
+    <a class="brand" href="index.php"><img src="assets/logo-160.png" alt="" width="77" height="80"><span><?= e($C['brand']) ?></span></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">منو</button>
     <nav id="nav" aria-label="منوی اصلی">
       <?php foreach ($nav as $href => $label): ?>
@@ -46,8 +48,9 @@ function page_foot(): void {
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <p class="brand"><?= e($C['brand']) ?></p>
+      <p class="brand"><img src="assets/logo-160.png" alt="" width="58" height="60"><span><?= e($C['brand']) ?></span></p>
       <p class="muted"><?= e($C['tagline']) ?></p>
+      <?php if ($C['licence'] !== ''): ?><p class="muted small">شمارهٔ مجوز: <?= e(fa_digits($C['licence'])) ?></p><?php endif; ?>
     </div>
     <div>
       <p class="label">تماس</p>

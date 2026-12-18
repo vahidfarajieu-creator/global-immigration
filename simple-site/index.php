@@ -1,7 +1,8 @@
 <?php require __DIR__ . '/inc/layout.php';
 page_head('', 'index.php', 'مشاورهٔ بین‌المللی مهاجرت: راهنمایی روشن بر پایهٔ منابع رسمی، برای کار، تحصیل، خانواده و سرمایه‌گذاری در کشورهای مقصد.'); ?>
 <div class="hero">
-  <div class="wrap">
+  <div class="wrap hero-grid">
+   <div>
     <p class="eyebrow"><?= e($C['tagline']) ?></p>
     <h1>راهنمایی روشن و قابل‌اعتماد برای مهاجرت شما</h1>
     <p class="lead">ما مسیر مهاجرت شما را بر پایهٔ اطلاعات منابع رسمی دولتی بررسی می‌کنیم و قدم‌به‌قدم کنار شما هستیم؛ از نخستین مشاوره تا آماده‌سازی مدارک.</p>
@@ -9,6 +10,8 @@ page_head('', 'index.php', 'مشاورهٔ بین‌المللی مهاجرت: �
       <a class="btn btn-gold" href="appointment.php">درخواست وقت مشاوره</a>
       <a class="btn btn-line" href="destinations.php">کشورها و شرایط</a>
     </div>
+   </div>
+   <img class="hero-logo" src="assets/logo-400.png" alt="لوگوی <?= e($C['brand']) ?>" width="382" height="400">
   </div>
 </div>
 
