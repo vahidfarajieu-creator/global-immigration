@@ -71,6 +71,13 @@
       "when": 1797534304133,
       "tag": "0009_professionals",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797598497272,
+      "tag": "0010_employer",
+      "breakpoints": true
     }
   ]
 }

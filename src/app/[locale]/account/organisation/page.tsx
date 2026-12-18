@@ -3,7 +3,7 @@ import { ActionForm } from "@/components/forms/action-form";
 import { Section, Select } from "@/components/admin/inputs";
 import { Field } from "@/components/ui/field";
 import { Notice } from "@/components/ui/notice";
-import { db } from "@/db/client";
+import { asCurrentUser } from "@/lib/server/db-context";
 import { formatDate } from "@/i18n/format";
 import type { Locale } from "@/i18n/locales";
 import { requireUser } from "@/lib/server/session";
@@ -17,7 +17,7 @@ export default async function OrganisationPage({ params, searchParams }: { param
   setRequestLocale(locale);
   const p = await requireUser(locale);
   const t = await getTranslations("account");
-  const orgs = await myOrganisations(db, p.userId);
+  const orgs = await asCurrentUser((tx) => myOrganisations(tx as never, p.userId));
   const hasPending = orgs.some((o) => o.status === "pending_verification" && o.memberRole === "owner");
   return (
     <div className="space-y-8">

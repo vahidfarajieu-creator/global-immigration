@@ -8,3 +8,4 @@ export * from "./communication";
 export * from "./financial";
 export * from "./ai-content";
 export * from "./compliance";
+export * from "./employer";
