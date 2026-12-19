@@ -21,3 +21,4 @@ jobs:
         run: |
           printf 'machine %s login %s password %s\n' "$S" "$U" "$P" > ~/.netrc; chmod 600 ~/.netrc
           curl -sS --netrc --ssl-reqd -k --max-time 30 --list-only "ftp://$S/" | head -30
+# rerun 1797702094
