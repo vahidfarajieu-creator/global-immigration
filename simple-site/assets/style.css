@@ -134,3 +134,8 @@ textarea{min-height:150px;resize:vertical}
 .brand .brand-col>span{line-height:1.25}
 .brand .lic{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:500;font-size:.8rem;color:var(--muted);margin-top:2px}
 @media(max-width:640px){.brand .lic{font-size:.7rem}}
+/* Logo turning slowly around itself */
+.spin-wrap{display:inline-block;perspective:600px;flex:none}
+.spin{display:block;animation:turn 8s linear infinite;transform-style:preserve-3d}
+@keyframes turn{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
