@@ -1,0 +1,56 @@
+# Uploads simple-site/ to amitisazar.com (cPanel public_html) over FTPS
+# whenever the simple-site branch changes. Only changed files are sent.
+# Needs repo secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+# (a cPanel FTP account whose directory is public_html).
+# public_html/old-site and the server's own .htaccess are never touched.
+name: Deploy amitisazar.com
+on:
+  push:
+    branches: [simple-site]
+    paths: ['simple-site/**', '.github/workflows/deploy-site.yml']
+  workflow_dispatch:
+concurrency:
+  group: deploy-amitisazar
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check PHP syntax
+        run: |
+          for f in $(find simple-site -name '*.php'); do php -l "$f" >/dev/null || exit 1; done
+          echo "PHP syntax OK"
+
+      - name: Upload changed files (FTPS)
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          security: loose
+          local-dir: ./simple-site/
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .htaccess
+            README.md
+
+      - name: Check the live pages
+        run: |
+          fail=0
+          for p in "" team.php destinations.php appointment.php contact.php; do
+            body=$(curl -sS --max-time 30 -w '\n%{http_code}' "https://amitisazar.com/$p") || { echo "/$p unreachable"; fail=1; continue; }
+            code=$(echo "$body" | tail -n1)
+            if [ "$code" != "200" ] || echo "$body" | grep -qiE 'Fatal error|Parse error|Warning:'; then
+              echo "/$p FAILED (HTTP $code)"; fail=1
+            else
+              echo "/$p OK"
+            fi
+          done
+          exit $fail
