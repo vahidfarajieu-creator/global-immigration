@@ -27,7 +27,8 @@ page_head('تماس با ما و نشانی دفتر', 'contact.php', 'نشان�
 <section class="dark"><div class="wrap">
   <div class="tiles">
     <div class="tile"><div class="tile-ico"><?= icon('pin') ?></div><h3>دفتر ما</h3><p><?= e(fa_digits($C['address'])) ?></p>
-      <a class="act" href="https://www.google.com/maps/search/?api=1&amp;query=<?= rawurlencode('میدان مادر میرداماد تهران') ?>" target="_blank" rel="noopener"><?= icon('pin') ?>مسیریابی</a></div>
+      <div class="acts" style="justify-content:flex-start;margin-top:12px"><a class="act" href="https://neshan.org/maps/@35.758353,51.442838,17.0z,0.0p" target="_blank" rel="noopener"><?= icon('pin') ?>مسیریابی با نشان</a>
+      <a class="act" href="https://balad.ir/location?latitude=35.758353&amp;longitude=51.442838&amp;zoom=17" target="_blank" rel="noopener"><?= icon('pin') ?>مسیریابی با بلد</a></div></div>
     <div class="tile"><div class="tile-ico"><?= icon('clock') ?></div><h3>ساعات کاری</h3>
       <p>شنبه تا چهارشنبه: ۹ صبح تا ۱۷</p><p>پنجشنبه: ۹ صبح تا ۱۳</p><p class="hint">جمعه‌ها و تعطیلات رسمی تعطیل هستیم.</p></div>
     <div class="tile"><div class="tile-ico"><?= icon('phone') ?></div><h3>تلفن موسسه</h3>
