@@ -136,7 +136,7 @@ textarea{min-height:150px;resize:vertical}
 @media(max-width:640px){.brand .lic{font-size:.7rem}}
 /* Logo turning slowly around itself */
 .spin-wrap{display:inline-block;perspective:600px;flex:none}
-.spin{display:block;animation:turn 8s linear infinite;transform-style:preserve-3d}
+.spin{display:block}
 @keyframes turn{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
 .act.bale{background:#E3F6F3;border-color:#BFE7E0;color:#13806F;padding:8px 12px}
