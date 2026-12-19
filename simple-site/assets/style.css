@@ -130,3 +130,7 @@ textarea{min-height:150px;resize:vertical}
 .cta-band{margin-top:36px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(135deg,var(--pista-soft),#FFF4E3);border-radius:20px;padding:26px 30px}
 .cta-band h3{margin:0 0 4px}.cta-band p{margin:0;color:var(--muted)}
 .card.warm{background:linear-gradient(160deg,#fff,#FFF4E3)}
+.brand .brand-col{display:flex;flex-direction:column;font-family:inherit;font-size:inherit;line-height:1}
+.brand .brand-col>span{line-height:1.25}
+.brand .lic{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:500;font-size:.8rem;color:var(--muted);margin-top:2px}
+@media(max-width:640px){.brand .lic{font-size:.7rem}}
