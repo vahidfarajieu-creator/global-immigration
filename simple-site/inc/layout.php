@@ -69,14 +69,27 @@ function page_foot(): void {
 <?php
 }
 
-function contact_lines(): void {
+function tel_link(string $n): string {
+    return '<a href="tel:' . e(preg_replace('/[^0-9+]/', '', $n)) . '" dir="ltr">' . e(fa_digits($n)) . '</a>';
+}
+
+// $full = true on the contact pages shows every number and channel; the footer shows a short version.
+function contact_lines(bool $full = false): void {
     global $C;
-    $any = false;
-    if ($C['phone'] !== '') { $any = true; echo '<p><a href="tel:' . e(preg_replace('/[^0-9+]/', '', $C['phone'])) . '" dir="ltr">' . e(fa_digits($C['phone'])) . '</a></p>'; }
-    if ($C['email'] !== '') { $any = true; echo '<p><a href="mailto:' . e($C['email']) . '" dir="ltr">' . e($C['email']) . '</a></p>'; }
-    if ($C['whatsapp'] !== '') { $any = true; echo '<p><a href="https://wa.me/' . e(preg_replace('/\D/', '', $C['whatsapp'])) . '" rel="noopener">واتس‌اپ</a></p>'; }
-    if ($C['instagram'] !== '') { $any = true; echo '<p><a href="https://instagram.com/' . e(ltrim($C['instagram'], '@')) . '" rel="noopener">اینستاگرام</a></p>'; }
-    if ($C['address'] !== '') { $any = true; echo '<p class="muted">' . e(fa_digits($C['address'])) . '</p>'; }
-    if ($C['hours'] !== '') { $any = true; echo '<p class="muted">' . e(fa_digits($C['hours'])) . '</p>'; }
-    if (!$any) echo '<p class="muted"><a href="contact.php">فرم تماس</a></p>';
+    $phones = $C['phones'] ?? [];
+    $mobiles = $C['mobiles'] ?? [];
+    $socials = $C['socials'] ?? [];
+    if ($C['address'] !== '') echo '<p>' . e(fa_digits($C['address'])) . '</p>';
+    if ($phones) {
+        $show = $full ? $phones : array_slice($phones, 0, 2);
+        echo '<p><span class="muted">تلفن موسسه:</span> ' . implode(' ، ', array_map('tel_link', $show)) . '</p>';
+    }
+    if ($full) {
+        foreach ($mobiles as [$label, $num]) echo '<p><span class="muted">' . e($label) . ':</span> ' . tel_link($num) . '</p>';
+    }
+    if ($C['email'] !== '') echo '<p><a href="mailto:' . e($C['email']) . '" dir="ltr">' . e($C['email']) . '</a></p>';
+    if ($C['hours'] !== '') echo '<p class="muted">' . e(fa_digits($C['hours'])) . '</p>';
+    $show = $full ? $socials : array_slice($socials, 0, 1);
+    foreach ($show as [$label, $url, $handle]) echo '<p><a href="' . e($url) . '" rel="noopener" target="_blank">' . e($label) . ' <span dir="ltr">' . e($handle) . '</span></a></p>';
+    if (!$full) echo '<p><a href="contact.php">همهٔ شماره‌ها و کانال‌ها</a></p>';
 }

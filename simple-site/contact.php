@@ -36,7 +36,7 @@ page_head('تماس با ما', 'contact.php', 'راه‌های تماس با ' 
     </form>
   </div>
   <aside>
-    <div class="card"><h3>اطلاعات تماس</h3><?php contact_lines(); ?></div>
+    <div class="card"><h3>اطلاعات تماس</h3><?php contact_lines(true); ?></div>
   </aside>
 </div></section>
 <?php page_foot();
