@@ -75,7 +75,6 @@ page_head('درخواست وقت مشاوره', 'appointment.php', 'درخواس
   </div>
   <aside>
     <div class="card"><h3>پیش از جلسه</h3><p>اگر مدرک تحصیلی، سوابق کاری یا نتیجهٔ آزمون زبان دارید، آن‌ها را آماده کنید تا ارزیابی دقیق‌تری داشته باشیم.</p></div>
-    <div class="card" style="margin-top:16px"><h3>راه‌های تماس</h3><?php contact_lines(true); ?></div>
   </aside>
 </div></section>
 <?php page_foot();

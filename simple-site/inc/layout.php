@@ -21,7 +21,7 @@ function page_head(string $title, string $active, string $description): void {
 <meta name="theme-color" content="#4E7D32">
 <link rel="preload" href="assets/fonts/Vazirmatn-FD-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/amiri-brand.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=7">
 <link rel="icon" href="assets/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:image" content="https://amitisazar.com/assets/poster-600.jpg">
@@ -92,4 +92,35 @@ function contact_lines(bool $full = false): void {
     $show = $full ? $socials : array_slice($socials, 0, 1);
     foreach ($show as [$label, $url, $handle]) echo '<p><a href="' . e($url) . '" rel="noopener" target="_blank">' . e($label) . ' <span dir="ltr">' . e($handle) . '</span></a></p>';
     if (!$full) echo '<p><a href="contact.php">همهٔ شماره‌ها و کانال‌ها</a></p>';
+}
+
+// Small inline icons (stroke = currentColor).
+function icon(string $n): string {
+    $p = [
+        'phone'  => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+        'sms'    => '<path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8M8 13h5"/>',
+        'pin'    => '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+        'clock'  => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+        'insta'  => '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1"/>',
+        'chat'   => '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+        'office' => '<path d="M4 21V5l8-2 8 2v16"/><path d="M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2"/>',
+        'lead'   => '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
+        'call'   => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    ];
+    return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' . ($p[$n] ?? '') . '</svg>';
+}
+
+function person_card(array $m, int $i = 0): void {
+    $num = preg_replace('/\D/', '', $m['phone'] ?? '');
+    echo '<div class="person tone' . ($i % 3) . '">';
+    if (!empty($m['photo'])) echo '<img class="avatar" src="' . e($m['photo']) . '" alt="' . e($m['name']) . '" loading="lazy">';
+    else echo '<div class="avatar" aria-hidden="true">' . (!empty($m['icon']) ? icon($m['icon']) : e($m['initial'] ?? mb_substr($m['name'], 0, 1))) . '</div>';
+    echo '<h3>' . e($m['name']) . '</h3><p class="role">' . e($m['role'] ?? '') . '</p>';
+    if (!empty($m['note'])) echo '<p class="note">' . e($m['note']) . '</p>';
+    if ($num !== '') {
+        echo '<p class="num" dir="ltr">' . e(fa_digits($m['phone'])) . '</p><div class="acts">';
+        echo '<a class="act call" href="tel:' . e($num) . '">' . icon('phone') . 'تماس</a>';
+        echo '<a class="act" href="sms:' . e($num) . '">' . icon('sms') . 'پیامک</a></div>';
+    }
+    echo '</div>';
 }

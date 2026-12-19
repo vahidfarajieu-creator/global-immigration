@@ -14,11 +14,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 page_head('تماس با ما', 'contact.php', 'راه‌های تماس با ' . $C['brand'] . '.'); ?>
 <div class="page-head"><div class="wrap">
-  <h1>تماس با ما</h1>
-  <p>پرسش یا پیامی دارید؟ از فرم زیر یا راه‌های تماس استفاده کنید. برای گرفتن وقت مشاوره، <a href="appointment.php" style="color:var(--green)">فرم درخواست وقت</a> را پر کنید.</p>
+  <h1>خوشحال می‌شویم صدایتان را بشنویم</h1>
+  <p>هر پرسشی دربارهٔ مهاجرت دارید، کوچک یا بزرگ، با ما در میان بگذارید. می‌توانید مستقیم با کارشناس خودتان تماس بگیرید، به دفتر ما سر بزنید یا برایمان پیام بگذارید.</p>
 </div></div>
+<section><div class="wrap">
+  <h2 class="section-title">با کارشناس خود صحبت کنید</h2>
+  <p class="intro">در ساعات کاری، همکاران ما آمادهٔ پاسخ‌گویی هستند.</p>
+  <div class="people">
+    <?php foreach ((require __DIR__ . '/inc/team.php') as $i => $m) person_card($m, $i); ?>
+  </div>
+</div></section>
+<section class="dark"><div class="wrap">
+  <div class="tiles">
+    <div class="tile"><div class="tile-ico"><?= icon('pin') ?></div><h3>دفتر ما</h3><p><?= e(fa_digits($C['address'])) ?></p>
+      <a class="act" href="https://www.google.com/maps/search/?api=1&amp;query=<?= rawurlencode('میدان مادر میرداماد تهران') ?>" target="_blank" rel="noopener"><?= icon('pin') ?>مسیریابی</a></div>
+    <div class="tile"><div class="tile-ico"><?= icon('clock') ?></div><h3>ساعات کاری</h3>
+      <p>شنبه تا چهارشنبه: ۹ صبح تا ۱۷</p><p>پنجشنبه: ۹ صبح تا ۱۳</p><p class="hint">جمعه‌ها و تعطیلات رسمی تعطیل هستیم.</p></div>
+    <div class="tile"><div class="tile-ico"><?= icon('phone') ?></div><h3>تلفن موسسه</h3>
+      <div class="chips"><?php foreach ($C['phones'] as $ph) echo '<a class="chip" href="tel:' . e($ph) . '" dir="ltr">' . e(fa_digits($ph)) . '</a>'; ?></div></div>
+  </div>
+  <h3 style="margin-top:36px">ما را در شبکه‌های اجتماعی دنبال کنید</h3>
+  <div class="socials"><?php foreach ($C['socials'] as [$label, $url, $handle]) echo '<a class="social" href="' . e($url) . '" target="_blank" rel="noopener">' . icon(str_contains($url, 'instagram') ? 'insta' : 'chat') . '<span>' . e($label) . '<small dir="ltr">' . e($handle) . '</small></span></a>'; ?></div>
+</div></section>
 <section><div class="wrap two">
   <div>
+    <h2 class="section-title">یا برایمان پیام بگذارید</h2>
+    <p class="intro">پیام شما مستقیم به دست همکاران ما می‌رسد و در اولین فرصت پاسخ می‌دهیم.</p>
     <?php if ($result && $result['ok']): ?>
       <div class="ok" role="status">پیام شما ارسال شد. به‌زودی پاسخ می‌دهیم.</div>
     <?php elseif ($result): ?>
@@ -36,7 +57,7 @@ page_head('تماس با ما', 'contact.php', 'راه‌های تماس با ' 
     </form>
   </div>
   <aside>
-    <div class="card"><h3>اطلاعات تماس</h3><?php contact_lines(true); ?></div>
+    <div class="card warm"><h3>برای وقت مشاوره</h3><p>اگر می‌خواهید شرایطتان دقیق بررسی شود، فرم درخواست وقت را پر کنید تا برای هماهنگی با شما تماس بگیریم.</p><a class="btn btn-gold" style="margin-top:16px" href="appointment.php">درخواست وقت مشاوره</a></div>
   </aside>
 </div></section>
 <?php page_foot();
