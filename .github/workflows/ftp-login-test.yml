@@ -1,0 +1,23 @@
+name: FTP login test
+on:
+  push:
+    branches: [claude/project-thread-o3e260]
+    paths: ['.github/workflows/ftp-login-test.yml']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Secrets present
+        run: |
+          for n in FTP_SERVER FTP_USERNAME FTP_PASSWORD; do :; done
+          [ -n "${{ secrets.FTP_SERVER }}" ] && echo "FTP_SERVER set" || echo "FTP_SERVER MISSING"
+          [ -n "${{ secrets.FTP_USERNAME }}" ] && echo "FTP_USERNAME set" || echo "FTP_USERNAME MISSING"
+          [ -n "${{ secrets.FTP_PASSWORD }}" ] && echo "FTP_PASSWORD set" || echo "FTP_PASSWORD MISSING"
+      - name: Log in over FTPS and list the folder (read only)
+        env:
+          S: ${{ secrets.FTP_SERVER }}
+          U: ${{ secrets.FTP_USERNAME }}
+          P: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          printf 'machine %s login %s password %s\n' "$S" "$U" "$P" > ~/.netrc; chmod 600 ~/.netrc
+          curl -sS --netrc --ssl-reqd -k --max-time 30 --list-only "ftp://$S/" | head -30
