@@ -28,7 +28,7 @@ function page_head(string $title, string $active, string $description): void {
 <meta name="theme-color" content="#4E7D32">
 <link rel="preload" href="assets/fonts/Vazirmatn-FD-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/amiri-brand.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/style.css?v=13">
 <link rel="icon" href="assets/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:image" content="<?= e($site) ?>/assets/poster-600.jpg">
@@ -63,8 +63,8 @@ function page_foot(): void {
       <?php if ($C['licence'] !== ''): ?><p class="muted small">شمارهٔ مجوز: <?= e(fa_digits($C['licence'])) ?></p><?php endif; ?>
     </div>
     <div>
-      <p class="label">تماس</p>
-      <?php contact_lines(); ?>
+      <p class="label">ما را در شبکه‌های اجتماعی دنبال کنید</p>
+      <div class="socials foot-socials"><?php foreach ($C['socials'] as [$label, $url, $handle]) echo '<a class="social" href="' . e($url) . '" target="_blank" rel="noopener">' . social_icon($url) . '<span>' . e($label) . '<small dir="ltr">' . e($handle) . '</small></span></a>'; ?></div>
     </div>
     <div>
       <p class="label">مهم</p>
