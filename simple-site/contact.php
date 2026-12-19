@@ -15,15 +15,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 page_head('تماس با ما و نشانی دفتر', 'contact.php', 'نشانی دفتر آمیتیس آذر: تهران، میرداماد، میدان مادر. تلفن‌های موسسه، ساعات کاری (شنبه تا چهارشنبه ۹ تا ۱۷، پنجشنبه ۹ تا ۱۳) و شمارهٔ کارشناسان مهاجرت.'); ?>
 <div class="page-head"><div class="wrap">
   <h1>خوشحال می‌شویم صدایتان را بشنویم</h1>
-  <p>هر پرسشی دربارهٔ مهاجرت دارید، کوچک یا بزرگ، با ما در میان بگذارید. می‌توانید مستقیم با کارشناس خودتان تماس بگیرید، به دفتر ما سر بزنید یا برایمان پیام بگذارید.</p>
+  <p>هر پرسشی دربارهٔ مهاجرت دارید، کوچک یا بزرگ، با ما در میان بگذارید. می‌توانید با تلفن‌های موسسه تماس بگیرید، به دفتر ما سر بزنید یا برایمان پیام بگذارید. شمارهٔ کارشناسان را در صفحهٔ <a href="team.php" style="color:var(--green)">همکاران ما</a> می‌بینید.</p>
 </div></div>
-<section><div class="wrap">
-  <h2 class="section-title">با کارشناس خود صحبت کنید</h2>
-  <p class="intro">در ساعات کاری، همکاران ما آمادهٔ پاسخ‌گویی هستند.</p>
-  <div class="people">
-    <?php foreach ((require __DIR__ . '/inc/team.php') as $i => $m) person_card($m, $i); ?>
-  </div>
-</div></section>
 <section class="dark"><div class="wrap">
   <div class="tiles">
     <div class="tile"><div class="tile-ico"><?= icon('pin') ?></div><h3>دفتر ما</h3><p><?= e(fa_digits($C['address'])) ?></p>
