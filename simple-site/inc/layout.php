@@ -7,7 +7,9 @@ function fa_digits(string $s): string { return strtr($s, ['0'=>'۰','1'=>'۱','2
 function page_head(string $title, string $active, string $description): void {
     global $C;
     $nav = ['index.php' => 'دربارهٔ شرکت', 'team.php' => 'همکاران ما', 'destinations.php' => 'کشورها و شرایط', 'appointment.php' => 'درخواست وقت مشاوره', 'contact.php' => 'تماس با ما'];
-    $full = $title === '' ? $C['brand'] . ' | ' . $C['tagline'] : $title . ' | ' . $C['brand'];
+    $full = $title === '' ? $C['brand'] . ' | ' . ($C['seo_home_title'] ?? $C['tagline']) : $title . ' | ' . $C['brand'];
+    $site = rtrim($C['site_url'] ?? 'https://amitisazar.com', '/');
+    $canonical = $site . '/' . ($active === 'index.php' ? '' : $active);
     ?><!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -15,6 +17,11 @@ function page_head(string $title, string $active, string $description): void {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($full) ?></title>
 <meta name="description" content="<?= e($description) ?>">
+<link rel="canonical" href="<?= e($canonical) ?>">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="<?= e($C['brand']) ?>">
+<meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:title" content="<?= e($full) ?>">
 <meta property="og:description" content="<?= e($description) ?>">
 <meta property="og:locale" content="fa_IR">
@@ -24,7 +31,9 @@ function page_head(string $title, string $active, string $description): void {
 <link rel="stylesheet" href="assets/style.css?v=8">
 <link rel="icon" href="assets/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:image" content="https://amitisazar.com/assets/poster-600.jpg">
+<meta property="og:image" content="<?= e($site) ?>/assets/poster-600.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json"><?= business_jsonld($site) ?></script>
 </head>
 <body>
 <a class="skip" href="#main">رفتن به محتوای اصلی</a>
@@ -123,4 +132,35 @@ function person_card(array $m, int $i = 0): void {
         echo '<a class="act" href="sms:' . e($num) . '">' . icon('sms') . 'پیامک</a></div>';
     }
     echo '</div>';
+}
+
+// Structured data (schema.org) so Google and maps apps know the business: name, address, phones, hours, licence.
+function business_jsonld(string $site): string {
+    global $C;
+    $intl = fn(string $n) => '+98' . substr(preg_replace('/\D/', '', $n), 1);
+    $phones = array_map($intl, $C['phones'] ?? []);
+    $data = [
+        '@context' => 'https://schema.org',
+        '@type' => ['ProfessionalService', 'LocalBusiness'],
+        '@id' => $site . '/#business',
+        'name' => $C['brand'],
+        'alternateName' => $C['alt_names'] ?? [],
+        'description' => 'مشاورهٔ مهاجرت کاری، تحصیلی، خانوادگی و سرمایه‌گذاری در تهران.',
+        'url' => $site . '/',
+        'logo' => $site . '/assets/apple-touch-icon.png',
+        'image' => $site . '/assets/poster-600.jpg',
+        'telephone' => $phones[0] ?? null,
+        'contactPoint' => array_map(fn($p) => ['@type' => 'ContactPoint', 'telephone' => $p, 'contactType' => 'customer service', 'areaServed' => 'IR', 'availableLanguage' => ['fa']], $phones),
+        'address' => ['@type' => 'PostalAddress', 'streetAddress' => $C['street'] ?? 'میدان مادر، میرداماد', 'addressLocality' => 'تهران', 'addressRegion' => 'تهران', 'addressCountry' => 'IR'],
+        'areaServed' => ['@type' => 'Country', 'name' => 'Iran'],
+        'openingHoursSpecification' => [
+            ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday'], 'opens' => '09:00', 'closes' => '17:00'],
+            ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => 'Thursday', 'opens' => '09:00', 'closes' => '13:00'],
+        ],
+        'sameAs' => array_values(array_filter(array_map(fn($s) => $s[1], $C['socials'] ?? []), fn($u) => str_contains($u, 'amitis'))),
+        'knowsLanguage' => 'fa',
+    ];
+    if (($C['licence'] ?? '') !== '') $data['hasCredential'] = ['@type' => 'EducationalOccupationalCredential', 'credentialCategory' => 'license', 'name' => 'مجوز فعالیت شمارهٔ ' . $C['licence'], 'identifier' => $C['licence']];
+    $data = array_filter($data, fn($v) => $v !== null && $v !== []);
+    return json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
 }
