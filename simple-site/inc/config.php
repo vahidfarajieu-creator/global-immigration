@@ -28,12 +28,10 @@ return [
     'hours'     => 'شنبه تا چهارشنبه ۹ صبح تا ۱۷، پنجشنبه‌ها ۹ صبح تا ۱۳',
     // شبکه‌های اجتماعی و کانال‌ها: [عنوان، نشانی، نام کاربری]
     'socials'   => [
-        ['اینستاگرام آمیتیس', 'https://instagram.com/amitisazar', '@amitisazar'],
         ['اینستاگرام کاریاب', 'https://instagram.com/karyab_int', '@karyab_int'],
-        ['کانال بله', 'https://ble.ir/amitismohajer_2', '@amitismohajer_2'],
-        ['کانال بله', 'https://ble.ir/amitismohajer1', '@amitismohajer1'],
-        ['کانال روبیکا', 'https://rubika.ir/amitismohajer', '@amitismohajer'],
+        ['کانال بله', 'https://ble.ir/amitismohajer', '@amitismohajer'],
         ['کانال تلگرام', 'https://t.me/amitismohajer', '@amitismohajer'],
+        ['کانال روبیکا', 'https://rubika.ir/amitismohajer', '@amitismohajer'],
     ],
     // متن کوتاه دربارهٔ شرکت؛ خالی بماند تا متن تأییدشده ارسال شود.
     'about'     => '',

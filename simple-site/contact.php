@@ -34,7 +34,7 @@ page_head('تماس با ما و نشانی دفتر', 'contact.php', 'نشان�
       <div class="chips"><?php foreach ($C['phones'] as $ph) echo '<a class="chip" href="tel:' . e($ph) . '" dir="ltr">' . e(fa_digits($ph)) . '</a>'; ?></div></div>
   </div>
   <h3 style="margin-top:36px">ما را در شبکه‌های اجتماعی دنبال کنید</h3>
-  <div class="socials"><?php foreach ($C['socials'] as [$label, $url, $handle]) echo '<a class="social" href="' . e($url) . '" target="_blank" rel="noopener">' . icon(str_contains($url, 'instagram') ? 'insta' : 'chat') . '<span>' . e($label) . '<small dir="ltr">' . e($handle) . '</small></span></a>'; ?></div>
+  <div class="socials"><?php foreach ($C['socials'] as [$label, $url, $handle]) echo '<a class="social" href="' . e($url) . '" target="_blank" rel="noopener">' . social_icon($url) . '<span>' . e($label) . '<small dir="ltr">' . e($handle) . '</small></span></a>'; ?></div>
 </div></section>
 <section><div class="wrap two">
   <div>

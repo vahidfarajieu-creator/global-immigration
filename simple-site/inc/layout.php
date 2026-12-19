@@ -114,6 +114,9 @@ function icon(string $n): string {
         'chat'   => '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
         'office' => '<path d="M4 21V5l8-2 8 2v16"/><path d="M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2"/>',
         'lead'   => '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
+        'tg'     => '<path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l8-6"/>',
+        'bale'   => '<path d="M12 3a9 9 0 1 0 4.5 16.8L21 21l-1.2-4.5A9 9 0 0 0 12 3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+        'rubika' => '<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 8l3.5 2v4L12 16l-3.5-2v-4z"/>',
         'call'   => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
     ];
     return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' . ($p[$n] ?? '') . '</svg>';
@@ -165,4 +168,12 @@ function business_jsonld(string $site): string {
     if (($C['licence'] ?? '') !== '') $data['hasCredential'] = ['@type' => 'EducationalOccupationalCredential', 'credentialCategory' => 'license', 'name' => 'مجوز فعالیت شمارهٔ ' . $C['licence'], 'identifier' => $C['licence']];
     $data = array_filter($data, fn($v) => $v !== null && $v !== []);
     return json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
+}
+
+function social_icon(string $url): string {
+    if (str_contains($url, 'instagram')) return icon('insta');
+    if (str_contains($url, 't.me')) return icon('tg');
+    if (str_contains($url, 'ble.ir')) return icon('bale');
+    if (str_contains($url, 'rubika')) return icon('rubika');
+    return icon('chat');
 }
