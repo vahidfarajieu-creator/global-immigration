@@ -33,6 +33,7 @@ return [
         ['کانال بله', 'https://ble.ir/amitismohajer_2', '@amitismohajer_2'],
         ['کانال بله', 'https://ble.ir/amitismohajer1', '@amitismohajer1'],
         ['کانال روبیکا', 'https://rubika.ir/amitismohajer', '@amitismohajer'],
+        ['کانال تلگرام', 'https://t.me/amitismohajer', '@amitismohajer'],
     ],
     // متن کوتاه دربارهٔ شرکت؛ خالی بماند تا متن تأییدشده ارسال شود.
     'about'     => '',
