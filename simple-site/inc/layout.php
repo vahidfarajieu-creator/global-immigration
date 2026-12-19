@@ -98,9 +98,8 @@ function contact_lines(bool $full = false): void {
     }
     if ($C['email'] !== '') echo '<p><a href="mailto:' . e($C['email']) . '" dir="ltr">' . e($C['email']) . '</a></p>';
     if ($C['hours'] !== '') echo '<p class="muted">' . e(fa_digits($C['hours'])) . '</p>';
-    $show = $full ? $socials : array_slice($socials, 0, 1);
+    $show = $full ? $socials : [];
     foreach ($show as [$label, $url, $handle]) echo '<p><a href="' . e($url) . '" rel="noopener" target="_blank">' . e($label) . ' <span dir="ltr">' . e($handle) . '</span></a></p>';
-    if (!$full) echo '<p><a href="contact.php">همهٔ شماره‌ها و کانال‌ها</a></p>';
 }
 
 // Small inline icons (stroke = currentColor).
