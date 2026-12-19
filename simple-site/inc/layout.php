@@ -129,7 +129,9 @@ function person_card(array $m, int $i = 0): void {
     if ($num !== '') {
         echo '<p class="num" dir="ltr">' . e(fa_digits($m['phone'])) . '</p><div class="acts">';
         echo '<a class="act call" href="tel:' . e($num) . '">' . icon('phone') . 'تماس</a>';
-        echo '<a class="act" href="sms:' . e($num) . '">' . icon('sms') . 'پیامک</a></div>';
+        echo '<a class="act" href="sms:' . e($num) . '">' . icon('sms') . 'پیامک</a>';
+        if (!empty($m['bale'])) echo '<a class="act bale" href="https://ble.ir/' . e(ltrim($m['bale'], '@')) . '" target="_blank" rel="noopener" title="گفتگو در بله" aria-label="گفتگو در بله با ' . e($m['name']) . '">' . icon('chat') . '<span>بله</span></a>';
+        echo '</div>';
     }
     echo '</div>';
 }

@@ -139,3 +139,6 @@ textarea{min-height:150px;resize:vertical}
 .spin{display:block;animation:turn 8s linear infinite;transform-style:preserve-3d}
 @keyframes turn{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.act.bale{background:#E3F6F3;border-color:#BFE7E0;color:#13806F;padding:8px 12px}
+.act.bale:hover{background:#CDEFE9}
+.acts{flex-wrap:wrap}
