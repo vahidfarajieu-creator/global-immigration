@@ -165,3 +165,8 @@ textarea{min-height:150px;resize:vertical}
 .legal-bar{background:var(--green-deep);border-bottom:2px solid var(--accent)}
 .legal-bar .agency{color:#F1D98A;opacity:1}
 .site-footer{border-top:3px solid var(--accent)}
+/* Single consulting area on the home page */
+.focus-card{max-width:520px;border-inline-start:4px solid var(--accent)}
+.focus-card p{color:var(--muted);margin:0}
+.focus-card{max-width:none;margin-bottom:20px}
+.services .card h3{color:var(--green)}
