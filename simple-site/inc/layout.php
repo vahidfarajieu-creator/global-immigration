@@ -182,7 +182,7 @@ function business_jsonld(string $site): string {
         '@id' => $site . '/#business',
         'name' => $C['brand'],
         'alternateName' => $C['alt_names'] ?? [],
-        'description' => 'مشاورهٔ مهاجرت کاری در تهران.',
+        'description' => 'مشاوره و مجری کاریابی بین‌المللی و مهاجرت کاری با مجوز رسمی، دفتر تهران.',
         'url' => $site . '/',
         'logo' => $site . '/assets/apple-touch-icon.png',
         'image' => $site . '/assets/poster-600.jpg',
