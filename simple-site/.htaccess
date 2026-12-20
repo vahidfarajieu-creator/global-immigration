@@ -18,3 +18,6 @@ DirectoryIndex index.php
 # RewriteEngine On
 # RewriteCond %{HTTPS} off
 # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Serve the welcome chime with the right type
+AddType audio/mpeg .mp3
