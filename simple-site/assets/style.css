@@ -170,3 +170,14 @@ textarea{min-height:150px;resize:vertical}
 .focus-card p{color:var(--muted);margin:0}
 .focus-card{max-width:none;margin-bottom:20px}
 .services .card h3{color:var(--green)}
+/* Metallic gold, like the swoosh on the logo */
+:root{--gold-metal:linear-gradient(135deg,#7A5A16 0%,#B8902F 18%,#F6DC8A 40%,#FFF3C4 48%,#D4AF37 62%,#8F6B1E 82%,#E2BE5E 100%)}
+.btn-gold{background:var(--gold-metal);background-size:180% 180%;background-position:0 0;color:#0F2A5A;font-weight:700;border:1px solid #9C7A26;box-shadow:0 4px 14px rgba(140,105,30,.35),inset 0 1px 0 rgba(255,255,255,.55);transition:background-position .5s,box-shadow .2s}
+.btn-gold:hover{background:var(--gold-metal);background-size:180% 180%;background-position:100% 100%;box-shadow:0 6px 18px rgba(140,105,30,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+.section-title:after{background:var(--gold-metal);height:3px;width:64px}
+nav a[aria-current=page]{border-bottom-color:transparent;border-image:var(--gold-metal) 1}
+.legal-bar,.site-footer{border-image:var(--gold-metal) 1}
+.hero:after{background:var(--gold-metal);opacity:.28}
+.focus-card{position:relative;overflow:hidden;border-inline-start:1px solid var(--line)}
+.focus-card:before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:0;width:6px;background:var(--gold-metal)}
+.site-footer .label,.legal-bar .agency{background:var(--gold-metal);-webkit-background-clip:text;background-clip:text;color:transparent}
