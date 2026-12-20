@@ -28,7 +28,7 @@ function page_head(string $title, string $active, string $description): void {
 <meta name="theme-color" content="#4E7D32">
 <link rel="preload" href="assets/fonts/Vazirmatn-FD-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/amiri-brand.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=14">
+<link rel="stylesheet" href="assets/style.css?v=15">
 <link rel="icon" href="assets/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:image" content="<?= e($site) ?>/assets/poster-600.jpg">
@@ -39,13 +39,14 @@ function page_head(string $title, string $active, string $description): void {
 <a class="skip" href="#main">رفتن به محتوای اصلی</a>
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="index.php"><span class="spin-wrap"><img class="spin" src="assets/logo-header.jpg" alt="" width="52" height="78"></span><span class="brand-col"><span><?= e($C['brand']) ?></span><?php if ($C['licence'] !== ''): ?><small class="lic">شمارهٔ مجوز: <?= e(fa_digits($C['licence'])) ?></small><?php endif; ?></span></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">منو</button>
+    <a class="brand" href="index.php"><span class="brand-col"><span><?= e($C['brand']) ?></span><?php if ($C['licence'] !== ''): ?><small class="lic">شمارهٔ مجوز: <?= e(fa_digits($C['licence'])) ?></small><?php endif; ?></span></a>
     <nav id="nav" aria-label="منوی اصلی">
       <?php foreach ($nav as $href => $label): ?>
         <a href="<?= $href ?>"<?= $href === $active ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
       <?php endforeach; ?>
     </nav>
+    <a class="brand brand-logo" href="index.php" tabindex="-1" aria-hidden="true"><span class="spin-wrap"><img class="spin" src="assets/logo-header.jpg" alt="" width="52" height="78"></span></a>
   </div>
 </header>
 <main id="main">
