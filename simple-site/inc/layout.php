@@ -73,6 +73,22 @@ function page_foot(): void {
   </div>
   <div class="wrap copyright">© <?= fa_digits((string) (int) date('Y')) ?> <?= e($C['brand']) ?>. تمامی حقوق محفوظ است.</div>
 </footer>
+<script>
+/* Cabin welcome chime: browsers block sound until the visitor interacts,
+   so it plays on the first tap, click or key press, once per visit. */
+(function () {
+  try { if (sessionStorage.getItem('chimed')) return; } catch (e) {}
+  var evs = ['pointerdown', 'keydown', 'touchstart'];
+  function play() {
+    evs.forEach(function (t) { document.removeEventListener(t, play, true); });
+    try { sessionStorage.setItem('chimed', '1'); } catch (e) {}
+    var a = new Audio('assets/welcome-chime.mp3');
+    a.volume = 0.6;
+    a.play().catch(function () {});
+  }
+  evs.forEach(function (t) { document.addEventListener(t, play, { capture: true, passive: true }); });
+})();
+</script>
 </body>
 </html>
 <?php
