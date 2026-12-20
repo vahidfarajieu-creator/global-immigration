@@ -17,7 +17,7 @@ page_head('', 'index.php', 'آمیتیس آذر (آمیتیس مهاجر)، کا
 
 <section>
   <div class="wrap">
-    <h2 class="section-title">دربارهٔ شرکت</h2>
+    <h2 class="section-title">دربارهٔ مؤسسه</h2>
     <?php if ($C['about'] !== ''): ?>
       <p class="intro"><?= nl2br(e($C['about'])) ?></p>
     <?php else: ?>
