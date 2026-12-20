@@ -27,8 +27,8 @@ function page_head(string $title, string $active, string $description): void {
 <meta property="og:locale" content="fa_IR">
 <meta name="theme-color" content="#0F2A5A">
 <link rel="preload" href="assets/fonts/Vazirmatn-FD-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/amiri-brand.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=26">
+<link rel="preload" href="assets/fonts/amiri-brand-v2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=27">
 <link rel="icon" href="assets/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:image" content="<?= e($site) ?>/assets/poster-600.jpg">
