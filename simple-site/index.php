@@ -8,7 +8,7 @@ page_head('', 'index.php', 'آمیتیس آذر (آمیتیس مهاجر)، کا
     <p class="lead">به‌عنوان مؤسسهٔ کاریابی بین‌المللی دارای مجوز رسمی، برای شما در خارج از کشور کار پیدا می‌کنیم، پروندهٔ ویزای کاری‌تان را تشکیل می‌دهیم و پیگیری می‌کنیم و تا روز شروع کار کنارتان هستیم.</p>
     <div class="btns">
       <a class="btn btn-gold" href="appointment.php">درخواست وقت مشاوره</a>
-      <a class="btn btn-line" href="destinations.php">کشورها و شرایط</a>
+      <a class="btn btn-line" href="destinations.php">کشورها و مشاغل</a>
     </div>
    </div>
    <img class="hero-logo" src="assets/poster-600.jpg" alt="لوگوی <?= e($C['brand']) ?>" width="600" height="900">

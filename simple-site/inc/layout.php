@@ -6,7 +6,7 @@ function fa_digits(string $s): string { return strtr($s, ['0'=>'۰','1'=>'۱','2
 
 function page_head(string $title, string $active, string $description): void {
     global $C;
-    $nav = ['index.php' => 'دربارهٔ شرکت', 'destinations.php' => 'کشورها و شرایط', 'appointment.php' => 'درخواست وقت مشاوره', 'team.php' => 'همکاران ما', 'contact.php' => 'تماس با ما'];
+    $nav = ['index.php' => 'دربارهٔ شرکت', 'destinations.php' => 'کشورها و مشاغل', 'appointment.php' => 'درخواست وقت مشاوره', 'team.php' => 'همکاران ما', 'contact.php' => 'تماس با ما'];
     $full = $title === '' ? $C['brand'] . ' | ' . ($C['seo_home_title'] ?? $C['tagline']) : $title . ' | ' . $C['brand'];
     $site = rtrim($C['site_url'] ?? 'https://amitisazar.com', '/');
     $canonical = $site . '/' . ($active === 'index.php' ? '' : $active);
