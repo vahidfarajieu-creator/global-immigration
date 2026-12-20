@@ -218,3 +218,23 @@ nav a[aria-current=page]{border-bottom-color:transparent;border-image:var(--gold
 .jobs li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .jobs li span{display:block;color:var(--muted);font-size:.92rem}
 @media(max-width:640px){.country-head{align-items:flex-start}.country-head .flag{width:48px;height:36px}.country-head h2{font-size:1.15rem}}
+/* Persian date picker */
+.jdp{position:relative}
+.jdp-field{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:right;font:inherit;padding:12px 14px;border:1px solid #c9d3e3;border-radius:10px;background:#fff;color:inherit;cursor:pointer}
+.jdp-field.empty span:first-child{color:#7a8699}
+.jdp-field:focus-visible{outline:3px solid rgba(212,175,55,.45);outline-offset:1px}
+.jdp-pop{position:absolute;z-index:40;top:calc(100% + 6px);right:0;width:300px;max-width:calc(100vw - 32px);background:#fff;border:1px solid #d8e0ec;border-radius:14px;box-shadow:0 12px 32px rgba(15,42,90,.18);padding:12px}
+.jdp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:var(--green-deep)}
+.jdp-nav{width:34px;height:34px;border-radius:50%;border:1px solid #d8e0ec;background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--green-deep)}
+.jdp-nav:disabled{opacity:.35;cursor:default}
+.jdp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.jdp-wd{font-size:.8rem;color:#6b778a;padding:4px 0;font-weight:700}
+.jdp-wd.fri,.jdp-day.fri{color:#b3261e}
+.jdp-day{font:inherit;aspect-ratio:1;border:0;border-radius:8px;background:none;cursor:pointer;color:#1d2635}
+.jdp-day:hover:not(:disabled){background:#eef3fb}
+.jdp-day.today{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.jdp-day.sel{background:var(--green);color:#fff}
+.jdp-day:disabled{color:#c2c9d4;cursor:default}
+.jdp-foot{display:flex;justify-content:space-between;margin-top:8px}
+.jdp-foot button{font:inherit;border:0;background:none;color:var(--green);cursor:pointer;padding:6px 8px;font-weight:700}
+.jdp-ico{color:var(--green);flex:none}

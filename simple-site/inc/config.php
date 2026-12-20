@@ -37,6 +37,6 @@ return [
         ['کانال تلگرام', 'https://t.me/amitismohajer', '@amitismohajer'],
         ['کانال روبیکا', 'https://rubika.ir/amitismohajer', '@amitismohajer'],
     ],
-    // متن کوتاه دربارهٔ شرکت؛ خالی بماند تا متن تأییدشده ارسال شود.
+    // متن کوتاه دربارهٔ مؤسسه؛ خالی بماند تا متن تأییدشده ارسال شود.
     'about'     => '',
 ];

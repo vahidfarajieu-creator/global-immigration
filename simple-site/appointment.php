@@ -1,4 +1,4 @@
-<?php require __DIR__ . '/inc/layout.php'; require __DIR__ . '/inc/form.php';
+<?php require __DIR__ . '/inc/layout.php'; require __DIR__ . '/inc/form.php'; require __DIR__ . '/inc/jalali.php';
 form_start();
 $countries = [];
 foreach (require __DIR__ . '/inc/jobs.php' as $code => $d) $countries[strtoupper($code)] = $d['name'];
@@ -16,12 +16,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($v['country'] !== '' && !isset($countries[$v['country']])) $errors[] = 'کشور مقصد را از فهرست انتخاب کنید.';
     if (!isset($purposes[$v['purpose']])) $errors[] = 'هدف مهاجرت را انتخاب کنید.';
     if (!isset($modes[$v['mode']])) $errors[] = 'نوع جلسه را انتخاب کنید.';
-    if ($v['date'] !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $v['date'])) $errors[] = 'تاریخ معتبر نیست.';
+    if ($v['date'] !== '' && (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $v['date']) || !checkdate((int) substr($v['date'], 5, 2), (int) substr($v['date'], 8, 2), (int) substr($v['date'], 0, 4)))) $errors[] = 'تاریخ معتبر نیست.';
     if (!$v['consent']) $errors[] = 'برای پیگیری درخواست، موافقت با تماس لازم است.';
     $result = $errors ? ['ok' => false, 'errors' => $errors] : form_send('درخواست وقت مشاوره: ' . $v['name'], [
         'نام' => $v['name'], 'تلفن' => $v['phone'], 'ایمیل' => $v['email'],
         'کشور مقصد' => $countries[$v['country']] ?? 'مشخص نشده', 'شغل انتخابی' => $v['job'] !== '' ? $v['job'] : '-', 'هدف' => $purposes[$v['purpose']], 'نوع جلسه' => $modes[$v['mode']],
-        'تاریخ پیشنهادی (میلادی)' => $v['date'], 'زمان' => $times[$v['time']] ?? '-', 'توضیحات' => $v['message'],
+        'تاریخ پیشنهادی' => $v['date'] !== '' ? jalali_label($v['date']) . ' (میلادی: ' . $v['date'] . ')' : '-', 'زمان' => $times[$v['time']] ?? '-', 'توضیحات' => $v['message'],
     ], $v['email']);
     if ($result['ok']) $v = [];
 }
@@ -79,4 +79,5 @@ page_head('رزرو وقت مشاوره مهاجرت', 'appointment.php', 'رز�
     <div class="card"><h3>پیش از جلسه</h3><p>اگر مدرک تحصیلی، سوابق کاری یا نتیجهٔ آزمون زبان دارید، آن‌ها را آماده کنید تا ارزیابی دقیق‌تری داشته باشیم.</p></div>
   </aside>
 </div></section>
+<script src="assets/jalali-picker.js?v=1" defer></script>
 <?php page_foot();
