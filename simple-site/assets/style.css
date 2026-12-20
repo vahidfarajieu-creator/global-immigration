@@ -189,3 +189,10 @@ nav a[aria-current=page]{border-bottom-color:transparent;border-image:var(--gold
 /* Menu button: blue border */
 .menu-btn{border:2px solid var(--green);border-radius:10px;color:var(--green-deep);font-weight:700;padding:5px 16px}
 .menu-btn:hover,.menu-btn[aria-expanded=true]{background:var(--pista-soft)}
+/* Key notes on the home page */
+.key-notes{margin-top:24px;position:relative;overflow:hidden;border-inline-start:1px solid var(--line)}
+.key-notes:before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:0;width:6px;background:var(--gold-metal)}
+.key-notes strong{display:block;font-size:1.1rem;color:var(--green-deep);margin-bottom:6px}
+.key-notes ul{margin:0 0 16px;padding-inline-start:20px}
+.key-notes li{margin-bottom:6px}
+.key-notes li::marker{color:#B8902F}
