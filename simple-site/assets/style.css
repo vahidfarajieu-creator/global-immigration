@@ -184,3 +184,6 @@ nav a[aria-current=page]{border-bottom-color:transparent;border-image:var(--gold
 /* Bigger official name bar text */
 .legal-bar{font-size:1.02rem;font-weight:500;padding:8px 0}
 @media(max-width:640px){.legal-bar{font-size:.86rem;padding:6px 0}}
+/* Menu button: a little in from the edge, with a shiny gold border */
+.menu-btn{margin-inline-start:12px;border:2px solid transparent;border-radius:10px;padding:6px 16px;font-weight:700;color:var(--green-deep);background:linear-gradient(#fff,#fff) padding-box,var(--gold-metal) border-box;box-shadow:0 2px 10px rgba(140,105,30,.25)}
+.menu-btn:hover,.menu-btn[aria-expanded=true]{background:linear-gradient(#FFFBEF,#FFFBEF) padding-box,var(--gold-metal) border-box}
