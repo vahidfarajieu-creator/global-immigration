@@ -28,7 +28,7 @@ function page_head(string $title, string $active, string $description): void {
 <meta name="theme-color" content="#4E7D32">
 <link rel="preload" href="assets/fonts/Vazirmatn-FD-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/amiri-brand.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=16">
+<link rel="stylesheet" href="assets/style.css?v=17">
 <link rel="icon" href="assets/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:image" content="<?= e($site) ?>/assets/poster-600.jpg">
@@ -37,6 +37,9 @@ function page_head(string $title, string $active, string $description): void {
 </head>
 <body>
 <a class="skip" href="#main">رفتن به محتوای اصلی</a>
+<?php if (($C['legal_name'] ?? '') !== ''): ?>
+<div class="legal-bar"><div class="wrap"><?= e($C['legal_name']) ?><?php if ($C['licence'] !== ''): ?> به شمارهٔ مجوز <?= e(fa_digits($C['licence'])) ?><?php endif; ?><?php if (($C['reg_no'] ?? '') !== ''): ?> و شمارهٔ ثبت <?= e(fa_digits($C['reg_no'])) ?><?php endif; ?><?php if (($C['agency_name'] ?? '') !== ''): ?> <span class="agency">(نام کاریابی: <?= e($C['agency_name']) ?>)</span><?php endif; ?></div></div>
+<?php endif; ?>
 <header class="site-header">
   <div class="wrap header-row">
     <button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">منو</button>
@@ -195,6 +198,7 @@ function business_jsonld(string $site): string {
         'knowsLanguage' => 'fa',
     ];
     if (($C['licence'] ?? '') !== '') $data['hasCredential'] = ['@type' => 'EducationalOccupationalCredential', 'credentialCategory' => 'license', 'name' => 'مجوز فعالیت شمارهٔ ' . $C['licence'], 'identifier' => $C['licence']];
+    if (($C['legal_name'] ?? '') !== '') $data['legalName'] = $C['legal_name'];
     $data = array_filter($data, fn($v) => $v !== null && $v !== []);
     return json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
 }

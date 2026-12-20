@@ -156,3 +156,7 @@ textarea{min-height:150px;resize:vertical}
 /* Bigger avatar circle on team cards */
 .avatar{width:120px;height:120px;font-size:2.6rem}
 .avatar .ico{width:50px;height:50px}
+/* Official name, licence and registration number above the header */
+.legal-bar{background:var(--green);color:#fff;font-size:.85rem;line-height:1.7;text-align:center;padding:6px 0}
+.legal-bar .agency{opacity:.85;white-space:nowrap}
+@media(max-width:640px){.legal-bar{font-size:.74rem;padding:5px 0}}

@@ -9,6 +9,10 @@ return [
     'alt_names' => ['آمیتیس مهاجر', 'Amitis Azar', 'Amitis Mohajer'],
     // شمارهٔ مجوز (از لوگوی شرکت)؛ خالی بماند تا نمایش داده نشود.
     'licence'   => '101885',
+    // نام رسمی ثبت‌شده، شمارهٔ ثبت و نام کاریابی؛ در نوار بالای همهٔ صفحه‌ها نمایش داده می‌شود.
+    'legal_name' => 'موسسه کاریابی بین‌المللی آمیتیس مهاجر آذرداد',
+    'reg_no'     => '54517',
+    'agency_name' => 'آمیتیس آذرداد',
     // نشانی ایمیلی که پیام‌های فرم تماس به آن ارسال می‌شود. تا خالی است، فرم پیام را نمی‌پذیرد.
     'mail_to'   => 'sec1.amitis@gmail.com',
     // فرستندهٔ ایمیل؛ باید ایمیلی روی همین دامنه باشد (مثلاً no-reply@amitisazar.com).
@@ -28,7 +32,7 @@ return [
     'hours'     => 'شنبه تا چهارشنبه ۹ صبح تا ۱۷، پنجشنبه‌ها ۹ صبح تا ۱۳',
     // شبکه‌های اجتماعی و کانال‌ها: [عنوان، نشانی، نام کاربری]
     'socials'   => [
-        ['اینستاگرام کاریاب', 'https://instagram.com/karyab_int', '@karyab_int'],
+        ['اینستاگرام مجموعه', 'https://instagram.com/karyab_int', '@karyab_int'],
         ['کانال بله', 'https://ble.ir/amitismohajer', '@amitismohajer'],
         ['کانال تلگرام', 'https://t.me/amitismohajer', '@amitismohajer'],
         ['کانال روبیکا', 'https://rubika.ir/amitismohajer', '@amitismohajer'],
