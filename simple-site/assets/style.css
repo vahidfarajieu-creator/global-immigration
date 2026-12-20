@@ -181,3 +181,6 @@ nav a[aria-current=page]{border-bottom-color:transparent;border-image:var(--gold
 .focus-card{position:relative;overflow:hidden;border-inline-start:1px solid var(--line)}
 .focus-card:before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:0;width:6px;background:var(--gold-metal)}
 .site-footer .label,.legal-bar .agency{background:var(--gold-metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Bigger official name bar text */
+.legal-bar{font-size:1.02rem;font-weight:500;padding:8px 0}
+@media(max-width:640px){.legal-bar{font-size:.86rem;padding:6px 0}}
