@@ -184,3 +184,8 @@ nav a[aria-current=page]{border-bottom-color:transparent;border-image:var(--gold
 /* Bigger official name bar text */
 .legal-bar{font-size:1.02rem;font-weight:500;padding:8px 0}
 @media(max-width:640px){.legal-bar{font-size:.86rem;padding:6px 0}}
+/* Brand name in the header: shiny gold outline on the letters */
+.site-header .brand .brand-col>span{text-shadow:-1px -1px 0 #FFF3C4,1px -1px 0 #F6DC8A,-1px 1px 0 #B8902F,1px 1px 0 #8F6B1E,0 -1.6px 0 #F8E08E,0 1.6px 0 #9C7A26,1.6px 0 0 #D4AF37,-1.6px 0 0 #E2BE5E,0 2px 8px rgba(212,175,55,.45)}
+/* Menu button: blue border */
+.menu-btn{border:2px solid var(--green);border-radius:10px;color:var(--green-deep);font-weight:700;padding:5px 16px}
+.menu-btn:hover,.menu-btn[aria-expanded=true]{background:var(--pista-soft)}
