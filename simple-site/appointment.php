@@ -1,14 +1,13 @@
 <?php require __DIR__ . '/inc/layout.php'; require __DIR__ . '/inc/form.php';
 form_start();
-$regions = require __DIR__ . '/inc/countries.php';
 $countries = [];
-foreach ($regions as $list) foreach ($list as $iso => $c) $countries[$iso] = $c['name'];
+foreach (require __DIR__ . '/inc/jobs.php' as $code => $d) $countries[strtoupper($code)] = $d['name'];
 $purposes = ['work' => 'کار', 'other' => 'سایر / هنوز مطمئن نیستم'];
 $times = ['morning' => 'صبح', 'afternoon' => 'بعدازظهر', 'any' => 'فرقی نمی‌کند'];
 $modes = ['in_person' => 'حضوری', 'phone' => 'تلفنی', 'online' => 'آنلاین (تماس تصویری)'];
 $result = null; $v = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $v = ['name' => clean('name', 100), 'phone' => clean('phone', 30), 'email' => clean('email', 200), 'country' => clean('country', 2), 'purpose' => clean('purpose', 20),
+    $v = ['name' => clean('name', 100), 'phone' => clean('phone', 30), 'email' => clean('email', 200), 'country' => clean('country', 2), 'purpose' => clean('purpose', 20), 'job' => clean('job', 150),
           'mode' => clean('mode', 20), 'date' => clean('date', 10), 'time' => clean('time', 20), 'message' => clean('message', 2000, true), 'consent' => isset($_POST['consent'])];
     $errors = [];
     if (mb_strlen($v['name']) < 2) $errors[] = 'نام و نام خانوادگی را وارد کنید.';
@@ -21,12 +20,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$v['consent']) $errors[] = 'برای پیگیری درخواست، موافقت با تماس لازم است.';
     $result = $errors ? ['ok' => false, 'errors' => $errors] : form_send('درخواست وقت مشاوره: ' . $v['name'], [
         'نام' => $v['name'], 'تلفن' => $v['phone'], 'ایمیل' => $v['email'],
-        'کشور مقصد' => $countries[$v['country']] ?? 'مشخص نشده', 'هدف' => $purposes[$v['purpose']], 'نوع جلسه' => $modes[$v['mode']],
+        'کشور مقصد' => $countries[$v['country']] ?? 'مشخص نشده', 'شغل انتخابی' => $v['job'] !== '' ? $v['job'] : '-', 'هدف' => $purposes[$v['purpose']], 'نوع جلسه' => $modes[$v['mode']],
         'تاریخ پیشنهادی (میلادی)' => $v['date'], 'زمان' => $times[$v['time']] ?? '-', 'توضیحات' => $v['message'],
     ], $v['email']);
     if ($result['ok']) $v = [];
 }
 $pre = $v['country'] ?? strtoupper((string) ($_GET['country'] ?? ''));
+$preJob = $v['job'] ?? mb_substr(trim((string) ($_GET['job'] ?? '')), 0, 150);
+if (!$v && $preJob !== '') $v['purpose'] = 'work';
 page_head('رزرو وقت مشاوره مهاجرت', 'appointment.php', 'رزرو وقت مشاورهٔ مهاجرت حضوری در دفتر میرداماد تهران، تلفنی یا آنلاین با کارشناسان آمیتیس آذر. فرم کوتاه را پر کنید تا با شما تماس بگیریم.'); ?>
 <div class="page-head"><div class="wrap">
   <h1>درخواست وقت مشاوره</h1>
@@ -52,6 +53,7 @@ page_head('رزرو وقت مشاوره مهاجرت', 'appointment.php', 'رز�
             <?php foreach ($countries as $iso => $n): ?><option value="<?= e($iso) ?>"<?= $pre === $iso ? ' selected' : '' ?>><?= e($n) ?></option><?php endforeach; ?>
           </select></div>
       </div>
+      <div class="field"><label for="job">شغل مورد نظر</label><input id="job" name="job" maxlength="150" value="<?= e($preJob) ?>" placeholder="اگر شغل خاصی را در صفحهٔ کشورها و مشاغل انتخاب کرده‌اید"></div>
       <div class="row">
         <div class="field"><label for="purpose">هدف مهاجرت *</label>
           <select id="purpose" name="purpose" required><option value="">انتخاب کنید</option>
