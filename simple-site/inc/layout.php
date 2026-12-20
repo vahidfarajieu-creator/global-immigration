@@ -75,19 +75,32 @@ function page_foot(): void {
   <div class="wrap copyright">© <?= fa_digits((string) (int) date('Y')) ?> <?= e($C['brand']) ?>. تمامی حقوق محفوظ است.</div>
 </footer>
 <script>
-/* Cabin welcome chime: browsers block sound until the visitor interacts,
-   so it plays on the first tap, click or key press, once per visit. */
+/* Cabin welcome chime, once per visit. We try to play it as soon as the
+   page loads; where the browser blocks sound until the visitor interacts,
+   it plays on the first tap, click or key press instead.
+   Phones only allow sound from touchend/pointerup/click, not touchstart,
+   so we listen to those and only mark it played once it really played. */
 (function () {
   try { if (sessionStorage.getItem('chimed')) return; } catch (e) {}
-  var evs = ['pointerdown', 'keydown', 'touchstart'];
+  var evs = ['pointerup', 'touchend', 'click', 'keydown'];
+  var a = new Audio('assets/welcome-chime.mp3');
+  a.preload = 'auto';
+  a.volume = 0.8;
+  var busy = false;
+  function stop() { evs.forEach(function (t) { document.removeEventListener(t, play, true); }); }
   function play() {
-    evs.forEach(function (t) { document.removeEventListener(t, play, true); });
-    try { sessionStorage.setItem('chimed', '1'); } catch (e) {}
-    var a = new Audio('assets/welcome-chime.mp3');
-    a.volume = 0.6;
-    a.play().catch(function () {});
+    if (busy) return;
+    busy = true;
+    var p = a.play();
+    if (p && p.then) {
+      p.then(function () {
+        stop();
+        try { sessionStorage.setItem('chimed', '1'); } catch (e) {}
+      }).catch(function () { busy = false; });
+    } else { stop(); }
   }
   evs.forEach(function (t) { document.addEventListener(t, play, { capture: true, passive: true }); });
+  play();
 })();
 </script>
 </body>
