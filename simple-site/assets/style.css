@@ -149,3 +149,5 @@ textarea{min-height:150px;resize:vertical}
 .foot-socials .social small{color:rgba(255,255,255,.7)}
 @media(max-width:380px){.foot-socials{grid-template-columns:1fr}}
 .foot-socials .social span{font-size:.9rem;white-space:nowrap}.foot-socials .social{min-width:0;overflow:hidden}
+/* Header: menu on the right, logo and name on the left */
+.header-row{flex-direction:row-reverse}
