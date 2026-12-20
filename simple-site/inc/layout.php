@@ -28,7 +28,7 @@ function page_head(string $title, string $active, string $description): void {
 <meta name="theme-color" content="#0F2A5A">
 <link rel="preload" href="assets/fonts/Vazirmatn-FD-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/amiri-brand.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=18">
+<link rel="stylesheet" href="assets/style.css?v=19">
 <link rel="icon" href="assets/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:image" content="<?= e($site) ?>/assets/poster-600.jpg">
@@ -182,7 +182,7 @@ function business_jsonld(string $site): string {
         '@id' => $site . '/#business',
         'name' => $C['brand'],
         'alternateName' => $C['alt_names'] ?? [],
-        'description' => 'مشاورهٔ مهاجرت کاری، تحصیلی، خانوادگی و سرمایه‌گذاری در تهران.',
+        'description' => 'مشاورهٔ مهاجرت کاری در تهران.',
         'url' => $site . '/',
         'logo' => $site . '/assets/apple-touch-icon.png',
         'image' => $site . '/assets/poster-600.jpg',

@@ -3,7 +3,7 @@ form_start();
 $regions = require __DIR__ . '/inc/countries.php';
 $countries = [];
 foreach ($regions as $list) foreach ($list as $iso => $c) $countries[$iso] = $c['name'];
-$purposes = ['work' => 'کار', 'study' => 'تحصیل', 'family' => 'خانوادگی', 'investment' => 'سرمایه‌گذاری و کارآفرینی', 'other' => 'سایر / هنوز مطمئن نیستم'];
+$purposes = ['work' => 'کار', 'other' => 'سایر / هنوز مطمئن نیستم'];
 $times = ['morning' => 'صبح', 'afternoon' => 'بعدازظهر', 'any' => 'فرقی نمی‌کند'];
 $modes = ['in_person' => 'حضوری', 'phone' => 'تلفنی', 'online' => 'آنلاین (تماس تصویری)'];
 $result = null; $v = [];
