@@ -133,8 +133,9 @@ textarea{min-height:150px;resize:vertical}
 .card.warm{background:linear-gradient(160deg,#fff,#FBF5E3)}
 .brand .brand-col{display:flex;flex-direction:column;font-family:inherit;font-size:inherit;line-height:1}
 .brand .brand-col>span{line-height:1.25}
-.brand .lic{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:500;font-size:.8rem;color:var(--muted);margin-top:2px}
-@media(max-width:640px){.brand .lic{font-size:.7rem}}
+.brand .lic{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:500;font-size:.95rem;color:var(--muted);margin-top:2px}
+@media(max-width:640px){.brand .lic{font-size:.8rem;line-height:1.5}.brand .lic-org{display:block}}
+.brand .lic .lic-org{font:inherit;line-height:inherit;color:inherit;text-shadow:none}
 /* Logo turning slowly around itself */
 .spin-wrap{display:inline-block;perspective:600px;flex:none}
 .spin{display:block;animation:turn 8s linear infinite}

@@ -43,7 +43,7 @@ function page_head(string $title, string $active, string $description): void {
 <header class="site-header">
   <div class="wrap header-row">
     <button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">منو</button>
-    <a class="brand" href="index.php"><span class="brand-col"><span><?= e($C['brand']) ?></span><?php if ($C['licence'] !== ''): ?><small class="lic">شمارهٔ مجوز: <?= e(fa_digits($C['licence'])) ?></small><?php endif; ?></span></a>
+    <a class="brand" href="index.php"><span class="brand-col"><span><?= e($C['brand']) ?></span><?php if ($C['licence'] !== ''): ?><small class="lic">شمارهٔ مجوز: <?= e(fa_digits($C['licence'])) ?> <span class="lic-org">از وزارت تعاون، کار و رفاه اجتماعی</span></small><?php endif; ?></span></a>
     <nav id="nav" aria-label="منوی اصلی">
       <?php foreach ($nav as $href => $label): ?>
         <a href="<?= $href ?>"<?= $href === $active ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
