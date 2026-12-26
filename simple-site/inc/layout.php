@@ -1,8 +1,15 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/jalali.php';
 $C = require __DIR__ . '/config.php';
 function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 function fa_digits(string $s): string { return strtr($s, ['0'=>'۰','1'=>'۱','2'=>'۲','3'=>'۳','4'=>'۴','5'=>'۵','6'=>'۶','7'=>'۷','8'=>'۸','9'=>'۹']); }
+
+// Current Jalali year in Tehran, so the footer moves on by itself at Nowruz.
+function jalali_year(string $when = 'now'): int {
+    $d = new DateTime($when, new DateTimeZone('Asia/Tehran'));
+    return jalali_from_gregorian((int) $d->format('Y'), (int) $d->format('n'), (int) $d->format('j'))[0];
+}
 
 // $path: canonical address when it differs from the menu item; $index = false keeps the page out of Google.
 function page_head(string $title, string $active, string $description, string $path = '', bool $index = true): void {
@@ -76,7 +83,7 @@ function page_foot(): void {
       <p class="muted small">اطلاعات این وب‌سایت عمومی است و مشاورهٔ حقوقی محسوب نمی‌شود. تصمیم دربارهٔ هر درخواست مهاجرت فقط با مرجع دولتی مربوط است و ما هیچ نتیجه‌ای را تضمین نمی‌کنیم.</p>
     </div>
   </div>
-  <div class="wrap copyright">© ۱۴۰۱ تاکنون، <?= e($C['brand']) ?>. تمامی حقوق محفوظ است.</div>
+  <div class="wrap copyright">© ۱۴۰۱ - <?= fa_digits((string) jalali_year()) ?> <?= e($C['brand']) ?>. تمامی حقوق محفوظ است.</div>
 </footer>
 <script>
 /* Cabin welcome chime, once per visit. We try to play it as soon as the

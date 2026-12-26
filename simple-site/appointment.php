@@ -1,4 +1,4 @@
-<?php require __DIR__ . '/inc/layout.php'; require __DIR__ . '/inc/form.php'; require __DIR__ . '/inc/jalali.php';
+<?php require __DIR__ . '/inc/layout.php'; require __DIR__ . '/inc/form.php'; require_once __DIR__ . '/inc/jalali.php';
 form_start();
 $countries = [];
 foreach (require __DIR__ . '/inc/jobs.php' as $code => $d) $countries[strtoupper($code)] = $d['name'];
