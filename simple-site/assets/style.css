@@ -249,3 +249,5 @@ nav.flag-nav a:hover{border-color:var(--accent)}
 .field-err{margin:6px 0 0;color:#b3261e;font-size:.88rem;font-weight:500}
 .field-err:before{content:"⚠ "}
 .field.bad input,.field.bad select,.field.bad textarea,.field.bad .jdp-field{border-color:#b3261e;background:#fff7f6}
+/* Header logo (left side): transparent image, so no card shape or shadow behind it */
+.site-header .brand-logo img{width:auto;border-radius:0;box-shadow:none}
