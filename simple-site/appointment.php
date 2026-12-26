@@ -80,7 +80,7 @@ page_head('رزرو وقت مشاوره مهاجرت کاری', 'appointment.php
             <?php foreach ($countries as $iso => $n): ?><option value="<?= e($iso) ?>"<?= $pre === $iso ? ' selected' : '' ?>><?= e($n) ?></option><?php endforeach; ?>
           </select><?= $err('country') ?></div>
       </div>
-      <div class="<?= $cls('job') ?>"><label for="job">شغل مورد نظر <?= $star ?></label><input id="job" name="job" required aria-describedby="err-job" maxlength="150" value="<?= e($preJob) ?>" placeholder="مثلاً جوشکار؛ اگر هنوز نمی‌دانید بنویسید «مشخص نیست»"><?= $err('job') ?></div>
+      <div class="<?= $cls('job') ?>"><label for="job">شغل مورد نظر <?= $star ?></label><input id="job" name="job" required aria-describedby="err-job" maxlength="150" value="<?= e($preJob) ?>" placeholder="اگر نمی‌دانید بنویسید «مشخص نیست»"><?= $err('job') ?></div>
       <div class="row">
         <div class="<?= $cls('purpose') ?>"><label for="purpose">هدف مهاجرت <?= $star ?></label>
           <select id="purpose" name="purpose" required aria-describedby="err-purpose"><option value="">انتخاب کنید</option>
