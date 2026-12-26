@@ -307,3 +307,4 @@ nav.flag-nav a:hover{border-color:var(--accent)}
 /* Six menu items on narrow desktop windows and tablets: keep them on one line */
 @media(min-width:821px) and (max-width:1099px){.site-header nav:not(.flag-nav){gap:14px}.site-header nav a{font-size:.85rem;white-space:nowrap}.brand .lic{font-size:.8rem;line-height:1.5}.brand .lic-org{display:block}.site-header .header-row{gap:12px}}
 @media(min-width:821px) and (max-width:899px){.site-header nav:not(.flag-nav){gap:10px}.site-header nav a{font-size:.8rem}.site-header .brand .brand-col>span{font-size:2.1rem}}
+.article ol{margin:0 0 12px;padding-inline-start:30px;list-style:persian}.article ol li::marker{font-weight:700}

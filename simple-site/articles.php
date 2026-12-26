@@ -16,7 +16,7 @@ if ($art):
     <?php foreach ($art['body'] as $s): ?>
       <?php if ($s[0] !== ''): ?><h2><?= e($s[0]) ?></h2><?php endif; ?>
       <?php foreach ($s[1] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
-      <?php if (!empty($s[2])): ?><ul><?php foreach ($s[2] as $li): ?><li><?= e($li) ?></li><?php endforeach; ?></ul><?php endif; ?>
+      <?php if (!empty($s[2])): $tag = ($s[3] ?? '') === 'ol' ? 'ol' : 'ul'; ?><<?= $tag ?>><?php foreach ($s[2] as $li): ?><li><?= e($li) ?></li><?php endforeach; ?></<?= $tag ?>><?php endif; ?>
     <?php endforeach; ?>
   </article>
 <?php else:
