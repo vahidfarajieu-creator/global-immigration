@@ -4,11 +4,12 @@
   'use strict';
   var form = document.getElementById('appointment-form');
   if (!form) return;
-  var names = ['name', 'phone', 'email', 'country', 'job', 'purpose', 'mode', 'date', 'time', 'message', 'consent'];
-  function latin(s) { return s.replace(/[۰-۹]/g, function (c) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c); }); }
+  var names = ['name', 'phone', 'email', 'country', 'age', 'job', 'purpose', 'mode', 'date', 'time', 'message', 'consent'];
+  function latin(s) { return s.replace(/[۰-۹٠-٩]/g, function (c) { return c.charCodeAt(0) & 15; }); }
   function valid(k) {
     var el = form.elements[k], v = el.value.trim();
     if (k === 'consent') return el.checked;
+    if (k === 'age') return /^\d{2}$/.test(latin(v)) && +latin(v) >= 15;
     if (k === 'phone') return /^\+?[0-9 \-]{8,20}$/.test(latin(v));
     if (k === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
     if (k === 'name' || k === 'job' || k === 'message') return v.length >= 2;

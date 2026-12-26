@@ -9,6 +9,7 @@ $modes = ['in_person' => 'حضوری', 'phone' => 'تلفنی', 'online' => 'آ�
 // Every field is mandatory. The same messages are used here and by assets/appointment-form.js.
 $messages = [
     'name' => 'نام و نام خانوادگی را وارد کنید.',
+    'age' => 'سن خود را به عدد وارد کنید (۱۵ تا ۹۹).',
     'phone' => 'شمارهٔ تماس معتبر وارد کنید.',
     'email' => 'ایمیل معتبر وارد کنید.',
     'country' => 'کشور مقصد را از فهرست انتخاب کنید.',
@@ -22,10 +23,11 @@ $messages = [
 ];
 $result = null; $v = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $v = ['name' => clean('name', 100), 'phone' => clean('phone', 30), 'email' => clean('email', 200), 'country' => clean('country', 2), 'purpose' => clean('purpose', 20), 'job' => clean('job', 150),
+    $v = ['name' => clean('name', 100), 'age' => latin_digits(clean('age', 3)), 'phone' => clean('phone', 30), 'email' => clean('email', 200), 'country' => clean('country', 2), 'purpose' => clean('purpose', 20), 'job' => clean('job', 150),
           'mode' => clean('mode', 20), 'date' => clean('date', 10), 'time' => clean('time', 20), 'message' => clean('message', 2000, true), 'consent' => isset($_POST['consent'])];
     $bad = [
         'name' => mb_strlen($v['name']) < 2,
+        'age' => !preg_match('/^\d{2}$/', $v['age']) || (int) $v['age'] < 15,
         'phone' => !valid_phone($v['phone']),
         'email' => !filter_var($v['email'], FILTER_VALIDATE_EMAIL),
         'country' => !isset($countries[$v['country']]),
@@ -39,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ];
     $errors = array_intersect_key($messages, array_filter($bad));
     $result = $errors ? ['ok' => false, 'errors' => $errors] : form_send('درخواست وقت مشاوره: ' . $v['name'], [
-        'نام' => $v['name'], 'تلفن' => $v['phone'], 'ایمیل' => $v['email'],
+        'نام' => $v['name'], 'سن' => $v['age'], 'تلفن' => $v['phone'], 'ایمیل' => $v['email'],
         'کشور مقصد' => $countries[$v['country']], 'شغل انتخابی' => $v['job'], 'هدف' => $purposes[$v['purpose']], 'نوع جلسه' => $modes[$v['mode']],
         'تاریخ پیشنهادی' => jalali_label($v['date']) . ' (میلادی: ' . $v['date'] . ')', 'زمان' => $times[$v['time']], 'توضیحات' => $v['message'],
     ], $v['email']);
@@ -80,7 +82,10 @@ page_head('رزرو وقت مشاوره مهاجرت کاری', 'appointment.php
             <?php foreach ($countries as $iso => $n): ?><option value="<?= e($iso) ?>"<?= $pre === $iso ? ' selected' : '' ?>><?= e($n) ?></option><?php endforeach; ?>
           </select><?= $err('country') ?></div>
       </div>
-      <div class="<?= $cls('job') ?>"><label for="job">شغل مورد نظر <?= $star ?></label><input id="job" name="job" required aria-describedby="err-job" maxlength="150" value="<?= e($preJob) ?>" placeholder="اگر نمی‌دانید بنویسید «مشخص نیست»"><?= $err('job') ?></div>
+      <div class="row">
+        <div class="<?= $cls('age') ?>"><label for="age">سن <?= $star ?></label><input id="age" name="age" required aria-describedby="err-age" maxlength="3" inputmode="numeric" value="<?= e(fa_digits($v['age'] ?? '')) ?>" placeholder="مثلاً ۳۲"><?= $err('age') ?></div>
+        <div class="<?= $cls('job') ?>"><label for="job">شغل مورد نظر <?= $star ?></label><input id="job" name="job" required aria-describedby="err-job" maxlength="150" value="<?= e($preJob) ?>" placeholder="اگر نمی‌دانید بنویسید «مشخص نیست»"><?= $err('job') ?></div>
+      </div>
       <div class="row">
         <div class="<?= $cls('purpose') ?>"><label for="purpose">هدف مهاجرت <?= $star ?></label>
           <select id="purpose" name="purpose" required aria-describedby="err-purpose"><option value="">انتخاب کنید</option>
@@ -107,5 +112,5 @@ page_head('رزرو وقت مشاوره مهاجرت کاری', 'appointment.php
   </aside>
 </div></section>
 <script src="assets/jalali-picker.js?v=2" defer></script>
-<script src="assets/appointment-form.js?v=1" defer></script>
+<script src="assets/appointment-form.js?v=2" defer></script>
 <?php page_foot();
