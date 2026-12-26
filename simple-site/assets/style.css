@@ -243,3 +243,11 @@ nav a[aria-current=page]{border-bottom-color:transparent;border-image:var(--gold
 nav.flag-nav{position:static;display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;margin-top:18px;padding:0;background:none;border:0;top:auto;left:auto;right:auto}
 nav.flag-nav a{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:.95rem}
 nav.flag-nav a:hover{border-color:var(--accent)}
+/* Mandatory fields on the appointment form */
+.req{color:#b3261e;font-weight:700}
+.req-note{margin:0 0 18px;padding:10px 14px;background:var(--gold-soft);border-inline-start:3px solid var(--accent);border-radius:8px;font-size:.95rem}
+.field-err{margin:6px 0 0;color:#b3261e;font-size:.88rem;font-weight:500}
+.field-err:before{content:"⚠ "}
+.field.bad input,.field.bad select,.field.bad textarea,.field.bad .jdp-field{border-color:#b3261e;background:#fff7f6}
+/* Header logo (left side): transparent image, so no card shape or shadow behind it */
+.site-header .brand-logo img{width:auto;border-radius:0;box-shadow:none}
