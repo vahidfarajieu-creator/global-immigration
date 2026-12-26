@@ -263,7 +263,7 @@ nav.flag-nav a:hover{border-color:var(--accent)}
 .offer-limits span{display:inline-flex;align-items:center;gap:6px;background:#B3261E;border-radius:999px;padding:3px 14px;font-size:.9rem;font-weight:700}
 .offer-limits .ico{width:16px;height:16px}
 .offer h2{font-size:clamp(1.55rem,4.4vw,2.7rem);margin:16px 0 4px;color:#F6DC8A;text-wrap:balance}
-.offer-sub{font-size:clamp(1.05rem,2.4vw,1.35rem);font-weight:700}
+.offer-sub{text-wrap:balance;font-size:clamp(1.05rem,2.4vw,1.35rem);font-weight:700}
 .offer .offer-flags{gap:16px 36px;margin:24px 0}
 .offer-flags li{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700}
 .offer-flags img{width:72px;height:54px;object-fit:cover;border-radius:10px;border:2px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.35)}
@@ -287,7 +287,7 @@ nav.flag-nav a:hover{border-color:var(--accent)}
 .offer-extras li{display:inline-flex;align-items:center;gap:10px;text-align:start}
 .offer-extras .ico{color:#F6DC8A;width:24px;height:24px}
 .offer .offer-foot{margin:0 -44px;padding:10px 20px;background:var(--gold-metal);color:var(--green-deep);font-weight:700;font-size:1.1rem}
-@media(max-width:640px){.offer-sec{padding:28px 0 0}.offer{padding:26px 16px 0;border-radius:22px}.offer .offer-foot{margin:0 -16px}.offer .offer-flags{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.offer-flags li{font-size:.88rem}.offer-flags img{width:56px;height:42px}.offer .offer-promise{font-size:1.02rem;padding:8px 14px}.offer .offer-perks{grid-template-columns:1fr 1fr;gap:10px}.offer .offer-points{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;text-align:start;font-size:.94rem}.offer-points li:last-child{grid-column:1/-1}.offer-cta{padding:18px 14px}.offer-cta .btn{width:100%;padding:11px 12px}.offer .offer-extras{flex-direction:column;gap:10px}}
+@media(max-width:640px){.offer-sec{padding:28px 0 0}.offer{padding:26px 16px 0;border-radius:22px}.offer .offer-foot{margin:0 -16px}.offer .offer-flags{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 6px}.offer-flags li{font-size:.88rem}.offer-flags img{width:56px;height:42px}.offer .offer-promise{font-size:1.02rem;padding:8px 14px}.offer .offer-perks{grid-template-columns:1fr 1fr;gap:10px}.offer .offer-points{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;text-align:start;font-size:.94rem}.offer-points li:last-child{grid-column:1/-1}.offer-cta{padding:18px 14px}.offer-cta .btn{width:100%;padding:11px 12px}.offer .offer-extras{flex-direction:column;gap:10px}}
 /* Lighter gold behind text in the offer, so it stays easy to read */
 .offer .offer-promise,.offer .offer-foot,.offer .btn-gold{background:linear-gradient(135deg,#D4AF37,#F6DC8A 35%,#FFF3C4 50%,#F0D27A 68%,#D9B545)}
 @media(max-width:360px){.offer-limits span{font-size:.8rem;padding:3px 10px;white-space:nowrap}}
