@@ -291,3 +291,19 @@ nav.flag-nav a:hover{border-color:var(--accent)}
 /* Lighter gold behind text in the offer, so it stays easy to read */
 .offer .offer-promise,.offer .offer-foot,.offer .btn-gold{background:linear-gradient(135deg,#D4AF37,#F6DC8A 35%,#FFF3C4 50%,#F0D27A 68%,#D9B545)}
 @media(max-width:360px){.offer-limits span{font-size:.8rem;padding:3px 10px;white-space:nowrap}}
+/* Articles page (text in inc/articles.php) */
+.article-card{display:flex;flex-direction:column;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.article-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(30,75,143,.14)}
+.article-card h2{font-size:1.15rem;line-height:1.8;color:var(--green-deep)}
+.article-card .more{margin-top:auto;padding-top:16px;color:var(--green);font-weight:700}
+.article{max-width:820px;margin:0 auto;padding:32px}
+.article h2{font-size:1.25rem;color:var(--green-deep);margin:28px 0 10px}
+.article h2:first-child{margin-top:0}
+.article p{color:var(--ink);margin:0 0 12px}
+.article ul{margin:0 0 12px;padding-inline-start:22px}
+.article li{margin-bottom:8px}.article li::marker{color:#B8902F}
+.page-head .crumb{margin-bottom:10px;font-size:.95rem}.crumb a{color:var(--green)}
+@media(max-width:640px){.article{padding:22px 18px}}
+/* Six menu items on narrow desktop windows and tablets: keep them on one line */
+@media(min-width:821px) and (max-width:1099px){.site-header nav:not(.flag-nav){gap:14px}.site-header nav a{font-size:.85rem;white-space:nowrap}.brand .lic{font-size:.8rem;line-height:1.5}.brand .lic-org{display:block}.site-header .header-row{gap:12px}}
+@media(min-width:821px) and (max-width:899px){.site-header nav:not(.flag-nav){gap:10px}.site-header nav a{font-size:.8rem}.site-header .brand .brand-col>span{font-size:2.1rem}}

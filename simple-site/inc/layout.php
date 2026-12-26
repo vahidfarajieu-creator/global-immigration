@@ -4,12 +4,13 @@ $C = require __DIR__ . '/config.php';
 function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 function fa_digits(string $s): string { return strtr($s, ['0'=>'۰','1'=>'۱','2'=>'۲','3'=>'۳','4'=>'۴','5'=>'۵','6'=>'۶','7'=>'۷','8'=>'۸','9'=>'۹']); }
 
-function page_head(string $title, string $active, string $description): void {
+// $path: canonical address when it differs from the menu item; $index = false keeps the page out of Google.
+function page_head(string $title, string $active, string $description, string $path = '', bool $index = true): void {
     global $C;
-    $nav = ['index.php' => 'دربارهٔ مؤسسه', 'destinations.php' => 'کشورها و مشاغل', 'appointment.php' => 'درخواست وقت مشاوره', 'team.php' => 'همکاران ما', 'contact.php' => 'تماس با ما'];
+    $nav = ['index.php' => 'دربارهٔ مؤسسه', 'destinations.php' => 'کشورها و مشاغل', 'appointment.php' => 'درخواست وقت مشاوره', 'team.php' => 'همکاران ما', 'articles.php' => 'مقالات', 'contact.php' => 'تماس با ما'];
     $full = $title === '' ? $C['brand'] . ' | ' . ($C['seo_home_title'] ?? $C['tagline']) : $title . ' | ' . $C['brand'];
     $site = rtrim($C['site_url'] ?? 'https://amitisazar.com', '/');
-    $canonical = $site . '/' . ($active === 'index.php' ? '' : $active);
+    $canonical = $site . '/' . ($path !== '' ? $path : ($active === 'index.php' ? '' : $active));
     ?><!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -18,7 +19,7 @@ function page_head(string $title, string $active, string $description): void {
 <title><?= e($full) ?></title>
 <meta name="description" content="<?= e($description) ?>">
 <link rel="canonical" href="<?= e($canonical) ?>">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="<?= $index ? 'index, follow, max-image-preview:large' : 'noindex, follow' ?>">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="<?= e($C['brand']) ?>">
 <meta property="og:url" content="<?= e($canonical) ?>">
@@ -28,7 +29,7 @@ function page_head(string $title, string $active, string $description): void {
 <meta name="theme-color" content="#0F2A5A">
 <link rel="preload" href="assets/fonts/Vazirmatn-FD-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/amiri-brand-v2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=33">
+<link rel="stylesheet" href="assets/style.css?v=34">
 <link rel="icon" href="assets/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:image" content="<?= e($site) ?>/assets/poster-600.jpg">
