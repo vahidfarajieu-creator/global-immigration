@@ -44,7 +44,7 @@ jobs:
       - name: Check the live pages
         run: |
           fail=0
-          for p in "" team.php destinations.php appointment.php contact.php; do
+          for p in "" team.php articles.php destinations.php appointment.php contact.php; do
             body=$(curl -sS --max-time 30 -w '\n%{http_code}' "https://amitisazar.com/$p") || { echo "/$p unreachable"; fail=1; continue; }
             code=$(echo "$body" | tail -n1)
             if [ "$code" != "200" ] || echo "$body" | grep -qiE 'Fatal error|Parse error|Warning:'; then
