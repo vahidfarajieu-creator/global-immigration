@@ -15,6 +15,41 @@ page_head('', 'index.php', 'آمیتیس آذرداد (آمیتیس مهاجر)�
   </div>
 </div>
 
+<?php $offer = require __DIR__ . '/inc/offer.php'; if ($offer['show']): $tel = $C['phones'][0] ?? ''; ?>
+<section class="offer-sec" aria-labelledby="offer-title">
+  <div class="wrap">
+    <div class="offer">
+      <p class="offer-limits"><?php foreach ($offer['limits'] as $l): ?><span><?= icon('clock') . e($l) ?></span><?php endforeach; ?></p>
+      <h2 id="offer-title"><?= e($offer['title']) ?></h2>
+      <p class="offer-sub"><?= e($offer['subtitle']) ?></p>
+      <ul class="offer-flags">
+        <?php foreach ($offer['countries'] as $code => $name): ?><li><img src="assets/flags/<?= e($code) ?>.svg" alt="" width="72" height="54"><?= e($name) ?></li><?php endforeach; ?>
+      </ul>
+      <p class="offer-promise"><?= e($offer['promise']) ?></p>
+      <ul class="offer-perks">
+        <?php foreach ($offer['perks'] as [$ico, $label]): ?><li><?= icon($ico) . e($label) ?></li><?php endforeach; ?>
+      </ul>
+      <ul class="offer-points">
+        <?php foreach ($offer['points'] as $pt): ?><li><?= icon('check') . e($pt) ?></li><?php endforeach; ?>
+      </ul>
+      <p class="offer-fast"><?= icon('bolt') . e($offer['fast']) ?></p>
+      <p class="offer-about"><?= e($offer['about']) ?></p>
+      <div class="offer-cta">
+        <p><?= e($offer['cta']) ?></p>
+        <div class="btns">
+          <?php if ($tel !== ''): ?><a class="btn btn-gold" href="tel:<?= e($tel) ?>"><?= icon('phone') ?>تماس: <span dir="ltr"><?= e(fa_digits($tel)) ?></span></a><?php endif; ?>
+          <a class="btn offer-join" href="<?= e($offer['channel']) ?>" target="_blank" rel="noopener"><?= icon('bale') ?>عضویت در کانال بله</a>
+        </div>
+      </div>
+      <ul class="offer-extras">
+        <?php foreach ($offer['extras'] as [$ico, $label]): ?><li><?= icon($ico) . e($label) ?></li><?php endforeach; ?>
+      </ul>
+      <p class="offer-foot"><?= e($offer['footer']) ?></p>
+    </div>
+  </div>
+</section>
+<?php endif; ?>
+
 <section>
   <div class="wrap">
     <h2 class="section-title">دربارهٔ مؤسسه</h2>

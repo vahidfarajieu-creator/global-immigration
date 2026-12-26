@@ -254,3 +254,40 @@ nav.flag-nav a:hover{border-color:var(--accent)}
 @media(min-width:821px){.header-row{min-height:110px}}
 @media(max-width:820px){.site-header .brand-logo img{height:78px;width:auto}}
 @media(max-width:359px){.site-header .brand-logo img{height:66px;width:auto}}
+/* Special job offer on the home page (text in inc/offer.php) */
+.offer-sec{padding:48px 0 8px}
+.offer{position:relative;overflow:hidden;text-align:center;color:#fff;padding:40px 44px 0;border:3px solid transparent;border-radius:28px;background:radial-gradient(circle at 50% 0,#2A5DAE 0,rgba(42,93,174,0) 60%) padding-box,linear-gradient(var(--green-deep),#0A1D40) padding-box,var(--gold-metal) border-box;box-shadow:0 20px 50px rgba(15,42,90,.3)}
+.offer p{margin:0}
+.offer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center}
+.offer-limits{display:flex;justify-content:center;gap:10px}
+.offer-limits span{display:inline-flex;align-items:center;gap:6px;background:#B3261E;border-radius:999px;padding:3px 14px;font-size:.9rem;font-weight:700}
+.offer-limits .ico{width:16px;height:16px}
+.offer h2{font-size:clamp(1.55rem,4.4vw,2.7rem);margin:16px 0 4px;color:#F6DC8A;text-wrap:balance}
+.offer-sub{font-size:clamp(1.05rem,2.4vw,1.35rem);font-weight:700}
+.offer .offer-flags{gap:16px 36px;margin:24px 0}
+.offer-flags li{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700}
+.offer-flags img{width:72px;height:54px;object-fit:cover;border-radius:10px;border:2px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.offer .offer-promise{display:inline-block;background:var(--gold-metal);color:var(--green-deep);font-weight:700;font-size:1.15rem;line-height:1.7;padding:8px 28px;border-radius:14px}
+.offer .offer-perks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
+.offer-perks li{background:rgba(255,255,255,.08);border:1px solid rgba(246,220,138,.35);border-radius:16px;padding:18px 10px;font-weight:700}
+.offer-perks .ico{display:block;width:36px;height:36px;margin:0 auto 8px;color:#F6DC8A}
+.offer .offer-points{gap:10px 26px}
+.offer-points li{display:inline-flex;align-items:center;gap:8px}
+.offer-points .ico{color:#0A1D40;background:#F6DC8A;border-radius:50%;padding:3px;stroke-width:3}
+.offer .offer-fast{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:24px;font-size:1.2rem;font-weight:700;color:#F6DC8A}
+.offer-about{max-width:760px;color:#D3DDEE;font-size:.95rem}
+.offer .offer-about{margin:4px auto 0}
+.offer-cta{background:#fff;color:var(--ink);border-radius:20px;padding:22px 24px;margin:26px 0 22px}
+.offer-cta p{max-width:760px;font-weight:500}
+.offer .offer-cta p{margin:0 auto}
+.offer-cta .btns{justify-content:center;margin-top:16px}
+.offer-cta .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700}
+.offer-join{background:#13806F;border-color:#13806F;color:#fff}.offer-join:hover{background:#0E6558}
+.offer .offer-extras{gap:8px 32px;margin-bottom:22px}
+.offer-extras li{display:inline-flex;align-items:center;gap:10px;text-align:start}
+.offer-extras .ico{color:#F6DC8A;width:24px;height:24px}
+.offer .offer-foot{margin:0 -44px;padding:10px 20px;background:var(--gold-metal);color:var(--green-deep);font-weight:700;font-size:1.1rem}
+@media(max-width:640px){.offer-sec{padding:28px 0 0}.offer{padding:26px 16px 0;border-radius:22px}.offer .offer-foot{margin:0 -16px}.offer .offer-flags{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.offer-flags li{font-size:.88rem}.offer-flags img{width:56px;height:42px}.offer .offer-promise{font-size:1.02rem;padding:8px 14px}.offer .offer-perks{grid-template-columns:1fr 1fr;gap:10px}.offer .offer-points{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;text-align:start;font-size:.94rem}.offer-points li:last-child{grid-column:1/-1}.offer-cta{padding:18px 14px}.offer-cta .btn{width:100%;padding:11px 12px}.offer .offer-extras{flex-direction:column;gap:10px}}
+/* Lighter gold behind text in the offer, so it stays easy to read */
+.offer .offer-promise,.offer .offer-foot,.offer .btn-gold{background:linear-gradient(135deg,#D4AF37,#F6DC8A 35%,#FFF3C4 50%,#F0D27A 68%,#D9B545)}
+@media(max-width:360px){.offer-limits span{font-size:.8rem;padding:3px 10px;white-space:nowrap}}
