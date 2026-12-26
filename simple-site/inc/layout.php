@@ -76,7 +76,7 @@ function page_foot(): void {
       <p class="muted small">اطلاعات این وب‌سایت عمومی است و مشاورهٔ حقوقی محسوب نمی‌شود. تصمیم دربارهٔ هر درخواست مهاجرت فقط با مرجع دولتی مربوط است و ما هیچ نتیجه‌ای را تضمین نمی‌کنیم.</p>
     </div>
   </div>
-  <div class="wrap copyright">© <?= fa_digits((string) (int) date('Y')) ?> <?= e($C['brand']) ?>. تمامی حقوق محفوظ است.</div>
+  <div class="wrap copyright">© ۱۴۰۱ تاکنون، <?= e($C['brand']) ?>. تمامی حقوق محفوظ است.</div>
 </footer>
 <script>
 /* Cabin welcome chime, once per visit. We try to play it as soon as the
