@@ -77,7 +77,7 @@
   }
   function open() { pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); render(); }
   function close() { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
-  function pick(jdn) { selected = jdn; input.value = jdn ? jdnToIso(jdn) : ''; setText(); close(); btn.focus(); }
+  function pick(jdn) { selected = jdn; input.value = jdn ? jdnToIso(jdn) : ''; setText(); close(); btn.focus(); input.dispatchEvent(new Event('change', { bubbles: true })); }
   btn.addEventListener('click', function () { pop.hidden ? open() : close(); });
   pop.addEventListener('click', function (e) {
     e.stopPropagation(); /* the grid is redrawn, so the clicked button may be gone by the time the page sees the click */
