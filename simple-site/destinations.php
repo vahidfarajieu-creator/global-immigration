@@ -1,6 +1,7 @@
 <?php require __DIR__ . '/inc/layout.php';
 $destinations = require __DIR__ . '/inc/jobs.php';
-page_head('ویزای کاری ترکیه، ارمنستان، عمان، لهستان، رومانی و مجارستان', 'destinations.php', 'ویزای کاری و فرصت‌های شغلی در ترکیه، ارمنستان، عمان، لهستان، رومانی و مجارستان؛ مشاوره و اجرای کاریابی بین‌المللی با مجوز رسمی ۱۰۱۸۸۵.'); ?>
+$seo_keywords = implode('، ', array_merge($destinations['tr']['tags'] ?? [], ['ویزای کاری ترکیه', 'کار در ارمنستان', 'کار در عمان', 'کار در لهستان']));
+page_head('استخدام و کار در ترکیه، ارمنستان، عمان، لهستان، رومانی و مجارستان', 'destinations.php', 'استخدام و کار در ترکیه برای ایرانیان: شرایط استخدام در ترکیه ۲۰۲۶، اجازه کار ترکیه و شرایط و مدارک لازم. فرصت‌های شغلی در ترکیه، ارمنستان، عمان، لهستان، رومانی و مجارستان با مجوز رسمی ۱۰۱۸۸۵.'); ?>
 <div class="page-head"><div class="wrap">
   <h1>کشورها و مشاغل</h1>
   <p>کشورهایی که در آن‌ها برای شما کار پیدا می‌کنیم و مراحل ویزای کاری را انجام می‌دهیم. زیر هر کشور می‌توانید فرصت‌های شغلی فعلی را ببینید و شغل مورد نظرتان را انتخاب کنید.</p>
@@ -20,6 +21,7 @@ page_head('ویزای کاری ترکیه، ارمنستان، عمان، لهس
       <?php foreach ($d['paragraphs'] as $i => $p): ?>
         <p<?= $i === 0 ? ' class="q"' : '' ?>><?= e($p) ?></p>
       <?php endforeach; ?>
+      <?php if (!empty($d['tags'])): ?><p class="tags"><?php foreach ($d['tags'] as $t): ?><span>#<?= e(str_replace(' ', '_', $t)) ?></span> <?php endforeach; ?></p><?php endif; ?>
       <p class="closing"><img src="assets/flags/<?= e($code) ?>.svg" alt="" width="24" height="18"><?= e($d['closing']) ?></p>
       <details class="vacancies">
         <summary>مشاهدهٔ فرصت‌های شغلی فعلی <?= e($d['name']) ?><?php if ($d['jobs']): ?> <span class="count">(<?= e(fa_digits((string) count($d['jobs']))) ?>)</span><?php endif; ?></summary>
