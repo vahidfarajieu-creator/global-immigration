@@ -318,3 +318,12 @@ nav.flag-nav a:hover{border-color:var(--accent)}
 @media(max-width:359px){.map-btns{grid-template-columns:1fr}}
 .country .tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
 .country .tags span{font-size:.82rem;padding:3px 10px;border-radius:999px;background:rgba(198,164,92,.12);color:#7a5c1e;border:1px solid rgba(198,164,92,.35)}
+/* Article cover picture and sub-headings */
+.article{overflow:hidden}
+.article-cover{display:block;width:calc(100% + 64px);max-width:none;height:auto;margin:-32px -32px 28px}
+.article .article-cover + h2{margin-top:0}
+.article h3{font-size:1.08rem;color:var(--green);margin:22px 0 8px}
+.article-card>img,.no-cover{display:block;width:calc(100% + 52px);max-width:none;height:auto;margin:-26px -26px 20px;border-radius:13px 13px 0 0}
+@media(max-width:640px){.article-cover{width:calc(100% + 36px);margin:-22px -18px 22px}}
+.no-cover{position:relative;aspect-ratio:3/2;background:linear-gradient(135deg,var(--pista-soft),#FBF5E3)}
+.no-cover img{position:absolute;inset:14% 0;margin:auto;height:72%;width:auto}

@@ -11,8 +11,8 @@ function jalali_year(string $when = 'now'): int {
     return jalali_from_gregorian((int) $d->format('Y'), (int) $d->format('n'), (int) $d->format('j'))[0];
 }
 
-// $path: canonical address when it differs from the menu item; $index = false keeps the page out of Google.
-function page_head(string $title, string $active, string $description, string $path = '', bool $index = true): void {
+// $path: canonical address when it differs from the menu item; $index = false keeps the page out of Google; $image: picture shown when the page is shared.
+function page_head(string $title, string $active, string $description, string $path = '', bool $index = true, string $image = ''): void {
     global $C;
     $nav = ['index.php' => 'دربارهٔ مؤسسه', 'destinations.php' => 'کشورها و مشاغل', 'appointment.php' => 'درخواست وقت مشاوره', 'team.php' => 'همکاران ما', 'articles.php' => 'مقالات', 'contact.php' => 'تماس با ما'];
     $full = $title === '' ? $C['brand'] . ' | ' . ($C['seo_home_title'] ?? $C['tagline']) : $title . ' | ' . $C['brand'];
@@ -38,10 +38,10 @@ function page_head(string $title, string $active, string $description, string $p
 <meta name="theme-color" content="#0F2A5A">
 <link rel="preload" href="assets/fonts/Vazirmatn-FD-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/amiri-brand-v2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=41">
+<link rel="stylesheet" href="assets/style.css?v=42">
 <link rel="icon" href="assets/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:image" content="<?= e($site) ?>/assets/poster-600.jpg">
+<meta property="og:image" content="<?= e($site) ?>/<?= e($image !== '' ? $image : 'assets/poster-600.jpg') ?>">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json"><?= business_jsonld($site) ?></script>
 </head>
