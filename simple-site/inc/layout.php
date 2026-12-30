@@ -36,7 +36,7 @@ function page_head(string $title, string $active, string $description, string $p
 <meta name="theme-color" content="#0F2A5A">
 <link rel="preload" href="assets/fonts/Vazirmatn-FD-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/amiri-brand-v2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=39">
+<link rel="stylesheet" href="assets/style.css?v=40">
 <link rel="icon" href="assets/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:image" content="<?= e($site) ?>/assets/poster-600.jpg">
@@ -143,12 +143,54 @@ function contact_lines(bool $full = false): void {
     foreach ($show as [$label, $url, $handle]) echo '<p><a href="' . e($url) . '" rel="noopener" target="_blank">' . e($label) . ' <span dir="ltr">' . e($handle) . '</span></a></p>';
 }
 
+// Links that open the office location in Neshan, Balad, Snapp and Tapsi.
+// Neshan and Balad take the point in a normal web address, which their apps also open.
+// Snapp and Tapsi have no such address: on Android a geo: intent hands the point to the app as the destination
+// (web app if it is not installed); elsewhere only their web app can be opened (see map_buttons).
+function map_links(): array {
+    global $C;
+    [$lat, $lng] = $C['geo'];
+    $geo = fn(string $package, string $web) => 'intent:' . $lat . ',' . $lng . '?q=' . rawurlencode($lat . ',' . $lng . '(' . $C['brand'] . ')')
+        . '#Intent;scheme=geo;package=' . $package . ';S.browser_fallback_url=' . rawurlencode($web) . ';end';
+    return [
+        'neshan' => 'https://nshn.ir/?lat=' . $lat . '&lng=' . $lng,
+        'balad' => 'https://balad.ir/location?latitude=' . $lat . '&longitude=' . $lng . '&zoom=17',
+        'snapp' => 'https://app.snapp.taxi/',
+        'snapp_android' => $geo('cab.snapp.passenger', 'https://app.snapp.taxi/'),
+        'tapsi' => 'https://app.tapsi.cab/',
+        'tapsi_android' => $geo('taxi.tap30.passenger', 'https://app.tapsi.cab/'),
+    ];
+}
+
+function map_buttons(): void {
+    global $C;
+    $l = map_links();
+    echo '<div class="map-btns">';
+    foreach (['neshan' => 'نشان', 'balad' => 'بلد'] as $k => $name) echo '<a class="act" href="' . e($l[$k]) . '" target="_blank" rel="noopener">' . icon('pin') . 'مسیریابی با ' . $name . '</a>';
+    foreach (['snapp' => 'اسنپ', 'tapsi' => 'تپسی'] as $k => $name) echo '<a class="act ride" href="' . e($l[$k]) . '" data-android="' . e($l[$k . '_android']) . '" target="_blank" rel="noopener">' . icon('car') . 'رفتن با ' . $name . '</a>';
+    echo '</div><p class="hint map-msg" role="status" hidden>نشانی کپی شد. آن را در قسمت مقصد بچسبانید.</p>'; ?>
+<script>
+(function () {
+  var android = /Android/i.test(navigator.userAgent), msg = document.querySelector('.map-msg');
+  document.querySelectorAll('.ride').forEach(function (a) {
+    if (android) { a.href = a.dataset.android; a.removeAttribute('target'); return; }
+    /* iPhone and desktop: Snapp and Tapsi can't be given a destination, so copy the address for pasting. */
+    a.addEventListener('click', function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(<?= json_encode(fa_digits(preg_replace('/\s*\(.*\)$/u', '', $C['address'])), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>).then(function () { msg.hidden = false; }, function () {});
+    });
+  });
+})();
+</script>
+<?php
+}
+
 // Small inline icons (stroke = currentColor).
 function icon(string $n): string {
     $p = [
         'phone'  => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
         'sms'    => '<path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8M8 13h5"/>',
         'pin'    => '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+        'car'    => '<path d="M4 16v-4l2-5.5h12L20 12v4z"/><path d="M4 12h16M6 16v2.5M18 16v2.5"/>',
         'clock'  => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
         'insta'  => '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1"/>',
         'chat'   => '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
@@ -202,6 +244,8 @@ function business_jsonld(string $site): string {
         'telephone' => $phones[0] ?? null,
         'contactPoint' => array_map(fn($p) => ['@type' => 'ContactPoint', 'telephone' => $p, 'contactType' => 'customer service', 'areaServed' => 'IR', 'availableLanguage' => ['fa']], $phones),
         'address' => ['@type' => 'PostalAddress', 'streetAddress' => $C['street'] ?? 'میدان مادر، میرداماد', 'addressLocality' => 'تهران', 'addressRegion' => 'تهران', 'addressCountry' => 'IR'],
+        'geo' => ['@type' => 'GeoCoordinates', 'latitude' => (float) $C['geo'][0], 'longitude' => (float) $C['geo'][1]],
+        'hasMap' => map_links()['neshan'],
         'areaServed' => ['@type' => 'Country', 'name' => 'Iran'],
         'openingHoursSpecification' => [
             ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday'], 'opens' => '09:00', 'closes' => '17:00'],
