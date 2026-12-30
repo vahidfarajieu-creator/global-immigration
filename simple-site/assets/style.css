@@ -311,3 +311,8 @@ nav.flag-nav a:hover{border-color:var(--accent)}
 .article ol{margin:0 0 12px;padding-inline-start:30px;list-style:persian}.article ol li::marker{font-weight:700}
 /* Phones: keep the brand name's maddas clear of the gold line; the menu opens right under the header at any height */
 @media(max-width:820px){.site-header .header-row{padding-top:12px;padding-bottom:8px}.site-header nav{top:100%}}
+/* Office location buttons on the contact page */
+.map-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tile .map-btns .act{margin:0;justify-content:center;padding:8px 10px;white-space:nowrap}
+.map-btns .ico{flex:none}
+@media(max-width:359px){.map-btns{grid-template-columns:1fr}}

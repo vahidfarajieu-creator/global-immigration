@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $result = $errors ? ['ok' => false, 'errors' => $errors] : form_send('پیام از وب‌سایت: ' . $v['name'], ['نام' => $v['name'], 'ایمیل' => $v['email'], 'تلفن' => $v['phone'], 'پیام' => $v['message']], $v['email']);
     if ($result['ok']) $v = [];
 }
-page_head('تماس با ما و نشانی دفتر', 'contact.php', 'نشانی دفتر آمیتیس آذرداد: تهران، میرداماد، میدان مادر. تلفن‌های موسسه، ساعات کاری (شنبه تا چهارشنبه ۹ تا ۱۷، پنجشنبه ۹ تا ۱۳) و شمارهٔ کارشناسان کاریابی و مهاجرت کاری.'); ?>
+page_head('تماس با ما و نشانی دفتر', 'contact.php', 'نشانی دفتر آمیتیس آذرداد: تهران، بلوار میرداماد، شاه نظری، دوم، پلاک ۲۱. تلفن‌های موسسه، ساعات کاری (شنبه تا چهارشنبه ۹ تا ۱۷، پنجشنبه ۹ تا ۱۳) و شمارهٔ کارشناسان کاریابی و مهاجرت کاری.'); ?>
 <div class="page-head"><div class="wrap">
   <h1>خوشحال می‌شویم صدایتان را بشنویم</h1>
   <p>هر پرسشی دربارهٔ مهاجرت دارید، کوچک یا بزرگ، با ما در میان بگذارید. می‌توانید با تلفن‌های موسسه تماس بگیرید، به دفتر ما سر بزنید یا برایمان پیام بگذارید. شمارهٔ کارشناسان را در صفحهٔ <a href="team.php" style="color:var(--green)">همکاران ما</a> می‌بینید.</p>
@@ -20,8 +20,7 @@ page_head('تماس با ما و نشانی دفتر', 'contact.php', 'نشان�
 <section class="dark"><div class="wrap">
   <div class="tiles">
     <div class="tile"><div class="tile-ico"><?= icon('pin') ?></div><h3>دفتر ما</h3><p><?= e(fa_digits($C['address'])) ?></p>
-      <div class="acts" style="justify-content:flex-start;margin-top:12px"><a class="act" href="https://neshan.org/maps/@35.758353,51.442838,17.0z,0.0p" target="_blank" rel="noopener"><?= icon('pin') ?>مسیریابی با نشان</a>
-      <a class="act" href="https://balad.ir/location?latitude=35.758353&amp;longitude=51.442838&amp;zoom=17" target="_blank" rel="noopener"><?= icon('pin') ?>مسیریابی با بلد</a></div></div>
+      <?php map_buttons(); ?></div>
     <div class="tile"><div class="tile-ico"><?= icon('clock') ?></div><h3>ساعات کاری</h3>
       <p>شنبه تا چهارشنبه: ۹ صبح تا ۱۷</p><p>پنجشنبه: ۹ صبح تا ۱۳</p><p class="hint">جمعه‌ها و تعطیلات رسمی تعطیل هستیم.</p></div>
     <div class="tile"><div class="tile-ico"><?= icon('phone') ?></div><h3>تلفن موسسه</h3>
