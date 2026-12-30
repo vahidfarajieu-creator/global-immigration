@@ -5,7 +5,15 @@ $art = $articles[$slug] ?? null;
 if ($slug !== '' && !$art) http_response_code(404);
 
 if ($art):
-    page_head($art['title'], 'articles.php', $art['summary'], 'articles.php?a=' . rawurlencode($slug), true, isset($art['cover']) ? 'assets/articles/' . $art['cover'] . '.jpg' : ''); ?>
+    page_head($art['seo_title'] ?? $art['title'], 'articles.php', $art['summary'], 'articles.php?a=' . rawurlencode($slug), true, isset($art['cover']) ? 'assets/articles/' . $art['cover'] . '.jpg' : ''); ?>
+<script type="application/ld+json"><?= json_encode(array_filter([
+    '@context' => 'https://schema.org', '@type' => 'Article', 'headline' => $art['title'], 'description' => $art['summary'], 'inLanguage' => 'fa',
+    'mainEntityOfPage' => rtrim($C['site_url'], '/') . '/articles.php?a=' . rawurlencode($slug),
+    'image' => isset($art['cover']) ? rtrim($C['site_url'], '/') . '/assets/articles/' . $art['cover'] . '.jpg' : null,
+    'datePublished' => $art['date'] ?? null,
+    'author' => ['@type' => 'Organization', 'name' => $C['brand'], 'url' => rtrim($C['site_url'], '/') . '/'],
+    'publisher' => ['@id' => rtrim($C['site_url'], '/') . '/#business'],
+], fn($v) => $v !== null), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
 <div class="page-head"><div class="wrap">
   <p class="crumb"><a href="articles.php">همهٔ مقالات</a></p>
   <h1><?= e($art['title']) ?></h1>
