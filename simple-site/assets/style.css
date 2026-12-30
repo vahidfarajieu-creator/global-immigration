@@ -316,3 +316,5 @@ nav.flag-nav a:hover{border-color:var(--accent)}
 .tile .map-btns .act{margin:0;justify-content:center;padding:8px 10px;white-space:nowrap}
 .map-btns .ico{flex:none}
 @media(max-width:359px){.map-btns{grid-template-columns:1fr}}
+.country .tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.country .tags span{font-size:.82rem;padding:3px 10px;border-radius:999px;background:rgba(198,164,92,.12);color:#7a5c1e;border:1px solid rgba(198,164,92,.35)}

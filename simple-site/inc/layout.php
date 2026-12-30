@@ -25,6 +25,8 @@ function page_head(string $title, string $active, string $description, string $p
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($full) ?></title>
 <meta name="description" content="<?= e($description) ?>">
+<?php if (!empty($GLOBALS['seo_keywords'])): ?><meta name="keywords" content="<?= e($GLOBALS['seo_keywords']) ?>">
+<?php endif; ?>
 <link rel="canonical" href="<?= e($canonical) ?>">
 <meta name="robots" content="<?= $index ? 'index, follow, max-image-preview:large' : 'noindex, follow' ?>">
 <meta property="og:type" content="website">
@@ -36,7 +38,7 @@ function page_head(string $title, string $active, string $description, string $p
 <meta name="theme-color" content="#0F2A5A">
 <link rel="preload" href="assets/fonts/Vazirmatn-FD-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/amiri-brand-v2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=40">
+<link rel="stylesheet" href="assets/style.css?v=41">
 <link rel="icon" href="assets/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:image" content="<?= e($site) ?>/assets/poster-600.jpg">
