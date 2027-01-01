@@ -25,7 +25,7 @@ export function ActionForm({
     if (state.done && reset) formRef.current?.reset();
   }, [state, reset]);
   if (state.done && doneText && replace && !state.data) {
-    return <p role="status" className="border-s-2 border-success bg-success/5 p-4 text-sm leading-7 text-success">{doneText}</p>;
+    return <p role="status" className="rounded-[var(--radius-sm)] border border-success/30 bg-success/5 p-4 text-sm leading-7 text-success">{doneText}</p>;
   }
   return (
     <form
@@ -40,10 +40,10 @@ export function ActionForm({
     >
       {!(state.done && state.data) && children}
       {state.done && doneText && !state.data && !pending && (
-        <p role="status" className="border-s-2 border-success bg-success/5 p-3 text-sm text-success md:col-span-full">{doneText}</p>
+        <p role="status" className="rounded-[var(--radius-sm)] border border-success/30 bg-success/5 p-3 text-sm text-success md:col-span-full">{doneText}</p>
       )}
       {state.error && (
-        <p role="alert" className="border-s-2 border-danger bg-danger/5 p-3 text-sm text-danger md:col-span-full">{errors[state.error] ?? errors.invalid_input}</p>
+        <p role="alert" className="rounded-[var(--radius-sm)] border border-danger/30 bg-danger/5 p-3 text-sm text-danger md:col-span-full">{errors[state.error] ?? errors.invalid_input}</p>
       )}
       {state.data && (
         <div role="status" className="border border-gold bg-gold/5 p-4">

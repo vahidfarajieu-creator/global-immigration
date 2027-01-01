@@ -1,45 +1,35 @@
-import { count, eq } from "drizzle-orm";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { articleVersions, contactEnquiries } from "@/db/schema";
-import { Card, Heading } from "@/components/ui/card";
-import { asCurrentUser } from "@/lib/server/db-context";
-import { requireStaff } from "@/lib/server/session";
-import { can } from "@/lib/rbac/permissions";
+import { PageTitle } from "@/components/admin/ui";
+import { Icon } from "@/components/ui/icon";
 import { formatNumber } from "@/i18n/format";
 import type { Locale } from "@/i18n/locales";
+import { asCurrentUser } from "@/lib/server/db-context";
+import { requireStaff } from "@/lib/server/session";
+import { workQueue } from "@/modules/platform/reports";
 
-/** All figures are live database counts, visible only to roles that may see them. */
+const ICON: Record<string, string> = { enquiries: "mail", support: "chat", openCases: "briefcase", overdueDeadlines: "alert", appointments: "calendar", documents: "source", professionals: "scales", organisations: "home", contentReview: "news", routeReview: "globe", aiReview: "star", dataRequests: "passport", unpaid: "coins", refunds: "refresh", incidents: "shield" };
+const URGENT = new Set(["overdueDeadlines", "incidents"]);
+
+/** All figures are live database counts, and each role only sees the work it can do. */
 export default async function AdminHome({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("admin");
+  const t = await getTranslations("ops");
   const p = await requireStaff(locale);
-  const stats = await asCurrentUser(async (tx) => {
-    const [inReview] = await tx.select({ n: count() }).from(articleVersions).where(eq(articleVersions.status, "in_review"));
-    const [published] = await tx.select({ n: count() }).from(articleVersions).where(eq(articleVersions.status, "published"));
-    const newEnquiries = can(p.roles, "user:manage")
-      ? (await tx.select({ n: count() }).from(contactEnquiries).where(eq(contactEnquiries.status, "new")))[0]!.n
-      : null;
-    return { inReview: inReview!.n, published: published!.n, newEnquiries };
-  });
-  const tiles = [
-    { label: t("stats.inReview"), value: stats.inReview, href: `/${locale}/admin/content` },
-    { label: t("stats.published"), value: stats.published, href: `/${locale}/admin/content` },
-    ...(stats.newEnquiries === null ? [] : [{ label: t("stats.newEnquiries"), value: stats.newEnquiries, href: `/${locale}/admin/enquiries` }]),
-  ];
+  const queue = await asCurrentUser((tx) => workQueue(tx, p));
   return (
-    <>
-      <Heading as="h1" className="!text-3xl">{t("dashboard")}</Heading>
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
-        {tiles.map((s) => (
-          <a key={s.label} href={s.href}>
-            <Card className="transition-colors hover:border-gold">
-              <p className="text-sm text-muted">{s.label}</p>
-              <p className="mt-2 font-[family-name:var(--font-display)] text-4xl">{formatNumber(s.value, locale)}</p>
-            </Card>
-          </a>
+    <div className="space-y-8">
+      <PageTitle title={t("home.title")} lead={t("home.lead")} />
+      <ul className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
+        {queue.map((q) => (
+          <li key={q.key}>
+            <a href={`/${locale}/admin${q.href}`} className="flex h-full flex-col gap-3 rounded-[var(--radius-md)] border border-line bg-paper p-4 shadow-sm sm:flex-row sm:items-center sm:gap-4 sm:p-5 transition hover:border-gold hover:shadow-md">
+              <Icon name={ICON[q.key] ?? "info"} className={`h-11 w-11 shrink-0 rounded-xl p-2.5 ${q.n > 0 ? (URGENT.has(q.key) ? "bg-danger/10 text-danger" : "bg-ink text-gold") : "bg-sky text-muted"}`} />
+              <span className="min-w-0"><span className="block text-2xl font-bold">{formatNumber(q.n, locale)}</span><span className="block text-sm text-muted">{t(`home.queue.${q.key}`)}</span></span>
+            </a>
+          </li>
         ))}
-      </div>
-    </>
+      </ul>
+    </div>
   );
 }

@@ -12,7 +12,10 @@ describe("localisation", () => {
     expect(formatMoney("150000000", "IRR", "fa", { toman: true })).toBe("۱۵٬۰۰۰٬۰۰۰ تومان");
   });
   it("marks Persian and Arabic as RTL", () => {
-    expect(LOCALE_CODES.filter((l) => LOCALES[l].dir === "rtl").sort()).toEqual(["ar", "fa"]);
+    expect((Object.keys(LOCALES) as (keyof typeof LOCALES)[]).filter((l) => LOCALES[l].dir === "rtl").sort()).toEqual(["ar", "fa"]);
+  });
+  it("offers only Persian and English to visitors for now", () => {
+    expect(LOCALE_CODES).toEqual(["fa", "en"]);
   });
   it("has a Persian translation for every English key", () => {
     const keys = (o: object, p = ""): string[] =>

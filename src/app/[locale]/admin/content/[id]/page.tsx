@@ -20,7 +20,7 @@ export default async function EditArticle({ params, searchParams }: { params: Pr
   const { lang } = await searchParams;
   setRequestLocale(locale);
   if (!UUID.test(id)) notFound();
-  const p = await requirePermission(locale, "content:draft");
+  const p = await requirePermission(locale, "content:draft", "content:publish");
   const t = await getTranslations("admin");
   const editLocale: Locale = lang && isLocale(lang) ? lang : "fa";
   let data;
@@ -34,6 +34,7 @@ export default async function EditArticle({ params, searchParams }: { params: Pr
   const latest = versions[0];
   const body = (latest?.body as { text?: string } | undefined)?.text ?? "";
   const seo = (latest?.seo as { title?: string; description?: string } | undefined) ?? {};
+  const canDraft = can(p.roles, "content:draft");
   const canPublish = can(p.roles, "content:publish");
   const isLegal = data.article.type === "legal_policy";
 
@@ -52,7 +53,7 @@ export default async function EditArticle({ params, searchParams }: { params: Pr
       {isLegal && <Notice tone="warning" title={t("legalTitle")} className="mt-6">{t("legalBody")}</Notice>}
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
-        <Card>
+        {canDraft ? <Card>
           <form action={saveDraftAction} className="space-y-5" dir={dirOf(editLocale)} lang={editLocale}>
             <input type="hidden" name="articleId" value={id} />
             <input type="hidden" name="locale" value={editLocale} />
@@ -68,7 +69,13 @@ export default async function EditArticle({ params, searchParams }: { params: Pr
             <Field label={t("fields.seoDescription")} name="seoDescription" defaultValue={seo.description ?? ""} maxLength={170} />
             <Button type="submit">{latest && latest.status !== "draft" ? t("saveAsNewVersion") : t("saveDraft")}</Button>
           </form>
-        </Card>
+        </Card> : <Card dir={dirOf(editLocale)} lang={editLocale}>
+          {latest ? <>
+            <h2 className="text-xl font-bold">{latest.title}</h2>
+            {latest.summary && <p className="mt-3 text-muted">{latest.summary}</p>}
+            <div className="mt-6"><Markdown source={body} /></div>
+          </> : <p className="text-muted">{t("noVersions")}</p>}
+        </Card>}
 
         <aside className="space-y-4">
           <Card className="!p-5">
@@ -81,7 +88,7 @@ export default async function EditArticle({ params, searchParams }: { params: Pr
                   <p className="text-xs text-muted">{formatDate(v.updatedAt, locale, { dateStyle: "medium", timeStyle: "short" })}</p>
                   <form action={transitionAction} className="mt-2 flex gap-2">
                     <input type="hidden" name="versionId" value={v.id} />
-                    {v.status === "draft" && <Button name="op" value="submit" size="sm" variant="secondary">{t("submit")}</Button>}
+                    {v.status === "draft" && canDraft && <Button name="op" value="submit" size="sm" variant="secondary">{t("submit")}</Button>}
                     {v.status === "in_review" && canPublish && (
                       <>
                         <Button name="op" value="publish" size="sm" disabled={isLegal && v.createdBy === p.userId}>{t("publish")}</Button>
@@ -94,7 +101,7 @@ export default async function EditArticle({ params, searchParams }: { params: Pr
               ))}
             </ul>
           </Card>
-          {latest && (
+          {latest && canDraft && (
             <Card className="!p-5" dir={dirOf(editLocale)} lang={editLocale}>
               <p className="mb-3 text-sm font-semibold">{t("preview")}</p>
               <Markdown source={body} />

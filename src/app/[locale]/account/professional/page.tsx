@@ -77,7 +77,7 @@ export default async function ProfessionalAccountPage({ params, searchParams }: 
         <p className="mt-3 inline-block rounded-full border border-gold px-4 py-1 text-sm font-medium">{t(`status.${p.status}`)}</p>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">{t(`statusHint.${p.status}`)}</p>
         {p.status === "verified" && p.isPublished && <a href={`/${locale}/professionals/${p.slug}`} className="mt-2 inline-block text-sm text-gold-deep underline underline-offset-4">{t("viewPublic")}</a>}
-        {!v.name && <p className="mt-3 border-s-2 border-danger bg-danger/5 p-3 text-sm">{t("nameMissing")}</p>}
+        {!v.name && <p className="mt-3 rounded-[var(--radius-sm)] border border-danger/30 bg-danger/5 p-3 text-sm">{t("nameMissing")}</p>}
       </div>
 
       {(p.status === "registered" || p.status === "rejected") && (

@@ -68,10 +68,10 @@ export async function clientIp(): Promise<string | null> {
   return h.get("x-real-ip") ?? h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
 }
 
-/** For server components/actions: redirect to login if signed out, 403 page if permission missing. */
-export async function requirePermission(locale: string, permission: Permission): Promise<SessionPrincipal> {
+/** For server components/actions: redirect to login if signed out, 403 page unless they hold one of the permissions. */
+export async function requirePermission(locale: string, ...anyOf: [Permission, ...Permission[]]): Promise<SessionPrincipal> {
   const p = await requireUser(locale);
-  if (!can(p.roles, permission)) redirect(`/${locale}/forbidden`);
+  if (!anyOf.some((x) => can(p.roles, x))) redirect(`/${locale}/forbidden`);
   await enforceStaffMfa(p, locale);
   return p;
 }

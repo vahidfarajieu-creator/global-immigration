@@ -1,5 +1,6 @@
 import { getRequestConfig } from "next-intl/server";
 import { hasLocale } from "next-intl";
+import type { Tree } from "@/modules/platform/translations";
 import { routing } from "./routing";
 
 export default getRequestConfig(async ({ requestLocale }) => {
@@ -12,7 +13,8 @@ export default getRequestConfig(async ({ requestLocale }) => {
   } catch {
     // Missing file: fall back to English. The feature checklist tracks untranslated locales.
   }
-  return { locale, messages: deepMerge(base, localised) };
+  const { withApprovedTexts } = await import("@/lib/server/site-config");
+  return { locale, messages: await withApprovedTexts(locale, deepMerge(base, localised) as Tree) };
 });
 
 function deepMerge(a: Record<string, unknown>, b: Record<string, unknown>): Record<string, unknown> {

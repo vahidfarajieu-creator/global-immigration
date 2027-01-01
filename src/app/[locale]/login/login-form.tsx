@@ -14,7 +14,7 @@ export function LoginForm({ locale }: { locale: string }) {
       <Field label={t("email")} name="email" type="email" autoComplete="username" required dir="ltr" />
       <Field label={t("password")} name="password" type="password" autoComplete="current-password" required dir="ltr" />
       {state.error && (
-        <p role="alert" className="border-s-2 border-danger bg-danger/5 p-3 text-sm text-danger">
+        <p role="alert" className="rounded-[var(--radius-sm)] border border-danger/30 bg-danger/5 p-3 text-sm text-danger">
           {t(`errors.${state.error}`)}
         </p>
       )}

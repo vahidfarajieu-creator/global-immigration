@@ -8,24 +8,35 @@ import { asCurrentUser } from "@/lib/server/db-context";
 import { requireUser } from "@/lib/server/session";
 import { CaseError, getMyCase } from "@/modules/cases/service";
 import { latestReviews } from "@/modules/documents/service";
+import { Hidden, OpsFlash } from "@/components/admin/ui";
+import { RunView } from "@/components/assistants/run-view";
+import { Button } from "@/components/ui/button";
+import { openCaseThreadAction } from "@/lib/server/message-actions";
+import { loadRun } from "@/modules/ai/assistants";
+import { checkDocumentsAction } from "../../work-actions";
 import { formatSize, uploadUi } from "../../doc-ui";
 
-export default async function MyCasePage({ params }: { params: Promise<{ locale: Locale; ref: string }> }) {
+export default async function MyCasePage({ params, searchParams }: { params: Promise<{ locale: Locale; ref: string }>; searchParams: Promise<{ run?: string; error?: string }> }) {
   const { locale, ref } = await params;
+  const sp = await searchParams;
   setRequestLocale(locale);
   const p = await requireUser(locale);
   const t = await getTranslations("cases");
   const data = await asCurrentUser(async (tx) => {
     try {
       const c = await getMyCase(tx, p.userId, decodeURIComponent(ref).toUpperCase());
-      return { c, reviews: await latestReviews(tx, c.documents.map((d) => d.id)) };
+      const run = sp.run && /^[0-9a-f-]{36}$/i.test(sp.run) ? await loadRun(tx, sp.run, "document_completeness") : null;
+      return { c, run, reviews: await latestReviews(tx, c.documents.map((d) => d.id)) };
     } catch (e) {
       if (e instanceof CaseError) return null;
       throw e;
     }
   });
   if (!data) notFound();
-  const { c, reviews } = data;
+  const { c, reviews, run } = data;
+  const tm = await getTranslations("msgs");
+  const ta = await getTranslations("assistants");
+  const back = `account/cases/${c.case.reference}`;
   const ui = await uploadUi();
   const region = new Intl.DisplayNames([LOCALES[locale].intl], { type: "region" });
   const open = c.requests.filter((r) => r.status === "requested" || r.status === "overdue");
@@ -42,6 +53,13 @@ export default async function MyCasePage({ params }: { params: Promise<{ locale:
         <p className="mt-3 max-w-2xl text-xs leading-6 text-muted">{t("noGuarantee")}</p>
       </div>
 
+      <OpsFlash q={{ error: sp.error }} />
+      <div className="flex flex-wrap gap-3">
+        <form action={openCaseThreadAction}><Hidden locale={locale} back={back} caseId={c.case.id} area="account" /><Button>{tm("openThread")}</Button></form>
+        <form action={checkDocumentsAction}><Hidden locale={locale} back={back} caseId={c.case.id} /><Button variant="secondary">{ta("checkDocs")}</Button></form>
+      </div>
+      {run && <section id="assistant" className="scroll-mt-24 space-y-4"><h2 className="text-lg font-bold">{ta("name.document_completeness")}</h2><RunView run={run} locale={locale} /></section>}
+
       <Section title={t("requestsTitle")}>
         {open.length === 0 ? <p className="text-sm text-muted">{t("noOpenRequests")}</p> : (
           <ul className="space-y-6">
@@ -52,7 +70,7 @@ export default async function MyCasePage({ params }: { params: Promise<{ locale:
                 <li key={r.id} className="space-y-3 border-b border-line pb-6 last:border-0 last:pb-0">
                   <p className="font-semibold">{ui.typeLabel(r.documentType)}{r.dueAt && <span className="ms-2 text-sm font-normal text-muted">{t("dueBy", { date: formatDate(r.dueAt, locale) })}</span>}</p>
                   {r.instructions && <p className="whitespace-pre-wrap text-sm leading-7">{r.instructions}</p>}
-                  {why && <p className="border-s-2 border-danger bg-danger/5 p-3 text-sm">{t("rejectedBecause", { reason: why })}</p>}
+                  {why && <p className="rounded-[var(--radius-sm)] border border-danger/30 bg-danger/5 p-3 text-sm">{t("rejectedBecause", { reason: why })}</p>}
                   {!closed && <UploadForm labels={ui.labels} errors={ui.errors} typeLabel={ui.typeLabel} requestId={r.id} fixedType={r.documentType} documentId={rejected?.id} defaultTitle={ui.typeLabel(r.documentType)} />}
                 </li>
               );

@@ -11,11 +11,13 @@ const styles: Record<VerificationState, string> = {
 };
 
 /** Shows the verification state of legal content. Labels are passed in already translated. */
-export function VerificationBadge({ state, label, className }: { state: VerificationState; label: string; className?: string }) {
-  return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-xs font-medium", styles[state], className)}>
+export function VerificationBadge({ state, label, className, onDark = false }: { state: VerificationState; label: string; className?: string; onDark?: boolean }) {
+  const badge = (
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-xs font-medium", styles[state], !onDark && className)}>
       <span aria-hidden className="size-1.5 rounded-full bg-current" />
       {label}
     </span>
   );
+  // The tints are translucent, so on a dark background they need white behind them.
+  return onDark ? <span className={cn("inline-flex rounded-full bg-paper", className)}>{badge}</span> : badge;
 }

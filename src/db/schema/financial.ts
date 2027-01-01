@@ -162,7 +162,7 @@ export const commissions = pgTable("commissions", {
   status: varchar("status", { length: 24 }).notNull().default("accrued"),
   paidOutAt: timestamp("paid_out_at", { withTimezone: true }),
   ...timestamps,
-});
+}, (t) => [uniqueIndex("commissions_payment_uq").on(t.paymentId)]);
 
 export const taxRecords = pgTable("tax_records", {
   id: id(),

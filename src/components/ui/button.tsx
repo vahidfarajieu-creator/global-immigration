@@ -5,10 +5,10 @@ type Variant = "primary" | "secondary" | "ghost" | "onDark";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-[var(--radius-sm)] font-medium tracking-wide transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50";
 const variants: Record<Variant, string> = {
-  primary: "bg-ink text-paper hover:bg-charcoal",
-  secondary: "border border-ink text-ink hover:bg-ink hover:text-paper",
+  primary: "bg-ink text-paper shadow-sm hover:bg-charcoal",
+  secondary: "border border-ink/30 text-ink hover:bg-ink hover:text-paper",
   ghost: "text-ink hover:text-gold-deep underline-offset-4 hover:underline",
   onDark: "bg-gold text-ink hover:bg-gold-light",
 };

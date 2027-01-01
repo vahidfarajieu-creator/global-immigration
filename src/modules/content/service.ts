@@ -1,7 +1,7 @@
 import { and, desc, eq, inArray, max, sql } from "drizzle-orm";
 import { z } from "zod";
 import { articles, articleVersions } from "@/db/schema";
-import { assertCan, ForbiddenError } from "@/lib/rbac/permissions";
+import { assertCan, can, ForbiddenError } from "@/lib/rbac/permissions";
 import type { RoleKey } from "@/lib/rbac/roles";
 import { LOCALE_CODES } from "@/i18n/locales";
 import { writeAudit } from "@/modules/compliance/audit";
@@ -235,7 +235,7 @@ export async function listForAdmin(db: DbLike, actor: Actor) {
 }
 
 export async function getArticleForEditor(db: DbLike, actor: Actor, articleId: string) {
-  assertCan(actor.roles, "content:draft");
+  if (!can(actor.roles, "content:draft")) assertCan(actor.roles, "content:publish");
   const [a] = await db.select().from(articles).where(eq(articles.id, articleId)).limit(1);
   if (!a) throw new ContentError("not_found");
   const versions = await db.select().from(articleVersions).where(eq(articleVersions.articleId, articleId)).orderBy(articleVersions.locale, desc(articleVersions.versionNumber));

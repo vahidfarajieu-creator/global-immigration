@@ -19,6 +19,7 @@ export const aiConversations = pgTable(
     modelName: varchar("model_name", { length: 80 }).notNull(),
     /** User opted out of transcript retention: messages are redacted after the response is delivered. */
     retainTranscript: boolean("retain_transcript").notNull().default(true),
+    anonymousTokenHash: varchar("anonymous_token_hash", { length: 64 }),
     ...timestamps,
   },
   (t) => [index("ai_conversations_user_idx").on(t.userId)],

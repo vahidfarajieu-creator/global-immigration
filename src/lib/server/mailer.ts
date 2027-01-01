@@ -15,7 +15,7 @@ export interface Mail {
 }
 export type MailResult = { status: "sent" | "dev_file" | "not_configured" | "failed" };
 
-let transport: nodemailer.Transporter | null = null;
+let transport: ReturnType<typeof nodemailer.createTransport> | null = null;
 
 /**
  * Sends one email. Without SMTP, development writes the message to DEV_MAIL_DIR; production reports

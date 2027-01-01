@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { currentPrincipal } from "@/lib/server/session";
 import { STAFF_ROLES } from "@/lib/rbac/roles";
+import { PortalFrame } from "@/components/layout/portal-nav";
 import { logoutAction } from "../login/actions";
 
 export const dynamic = "force-dynamic";
@@ -14,31 +15,32 @@ export default async function AccountLayout({ children, params }: { children: Re
   // Pages check access themselves (layouts render in parallel); the nav is only shown when signed in.
   if (!p) return <>{children}</>;
   const t = await getTranslations("account");
-  const links = [
-    { href: `/${locale}/account`, label: t("nav.overview") },
-    { href: `/${locale}/account/cases`, label: t("nav.cases") },
-    { href: `/${locale}/account/documents`, label: t("nav.documents") },
-    { href: `/${locale}/account/records`, label: t("nav.records") },
-    { href: `/${locale}/account/privacy`, label: t("nav.privacy") },
-    { href: `/${locale}/account/security`, label: t("nav.security") },
-    { href: `/${locale}/account/organisation`, label: t("nav.organisation") },
-    { href: `/${locale}/account/professional`, label: t("nav.professional") },
-    ...(p.roles.some((r) => STAFF_ROLES.includes(r)) ? [{ href: `/${locale}/admin`, label: t("nav.admin") }] : []),
-    ...(p.roles.includes("immigration_professional") ? [{ href: `/${locale}/admin/cases`, label: t("nav.myClientCases") }] : []),
+  const l = (path: string, key: string, icon: string) => ({ href: `/${locale}/account${path}`, label: t(`nav.${key}`), icon });
+  const groups = [
+    { links: [l("", "overview", "home"), l("/messages", "messages", "chat")] },
+    { label: t("nav.groupCases"), links: [l("/cases", "cases", "briefcase"), l("/documents", "documents", "source"), l("/checklist", "checklist", "check"), l("/appointments", "appointments", "calendar"), l("/invoices", "invoices", "coins"), l("/notifications", "notifications", "info")] },
+    { label: t("nav.groupMe"), links: [l("/records", "records", "passport"), l("/privacy", "privacy", "shield"), l("/security", "security", "lock")] },
+    {
+      label: t("nav.groupWork"),
+      links: [
+        l("/organisation", "organisation", "home"), l("/employer", "employer", "family"), l("/professional", "professional", "scales"),
+        ...(p.roles.includes("immigration_professional") ? [l("/business", "business", "chart")] : []),
+        ...(p.roles.includes("immigration_professional") ? [{ href: `/${locale}/admin/cases`, label: t("nav.myClientCases"), icon: "briefcase" }] : []),
+        ...(p.roles.some((r) => STAFF_ROLES.includes(r)) ? [{ href: `/${locale}/admin`, label: t("nav.admin"), icon: "chart" }] : []),
+      ],
+    },
   ];
   return (
-    <div className="mx-auto max-w-5xl px-5 py-10 md:px-8">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
-        <nav className="flex flex-wrap gap-5 text-sm font-medium">
-          {links.map((l) => <a key={l.href} href={l.href} className="hover:text-gold-deep">{l.label}</a>)}
-        </nav>
-        <form action={logoutAction} className="flex items-center gap-3 text-sm text-muted">
-          <span dir="ltr">{p.email}</span>
+    <PortalFrame
+      title={t("nav.title")} email={p.email} groups={groups} menuLabel={t("nav.menu")}
+      signOut={
+        <form action={logoutAction}>
           <input type="hidden" name="locale" value={locale} />
-          <button className="underline underline-offset-4 hover:text-ink">{t("signOut")}</button>
+          <button className="h-10 rounded-full border border-white/30 px-5 text-sm font-medium hover:border-gold hover:text-gold-light">{t("signOut")}</button>
         </form>
-      </div>
+      }
+    >
       {children}
-    </div>
+    </PortalFrame>
   );
 }

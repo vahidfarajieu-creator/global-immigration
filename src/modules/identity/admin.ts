@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { and, asc, desc, eq, ilike, inArray, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
 import { organisationMembers, organisations, profiles, roles, sessions, userRoles, users } from "@/db/schema";
@@ -121,10 +122,12 @@ export async function registerOrganisation(db: DbLike, userId: string, input: z.
     .innerJoin(organisations, eq(organisations.id, organisationMembers.organisationId))
     .where(and(eq(organisationMembers.userId, userId), eq(organisationMembers.memberRole, "owner"), eq(organisations.status, "pending_verification")));
   if (pending.length) throw new AdminError("already_member");
-  const [org] = await db.insert(organisations).values(d).returning({ id: organisations.id });
-  await db.insert(organisationMembers).values({ organisationId: org!.id, userId, memberRole: "owner" });
-  await writeAudit(db, { actorId: userId, action: "org.register", entityType: "organisation", entityId: org!.id, after: d });
-  return org!.id;
+  // No RETURNING: the registrant can read the organisation only once they are its member.
+  const org = { id: randomUUID() };
+  await db.insert(organisations).values({ ...d, id: org.id });
+  await db.insert(organisationMembers).values({ organisationId: org.id, userId, memberRole: "owner" });
+  await writeAudit(db, { actorId: userId, action: "org.register", entityType: "organisation", entityId: org.id, after: d });
+  return org.id;
 }
 
 export async function myOrganisations(db: DbLike, userId: string) {

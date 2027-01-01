@@ -22,10 +22,12 @@
     "pricing": "Pricing",
     "login": "Sign in",
     "account": "Account",
-    "professionals": "Professionals"
+    "professionals": "Professionals",
+    "eligibility": "Eligibility check",
+    "assistant": "Assistant"
   },
   "home": {
-    "eyebrow": "International immigration consultancy",
+    "eyebrow": "Immigration advice built on official sources",
     "title": "Clear, verified guidance for your move abroad",
     "lead": "Country information drawn only from official government sources, reviewed by people, with the date of every check shown. Advice is given only by professionals verified for the destination country.",
     "principlesTitle": "How we work",
@@ -42,7 +44,31 @@
     "ctaContact": "Speak to our team",
     "ctaCountries": "Explore destinations",
     "latestNews": "Latest immigration news",
-    "allNews": "All news"
+    "allNews": "All news",
+    "titleA": "Your move abroad,",
+    "titleB": "clear and confident",
+    "ctaCheck": "Free eligibility check",
+    "q1t": "Check your options",
+    "q1d": "Answer a few questions and see the routes that may fit.",
+    "q2t": "Ask the assistant",
+    "q2d": "Short answers linked to the official source.",
+    "q3t": "Talk to an expert",
+    "q3d": "Lawyers and advisers whose licences we have checked.",
+    "principlesEyebrow": "Why us",
+    "stepsEyebrow": "How it works",
+    "stepsTitle": "From first question to application",
+    "s1t": "Check your options",
+    "s1d": "The first check is free and needs no account.",
+    "s2t": "Talk to an adviser",
+    "s2d": "Book a consultation online.",
+    "s3t": "Prepare your file",
+    "s3d": "Upload documents securely and see your to-do list.",
+    "s4t": "Follow it through",
+    "s4d": "Your case status and deadlines are always in your account.",
+    "destEyebrow": "Destinations",
+    "ctaBandTitle": "Start with a conversation",
+    "ctaBandText": "A verified expert reviews your situation and tells you the next steps clearly.",
+    "ctaBandButton": "See our advisers"
   },
   "verification": {
     "unverified": "Not yet verified",
@@ -76,14 +102,18 @@
     "rights": "All rights reserved.",
     "tagline": "Verified immigration information and licensed professional support.",
     "company": "Company",
-    "noAdvice": "General information only, not legal advice."
+    "noAdvice": "General information only, not legal advice.",
+    "explore": "Explore"
   },
   "common": {
     "preparingTitle": "This page is being prepared",
     "preparingBody": "The content for this page has not been published in this language yet. Please check back soon or contact us.",
     "published": "Published",
     "version": "version",
-    "emptyTitle": "Nothing published yet"
+    "emptyTitle": "Nothing published yet",
+    "readMore": "Read more",
+    "asideTitle": "Do you have a question?",
+    "asideBody": "Talk to an approved professional or leave us a message."
   },
   "legal": {
     "eyebrow": "Legal",
@@ -128,7 +158,9 @@
     "noneVerified": "Nothing verified has been published yet.",
     "verifiedOn": "Verified on",
     "adviceTitle": "Professional advice",
-    "adviceBody": "Regulated advice for this destination is not yet offered on the platform. It will be enabled only once verified, authorised professionals are available."
+    "adviceBody": "Regulated advice for this destination is not yet offered on the platform. It will be enabled only once verified, authorised professionals are available.",
+    "nextTitle": "Next step",
+    "nextBody": "Check your situation, or talk to a professional approved for this country."
   },
   "pricing": {
     "title": "Pricing",
@@ -141,6 +173,12 @@
       "monthly": "per month",
       "quarterly": "per quarter",
       "yearly": "per year"
+    },
+    "askPrice": "Ask for a quote",
+    "audience": {
+      "client": "For applicants",
+      "employer": "For employers",
+      "professional": "For advisers and lawyers"
     }
   },
   "contact": {
@@ -175,6 +213,20 @@
       "topic": "Please choose a topic.",
       "destinationCountry": "Please choose a country.",
       "rate_limited": "Too many messages from your connection. Please try again later."
+    },
+    "a1t": "A person replies",
+    "a1d": "A member of our team reads your message and answers it.",
+    "a2t": "No promised results",
+    "a2d": "Nobody can guarantee a visa. We explain the real options and conditions.",
+    "a3t": "Your details stay private",
+    "a3d": "Only authorised team members can see your message.",
+    "reach": "How to reach us",
+    "reachRows": {
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address",
+      "hours": "Working hours",
+      "licence": "Licence"
     }
   },
   "auth": {
@@ -252,7 +304,9 @@
     "myAccount": "My account",
     "dataRequests": "Data requests",
     "cases": "Cases",
-    "professionals": "Professionals"
+    "professionals": "Professionals",
+    "invoices": "Finance",
+    "aiReview": "AI review"
   },
   "intel": {
     "countries": "Countries",
@@ -402,7 +456,8 @@
       "officialAuthority": "Responsible authority",
       "viewRoute": "View details",
       "sourceVerified": "checked {date}",
-      "backToCountry": "Back to country"
+      "backToCountry": "Back to country",
+      "onThisPage": "On this page"
     }
   },
   "account": {
@@ -426,7 +481,19 @@
       "cases": "My cases",
       "documents": "My documents",
       "professional": "Professional profile",
-      "myClientCases": "My client cases"
+      "myClientCases": "My client cases",
+      "employer": "Employer portal",
+      "notifications": "Notifications",
+      "appointments": "Appointments",
+      "invoices": "Invoices",
+      "groupCases": "Cases and services",
+      "groupMe": "My details",
+      "groupWork": "Work and company",
+      "menu": "Account menu",
+      "title": "My account",
+      "messages": "Messages",
+      "checklist": "Document checklist",
+      "business": "My work and income"
     },
     "emailOff": {
       "title": "Email is not connected yet",
@@ -569,7 +636,22 @@
       "addresses": "Addresses",
       "family": "Family members",
       "organisations": "Organisations",
-      "start": "Start by adding your details:"
+      "start": "Start by adding your details:",
+      "recordsTitle": "My details"
+    },
+    "registerOff": {
+      "title": "Sign-up is closed for now",
+      "body": "New accounts can't be created at the moment. Please write to us from the contact page."
+    },
+    "today": {
+      "messages": "{n} new",
+      "noMessages": "No new messages",
+      "documents": "{n} requested from you",
+      "due": "by {date}",
+      "noDocuments": "Nothing requested",
+      "noAppointment": "Nothing booked",
+      "unpaid": "{n} unpaid",
+      "noUnpaid": "Nothing to pay"
     }
   },
   "emails": {
@@ -1116,5 +1198,1266 @@
       "verification_incomplete": "Identity and licence evidence must both be accepted first.",
       "notes_required": "Please write a note explaining the decision."
     }
+  },
+  "employer": {
+    "title": "Employer portal",
+    "intro": "If you work in HR at a verified employer, manage employees, permit expiry dates and shared cases here.",
+    "noneTitle": "No organisation yet",
+    "noneBody": "To use the employer portal, register your organisation first so our team can review it.",
+    "registerLink": "Register an organisation",
+    "notVerifiedTitle": "Organisation not verified yet",
+    "notVerifiedBody": "The employer portal opens once our team has verified your organisation.",
+    "saved": "Saved.",
+    "remove": "Remove",
+    "roles": {
+      "owner": "Owner",
+      "hr_admin": "HR admin",
+      "hr_viewer": "HR viewer",
+      "employee": "Employee"
+    },
+    "orgStatus": {
+      "pending_verification": "Waiting for verification",
+      "verified": "Verified",
+      "rejected": "Not approved",
+      "suspended": "Suspended"
+    },
+    "tiles": {
+      "employees": "Employees",
+      "consented": "Sharing their case",
+      "expired": "Expired permits",
+      "within30": "Expiring within 30 days",
+      "within90": "Expiring within 90 days",
+      "openCases": "Open cases",
+      "openInvitations": "Open invitations",
+      "unpaid": "Unpaid invoices"
+    },
+    "permits": {
+      "title": "Permit expiry dates",
+      "intro": "Record when employees' work permits, residence permits, visas or passports expire. Reminders go to the employee and HR managers 90, 60, 30 and 7 days before, and on the day.",
+      "none": "No permits recorded yet.",
+      "person": "Employee",
+      "type": "Document",
+      "country": "Country",
+      "countryHint": "Two-letter code, e.g. DE",
+      "expires": "Expiry date",
+      "state": "Status",
+      "note": "Note (optional)",
+      "add": "Record a permit",
+      "addSubmit": "Save"
+    },
+    "permitTypes": {
+      "work_permit": "Work permit",
+      "residence_permit": "Residence permit",
+      "visa": "Visa",
+      "passport": "Passport",
+      "other": "Other"
+    },
+    "states": {
+      "expired": "Expired {days} days ago",
+      "within30": "{days} days left",
+      "within90": "{days} days left",
+      "ok": "{days} days left"
+    },
+    "cases": {
+      "title": "Shared cases",
+      "intro": "You only see the cases of employees who chose to share them. Each employee can withdraw this at any time.",
+      "none": "No cases to show.",
+      "next": "Next deadline:"
+    },
+    "caseStatus": {
+      "enquiry": "Enquiry",
+      "onboarding": "Onboarding",
+      "document_collection": "Collecting documents",
+      "in_preparation": "In preparation",
+      "under_professional_review": "Professional review",
+      "ready_for_submission": "Ready to submit",
+      "submitted": "Submitted",
+      "awaiting_decision": "Awaiting decision",
+      "decided": "Decision received",
+      "closed": "Closed",
+      "on_hold": "On hold"
+    },
+    "members": {
+      "title": "Members",
+      "role": "Role",
+      "change": "Change role",
+      "sharing": "Sharing case",
+      "notSharing": "Not sharing case"
+    },
+    "invite": {
+      "title": "Invite a member",
+      "intro": "Enter the person's email. The invitation is valid for 14 days; they accept it after signing in with the same email.",
+      "email": "Email",
+      "submit": "Send invitation",
+      "sent": "Invitation sent.",
+      "until": "Valid until {date}",
+      "revoke": "Revoke"
+    },
+    "invoices": {
+      "title": "Invoices",
+      "none": "No invoices issued.",
+      "due": "Due {date}"
+    },
+    "invoiceStatus": {
+      "draft": "Draft",
+      "issued": "Issued",
+      "partially_paid": "Partly paid",
+      "paid": "Paid",
+      "void": "Void",
+      "refunded": "Refunded"
+    },
+    "me": {
+      "invitations": "Your invitations",
+      "accept": "Accept",
+      "employers": "Your employers",
+      "consentIntro": "You decide whether your employer's HR can see your immigration case. You can withdraw this at any time.",
+      "sharingOn": "Sharing your case since {date}",
+      "sharingOff": "Your case is not shared with this employer",
+      "give": "Share my case",
+      "withdraw": "Stop sharing",
+      "leave": "Leave organisation",
+      "permits": "Permits recorded for you"
+    },
+    "notify": {
+      "title": "Notifications",
+      "none": "No notifications.",
+      "markRead": "Mark all as read",
+      "permit": "{org}: {type} ({country}) expires on {date} ({days} days left).",
+      "generic": "New notification",
+      "licence": "Licence {number} ({country}) ends on {date}.",
+      "appointment": "Reminder: your consultation is on {time} (Tehran time)."
+    },
+    "mail": {
+      "subject": "Invitation to {org} on Amitis Azar",
+      "body": "You have been invited to join \"{org}\".\n\nTo accept, sign in (or create an account) with this email and open:\n{link}\n\nThe invitation is valid for 14 days."
+    },
+    "errors": {
+      "invalid_input": "Please check the details.",
+      "not_found": "Not found.",
+      "forbidden": "You are not allowed to do this.",
+      "duplicate": "There is already an open invitation for this email.",
+      "already_member": "This person is already a member.",
+      "invitation_closed": "This invitation is no longer valid.",
+      "not_verified": "The organisation is not verified yet.",
+      "not_employee": "This person is not an employee of the organisation.",
+      "invalid_state": "Not possible in the current state."
+    }
+  },
+  "eligibility": {
+    "title": "Eligibility check",
+    "lead": "Answer a few questions to see which routes may fit you, based on criteria recorded from official sources.",
+    "disclaimerTitle": "This is not legal advice",
+    "disclaimer": "This check only compares your answers with criteria our team recorded and verified from official sources. Rules change and only the government authority decides. No outcome is guaranteed; talk to an adviser before acting.",
+    "noneYet": "No country has verified criteria for automatic checks yet. Please contact us for advice.",
+    "country": "Destination country",
+    "choose": "Choose",
+    "next": "Continue",
+    "questionsFor": "Questions for {country}",
+    "skipHint": "Skip any question you don't know; the result will say what is missing.",
+    "noAnswer": "Prefer not to answer",
+    "yes": "Yes",
+    "no": "No",
+    "submit": "Check",
+    "resultTitle": "Check result for {country}",
+    "resultDate": "Checked on {date}",
+    "outcomes": {
+      "potentially_meets": "You potentially meet the recorded criteria",
+      "more_information_required": "More information is required",
+      "does_not_appear_to_meet": "You do not appear to meet the recorded criteria"
+    },
+    "status": {
+      "passed": "met",
+      "failed": "not met",
+      "missing": "not answered"
+    },
+    "advisory": "advisory",
+    "missingHint": "Answer the open questions for a more precise result.",
+    "verifiedOn": "Route information verified on {date}",
+    "readRoute": "Route details",
+    "talkToUs": "Book a consultation",
+    "again": "Check again",
+    "errors": {
+      "rate_limited": "Too many requests. Please try again later.",
+      "country_not_available": "No verified criteria for this country yet.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "q": {
+      "age": {
+        "label": "Your age",
+        "hint": "In years"
+      },
+      "education_level": {
+        "label": "Highest education",
+        "hint": ""
+      },
+      "years_experience": {
+        "label": "Relevant work experience",
+        "hint": "In years"
+      },
+      "english_level": {
+        "label": "English level",
+        "hint": "CEFR or equivalent test"
+      },
+      "destination_language_level": {
+        "label": "Level in the destination country's language",
+        "hint": "E.g. German for Germany, CEFR"
+      },
+      "has_job_offer": {
+        "label": "Do you have a job offer from an employer there?",
+        "hint": ""
+      },
+      "job_offer_salary_eur": {
+        "label": "Offered yearly salary",
+        "hint": "In euros, gross"
+      },
+      "funds_eur": {
+        "label": "Funds you can prove",
+        "hint": "In euros"
+      },
+      "has_university_admission": {
+        "label": "Do you have a university admission?",
+        "hint": ""
+      },
+      "marital_status": {
+        "label": "Marital status",
+        "hint": ""
+      },
+      "dependants_count": {
+        "label": "Dependants coming with you",
+        "hint": ""
+      },
+      "has_family_in_destination": {
+        "label": "Close family in the destination country?",
+        "hint": ""
+      },
+      "criminal_record": {
+        "label": "Do you have a criminal record?",
+        "hint": ""
+      },
+      "previous_refusal": {
+        "label": "Have you been refused a visa by this country before?",
+        "hint": ""
+      },
+      "business_investment_eur": {
+        "label": "Business investment amount",
+        "hint": "In euros"
+      },
+      "objective": {
+        "label": "What is your goal?",
+        "hint": "Only routes for this goal are checked"
+      },
+      "nationality": {
+        "label": "Your nationality",
+        "hint": ""
+      },
+      "residence_country": {
+        "label": "Where do you live now?",
+        "hint": ""
+      },
+      "occupation": {
+        "label": "Your line of work",
+        "hint": "Choose the closest one"
+      }
+    },
+    "choices": {
+      "none": "None",
+      "a1": "A1",
+      "a2": "A2",
+      "b1": "B1",
+      "b2": "B2",
+      "c1": "C1",
+      "c2": "C2",
+      "secondary": "Secondary school",
+      "diploma": "Associate / diploma",
+      "bachelor": "Bachelor's",
+      "master": "Master's",
+      "doctorate": "Doctorate",
+      "single": "Single",
+      "married": "Married",
+      "divorced": "Divorced",
+      "widowed": "Widowed",
+      "work": "Work",
+      "study": "Study",
+      "family": "Joining family",
+      "business_investment": "Business and investment",
+      "visitor": "Visit or tourism",
+      "permanent_residence": "Permanent residence",
+      "it": "IT and software",
+      "engineering": "Engineering and architecture",
+      "health": "Health care",
+      "education": "Teaching",
+      "science": "Research and science",
+      "trades": "Skilled trades, construction, production",
+      "finance_office": "Finance and office work",
+      "management": "Management",
+      "transport": "Transport and logistics",
+      "hospitality": "Hospitality and services",
+      "arts_media": "Arts and media",
+      "agriculture": "Agriculture",
+      "student": "Student",
+      "other": "Other"
+    },
+    "ops": {
+      "eq": "equals",
+      "neq": "is not",
+      "gt": "more than",
+      "gte": "at least",
+      "lt": "less than",
+      "lte": "at most",
+      "in": "one of",
+      "not_in": "none of",
+      "between": "between",
+      "exists": "answered"
+    },
+    "admin": {
+      "title": "Eligibility rules",
+      "intro": "Each rule compares one question with a condition. All rules in a group must hold; one group holding is enough. Only enter criteria from an official source.",
+      "question": "Question",
+      "operator": "Condition",
+      "value": "Value",
+      "valueHint": "Comma-separate for one of / between; yes or no for yes/no; b2 for language levels",
+      "group": "Group",
+      "groupHint": "Lower-case letters, e.g. offer",
+      "explFa": "Explanation for applicants (Persian)",
+      "explEn": "Explanation for applicants (English)",
+      "blocking": "Fails the group if not met",
+      "nonBlocking": "advisory"
+    },
+    "noneYetTitle": "The automatic check opens soon"
+  },
+  "billing": {
+    "invoices": {
+      "title": "Invoices",
+      "none": "No invoices have been issued to you yet.",
+      "number": "Number",
+      "date": "Issued",
+      "total": "Total",
+      "due": "Due",
+      "status": "Status",
+      "pay": "Pay online",
+      "payOffline": "Pay by bank transfer; contact the office",
+      "note": "Online payment goes through the Zarinpal gateway and is available for invoices in Rial only. Your card details are never stored here."
+    },
+    "payment": {
+      "succeeded": "Payment received.",
+      "failed": "The payment could not be confirmed. If money left your account, the bank returns it within 72 hours.",
+      "cancelled": "The payment was cancelled.",
+      "ref": "Reference: {ref}",
+      "pending": "The gateway has not answered yet. If money left your account, it will be recorded within a day; do not pay again."
+    },
+    "status": {
+      "draft": "Draft",
+      "issued": "Issued",
+      "partially_paid": "Partly paid",
+      "paid": "Paid",
+      "void": "Void",
+      "refunded": "Refunded"
+    },
+    "appointments": {
+      "title": "Appointments",
+      "none": "No appointments yet.",
+      "withPro": "With {name}",
+      "withClient": "Client: {email}",
+      "join": "Join the online meeting",
+      "confirm": "Confirm",
+      "meetingUrl": "Meeting link (optional)",
+      "complete": "Mark completed",
+      "noShow": "Client didn't attend",
+      "cancel": "Cancel"
+    },
+    "appointmentStatus": {
+      "requested": "Awaiting confirmation",
+      "confirmed": "Confirmed",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "no_show": "No-show"
+    },
+    "hours": {
+      "title": "Weekly hours",
+      "lead": "Clients can book 30-minute slots only within these hours (Tehran time).",
+      "day": "Day",
+      "from": "From",
+      "to": "To",
+      "add": "Add",
+      "remove": "Remove"
+    },
+    "weekday": {
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday",
+      "7": "Sunday"
+    },
+    "book": {
+      "title": "Book a consultation",
+      "none": "No free times are listed yet.",
+      "signIn": "Sign in to book",
+      "pick": "Choose a time (Tehran time)",
+      "submit": "Request this time",
+      "done": "Your request was sent. Once the adviser confirms, you'll see it under Appointments in your account.",
+      "note": "The time is final once the adviser confirms it."
+    },
+    "errors": {
+      "invalid_input": "Please check what you entered.",
+      "not_found": "Not found.",
+      "not_payable": "This invoice can't be paid.",
+      "currency_not_online": "This invoice is in a foreign currency and is paid by bank transfer.",
+      "gateway_failed": "Couldn't reach the payment gateway. Please try again shortly.",
+      "verify_failed": "The payment couldn't be confirmed.",
+      "rate_limited": "Too many attempts. Please try again later.",
+      "slot_taken": "That time is no longer free. Please pick another.",
+      "not_allowed": "That isn't allowed.",
+      "no_client": "Please complete your client profile first.",
+      "in_past": "That time has passed.",
+      "sign_in": "Please sign in first."
+    },
+    "desk": {
+      "title": "Finance desk",
+      "saved": "Saved.",
+      "new": "New invoice for a client",
+      "email": "Client email",
+      "description": "Service",
+      "amount": "Amount",
+      "currency": "Currency",
+      "issueNow": "Issue now",
+      "create": "Create invoice",
+      "all": "All invoices",
+      "billTo": "Billed to",
+      "reference": "Transfer reference",
+      "record": "Record payment",
+      "errors": {
+        "invalid_input": "Please check the details.",
+        "not_found": "No client with that email.",
+        "not_payable": "That amount isn't allowed for this invoice.",
+        "forbidden": "You don't have access."
+      }
+    },
+    "receipt": {
+      "title": "Invoice",
+      "receiptTitle": "Receipt",
+      "view": "View and print",
+      "print": "Print or save as PDF",
+      "billTo": "Billed to",
+      "issued": "Issued",
+      "due": "Due",
+      "item": "Description",
+      "qty": "Qty",
+      "unit": "Unit price",
+      "sum": "Amount",
+      "subtotal": "Subtotal",
+      "tax": "VAT",
+      "total": "Total",
+      "paid": "Paid",
+      "left": "Still to pay",
+      "payments": "Payments",
+      "back": "Back to invoices"
+    },
+    "ics": "Add to calendar",
+    "closedBooking": "Booking is closed for now. Please contact us.",
+    "service": "Service",
+    "serviceAny": "30-minute consultation",
+    "minutes": "{n} minutes",
+    "free": "Price on request",
+    "servicesTitle": "Services and prices"
+  },
+  "assistant": {
+    "eyebrow": "Information assistant",
+    "title": "Ask the assistant",
+    "lead": "Answers come only from verified country information and its official sources, with links.",
+    "disclaimer": "This assistant gives general information, not legal advice. Talk to an adviser about your own case and chances. Don't type ID or card numbers here.",
+    "sourcesOnlyNote": "For now the assistant shows the matching parts of the verified information.",
+    "sourcesOnly": "These parts of the verified information match your question:",
+    "noSources": "We couldn't find an answer in our verified information.",
+    "contact": "Contact our advisers",
+    "refused": "This question can't be answered. Please ask a plain question about immigration.",
+    "sources": "Official sources",
+    "checked": "checked {date}",
+    "helpful": "Helpful?",
+    "thanks": "Thanks for your feedback.",
+    "ask": "Your question",
+    "placeholder": "e.g. How long does a Canadian work permit take?",
+    "send": "Ask",
+    "errors": {
+      "invalid_input": "Questions must be 3 to 1000 characters.",
+      "rate_limited": "Too many questions. Please try again later.",
+      "forbidden": "Please enable cookies and try again."
+    },
+    "review": {
+      "title": "Assistant answer review",
+      "lead": "Answers that had no citation, got negative feedback or came from a suspicious question.",
+      "saved": "Saved.",
+      "error": "Not saved. For Correct, write the corrected text.",
+      "empty": "Nothing in the queue.",
+      "question": "Question",
+      "correctedPlaceholder": "Corrected text (for Correct)",
+      "approve": "Approve",
+      "correct": "Correct",
+      "reject": "Reject",
+      "escalate": "Escalate",
+      "reasons": {
+        "prompt_injection": "Tried to bypass the rules",
+        "uncited_answer": "Uncited answer",
+        "overpromise": "Overpromise",
+        "negative_feedback": "Negative feedback",
+        "translation_check": "Translation to check",
+        "draft_check": "Draft letter to check"
+      }
+    },
+    "botName": "Immigration assistant",
+    "botStatus": "Answers only from verified official sources",
+    "hello": "Hello! Ask about a country or a type of visa. I search our verified information and give you the official source too.",
+    "tryThese": "Example questions",
+    "x1": "Which documents do I need for a German work visa?",
+    "x2": "What is the government fee for a Canadian study permit?",
+    "x3": "Can my spouse come with me?",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "employersPage": {
+    "lead": "Follow visas and work permits for all your foreign or relocated staff in one place, without seeing anything an employee has not agreed to share.",
+    "f1t": "People",
+    "f1d": "Invite HR colleagues and employees by email and choose what each of them can do.",
+    "f2t": "Expiry reminders",
+    "f2d": "You are reminded 90, 60, 30 and 7 days before each permit runs out.",
+    "f3t": "Employee consent",
+    "f3d": "Each employee decides whether to share their case with the company.",
+    "f4t": "Case tracking",
+    "f4d": "See the status of every case shared with you on one page.",
+    "f5t": "Company invoices",
+    "f5d": "Invoices are issued to the company and are always available.",
+    "f6t": "Reports",
+    "f6d": "See valid, expiring and expired permits together and export them.",
+    "ctaTitle": "Register your company",
+    "ctaBody": "Create an account and enter your company details. The employer portal opens once we have checked the registration documents.",
+    "ctaRegister": "Create an account"
+  },
+  "ops": {
+    "saved": "Saved.",
+    "none": "Nothing here.",
+    "search": "Search",
+    "open": "Open",
+    "view": "View",
+    "save": "Save",
+    "add": "Add",
+    "all": "All",
+    "from": "From",
+    "to": "To",
+    "show": "Show",
+    "hide": "Hide",
+    "date": "Date",
+    "status": "Status",
+    "amount": "Amount",
+    "currency": "Currency",
+    "person": "Person",
+    "action": "Action",
+    "reference": "Reference",
+    "staffArea": "Staff area",
+    "menu": "Sections",
+    "errors": {
+      "invalid_input": "Please check the fields and try again.",
+      "not_found": "Not found.",
+      "forbidden": "You are not allowed to do this.",
+      "invalid_state": "This is not possible in the current state.",
+      "duplicate": "This already exists.",
+      "refund_too_large": "The amount is more than what can still be refunded.",
+      "second_person": "The person who asked cannot approve it. Another colleague must decide.",
+      "closed": "This conversation is closed.",
+      "disabled": "This assistant is switched off at the moment.",
+      "not_connected": "This needs an AI model, which is not connected yet.",
+      "placeholders": "The text must keep the same marks in curly brackets.",
+      "not_verified": "The organisation is not verified yet.",
+      "not_allowed": "This is not allowed.",
+      "slot_taken": "This time is no longer free.",
+      "gateway_failed": "The payment gateway could not be reached.",
+      "rate_limited": "Too many attempts. Please try again later.",
+      "not_payable": "This amount is not allowed for this invoice.",
+      "country_not_available": "This country is not available yet."
+    },
+    "nav": {
+      "home": "Dashboard",
+      "messages": "Messages",
+      "gClients": "Clients and cases",
+      "clients": "Clients",
+      "cases": "Cases",
+      "appointments": "Appointments",
+      "documents": "Documents",
+      "enquiries": "Enquiries",
+      "gContent": "Content",
+      "content": "Pages and news",
+      "countries": "Countries and routes",
+      "sources": "Official sources",
+      "translations": "Texts and translation",
+      "assistants": "Work assistants",
+      "gPeople": "People and organisations",
+      "professionals": "Professionals",
+      "organisations": "Organisations",
+      "users": "Users",
+      "gMoney": "Money",
+      "invoices": "Invoices",
+      "refunds": "Refunds",
+      "commissions": "Commissions",
+      "prices": "Services and prices",
+      "subscriptions": "Subscriptions",
+      "reconciliation": "Reconciliation",
+      "gOversight": "Oversight and settings",
+      "reports": "Reports",
+      "compliance": "Compliance",
+      "dataRequests": "Data requests",
+      "aiReview": "AI review",
+      "ai": "AI settings",
+      "audit": "Audit log",
+      "security": "Security",
+      "emails": "Sent emails",
+      "settings": "Site settings",
+      "gMe": "Me",
+      "account": "My account"
+    },
+    "home": {
+      "title": "Dashboard",
+      "lead": "What needs attention right now. The figures are live.",
+      "queue": {
+        "enquiries": "New enquiries",
+        "support": "Messages waiting for a reply",
+        "openCases": "Open cases",
+        "overdueDeadlines": "Missed deadlines",
+        "appointments": "Appointments in the next 7 days",
+        "documents": "Documents to review",
+        "professionals": "Professionals to verify",
+        "organisations": "Organisations to verify",
+        "contentReview": "Content to approve",
+        "routeReview": "Country information to approve",
+        "aiReview": "AI answers to check",
+        "dataRequests": "Personal data requests",
+        "unpaid": "Unpaid invoices",
+        "refunds": "Refunds in progress",
+        "incidents": "Open incidents"
+      }
+    },
+    "messages": {
+      "title": "Messages",
+      "lead": "Support, employer and case messages. Message texts are never sent by email."
+    },
+    "appointments": {
+      "title": "Appointments",
+      "lead": "Every booked appointment, in Tehran time.",
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "when": "When",
+      "client": "Client",
+      "professional": "Professional",
+      "service": "Service",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "complete": "Done",
+      "noShow": "No show",
+      "link": "Meeting link (optional)",
+      "general": "Consultation"
+    },
+    "clients": {
+      "title": "Clients",
+      "lead": "Each time you open someone's file, your name and the time are recorded.",
+      "searchHint": "Name or email",
+      "name": "Name",
+      "cases": "Cases",
+      "since": "Member since",
+      "residence": "Lives in",
+      "nationality": "Nationality",
+      "phone": "Phone",
+      "occupation": "Occupation",
+      "marital": "Marital status",
+      "documents": "Documents",
+      "invoices": "Invoices",
+      "appointments": "Appointments",
+      "back": "Back to clients",
+      "logged": "Your visit to this file was recorded."
+    },
+    "documents": {
+      "title": "Documents",
+      "lead": "Documents clients have uploaded. Review and approval happen on the case page.",
+      "document": "Document",
+      "owner": "Client",
+      "case": "Case",
+      "expires": "Expires",
+      "searchHint": "Title, email or case number",
+      "filter": {
+        "to_review": "To review",
+        "accepted": "Accepted",
+        "rejected": "Rejected",
+        "expired": "Expired",
+        "blocked": "Being scanned or blocked",
+        "all": "All"
+      }
+    },
+    "sources": {
+      "title": "Official sources",
+      "lead": "Every source the country information relies on, oldest check first.",
+      "source": "Source",
+      "route": "Route",
+      "verified": "Last verified",
+      "never": "Never",
+      "filter": {
+        "all": "All",
+        "unverified": "Not verified",
+        "attention": "Needs attention"
+      },
+      "state": {
+        "unverified": "Not verified",
+        "verified": "Verified",
+        "outdated": "Outdated",
+        "rejected": "Rejected"
+      }
+    },
+    "invoice": "Invoice",
+    "reason": "Reason",
+    "note": "Note",
+    "payer": "Paid by",
+    "receipt": "Receipt",
+    "nameFa": "Persian name",
+    "nameEn": "English name (optional)",
+    "choose": "Choose",
+    "money": {
+      "provider": {
+        "zarinpal": "Zarinpal",
+        "offline": "Transfer or cash",
+        "test": "Test"
+      }
+    },
+    "refunds": {
+      "title": "Refunds",
+      "lead": "One person asks and another colleague approves. After sending the money back from the bank or the gateway's panel, record the reference.",
+      "new": "Ask for a refund",
+      "payment": "Payment",
+      "submit": "Submit request",
+      "approve": "Approve",
+      "reject": "Reject",
+      "complete": "Money was returned",
+      "by": "Asked by {name}",
+      "decidedBy": "Decided by {name}",
+      "waiting": "Waiting for another colleague",
+      "noPayments": "There is no payment that can be refunded.",
+      "state": {
+        "requested": "Requested",
+        "approved": "Approved",
+        "processing": "Processing",
+        "succeeded": "Returned",
+        "failed": "Failed",
+        "rejected": "Rejected"
+      }
+    },
+    "commissions": {
+      "title": "Commissions",
+      "lead": "For each payment for an adviser's work, the site's share is calculated with the rate on the settings page.",
+      "rate": "Rate",
+      "markPaid": "Settled",
+      "void": "Void",
+      "state": {
+        "accrued": "To settle",
+        "paid_out": "Settled",
+        "void": "Void"
+      }
+    },
+    "prices": {
+      "title": "Services and prices",
+      "lead": "What is shown here appears on the public services and prices page.",
+      "services": "Services",
+      "addService": "New service",
+      "slug": "Address (slug)",
+      "descFa": "Persian description",
+      "descEn": "English description (optional)",
+      "regulated": "Regulated advice, only by a licensed adviser",
+      "plans": "Prices and plans",
+      "addPlan": "New price",
+      "for": "For",
+      "interval": "Billing",
+      "featuresFa": "Features in Persian, one per line",
+      "featuresEn": "Features in English (optional)",
+      "service": "Service (optional)",
+      "audience": {
+        "client": "Applicants",
+        "professional": "Professionals",
+        "employer": "Employers"
+      },
+      "intervals": {
+        "one_time": "One time",
+        "monthly": "Monthly",
+        "quarterly": "Quarterly",
+        "yearly": "Yearly"
+      },
+      "visible": "On the site",
+      "hidden": "Hidden",
+      "rates": "Exchange rates",
+      "ratesLead": "Rates are for internal use and entered by hand. Always name the source.",
+      "base": "From",
+      "quote": "To",
+      "rate": "Rate",
+      "source": "Source",
+      "addRate": "Add rate"
+    },
+    "subs": {
+      "title": "Subscriptions",
+      "lead": "Subscriptions of employers and advisers. Periods roll over automatically; invoices are still issued by you.",
+      "new": "New subscription",
+      "who": "Subscriber",
+      "plan": "Plan",
+      "until": "Period ends",
+      "start": "Start subscription",
+      "cancelEnd": "End at period end",
+      "cancelNow": "End now",
+      "stopping": "Ends at the end of the period",
+      "noPlans": "First add a monthly, quarterly or yearly price for employers or professionals.",
+      "state": {
+        "trialing": "Trial",
+        "active": "Active",
+        "past_due": "Past due",
+        "cancelled": "Cancelled",
+        "expired": "Ended"
+      }
+    },
+    "recon": {
+      "title": "Reconciliation",
+      "lead": "Match the site's payments with your bank and gateway statements.",
+      "stuck": "Unfinished payments",
+      "stuckLead": "The person went to the gateway and never came back. This button asks the gateway whether the money arrived.",
+      "ask": "Ask the gateway",
+      "toMatch": "Payments not matched yet",
+      "matched": "Matches the bank",
+      "unbilled": "Consultations without an invoice",
+      "unbilledLead": "Confirmed consultations that have a price and no invoice yet.",
+      "bill": "Issue invoice"
+    },
+    "export": "Download for Excel (CSV)",
+    "count": "Count",
+    "apply": "Apply",
+    "reports": {
+      "title": "Reports",
+      "lead": "Figures are counted straight from the database; nothing is estimated.",
+      "empty": "Nothing was recorded in this period.",
+      "name": {
+        "accounts": "New accounts by role",
+        "cases": "New cases by status",
+        "case_countries": "Cases by destination",
+        "appointments": "Appointments",
+        "enquiries": "Enquiries by topic",
+        "checks": "Eligibility checks by country",
+        "documents": "Uploaded documents",
+        "ai": "Assistant answers",
+        "pages": "Most visited pages",
+        "revenue": "Money received",
+        "invoices": "Invoices",
+        "refunds": "Refunds",
+        "commissions": "Commissions",
+        "tax": "Tax"
+      }
+    },
+    "audit": {
+      "title": "Audit log",
+      "lead": "Every important change is recorded here. Nobody can delete or edit it.",
+      "searchHint": "Action or id",
+      "actor": "Email of the person",
+      "details": "Details",
+      "before": "Before",
+      "after": "After",
+      "system": "System",
+      "older": "Older",
+      "verify": "Check that nothing was altered",
+      "intact": "{n} entries were checked and all are intact.",
+      "broken": "The chain is broken at entry {seq}. Investigate at once."
+    },
+    "security": {
+      "title": "Security",
+      "lead": "The last seven days. Look at this page once a week.",
+      "sessions": "Active sign-ins",
+      "noMfa": "Staff without two-step sign-in",
+      "refusedN": "Refused access",
+      "errorsN": "Kinds of server errors",
+      "noMfaLead": "The staff area stays closed to them until they turn it on.",
+      "failed": "Failed sign-ins by network address",
+      "failedLimited": "Only the super admin and compliance admin can see this list.",
+      "ip": "Network address",
+      "last": "Last time",
+      "refused": "Refused access",
+      "what": "What",
+      "errors": "Server errors",
+      "where": "Where",
+      "message": "Error"
+    },
+    "compliance": {
+      "title": "Compliance",
+      "lead": "Security incidents, legal holds, retention periods and periodic reviews.",
+      "tab": {
+        "incidents": "Incidents",
+        "holds": "Legal holds",
+        "retention": "Retention",
+        "reviews": "Reviews"
+      },
+      "newIncident": "Record an incident",
+      "incidentTitle": "Title",
+      "severity": "Severity",
+      "sev": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "critical": "Critical"
+      },
+      "description": "What happened?",
+      "detectedAt": "Found at (Tehran time)",
+      "personalData": "Personal data is affected",
+      "clock": "Decide by {date} whether the authority and the people affected must be told.",
+      "state": {
+        "open": "Open",
+        "contained": "Contained",
+        "resolved": "Resolved",
+        "closed": "Closed"
+      },
+      "update": "Record progress",
+      "timeline": "Timeline",
+      "opened": "Recorded",
+      "holdsLead": "While a hold is active, this person's data is not erased, even on request or by the automatic clean-up.",
+      "email": "The person's email",
+      "place": "Place hold",
+      "release": "Release",
+      "active": "Active",
+      "released": "Released",
+      "by": "Placed by",
+      "retentionLead": "Nothing is deleted automatically until you set a period for it. Case files and invoices are never deleted automatically.",
+      "entity": "Kind of data",
+      "days": "Days",
+      "daysN": "{n} days",
+      "basis": "Legal basis or reason",
+      "entities": {
+        "contact_enquiry": "Contact enquiries",
+        "anonymous_assessment": "Checks without an account",
+        "ai_conversation": "Assistant conversations",
+        "notification": "Read notifications",
+        "email_log": "Email log",
+        "access_log": "Access log",
+        "error_event": "Server errors"
+      },
+      "newReview": "Record a review",
+      "subject": "Subject",
+      "subjects": {
+        "professional": "Professionals",
+        "organisation": "Organisations",
+        "route": "Country information",
+        "process": "Process"
+      },
+      "outcome": "Outcome",
+      "outcomes": {
+        "passed": "Passed",
+        "action_needed": "Action needed",
+        "failed": "Failed"
+      },
+      "findings": "Findings",
+      "next": "Next review"
+    },
+    "emails": {
+      "title": "Sent emails",
+      "lead": "Email texts are not kept; only the recipient, kind and result.",
+      "to": "To",
+      "template": "Kind",
+      "failed": "Failed",
+      "off": "Email is not connected yet. Until SMTP is set on the server, sign-up and password reset do not work.",
+      "state": {
+        "queued": "Queued",
+        "sent": "Sent",
+        "delivered": "Delivered",
+        "failed": "Failed",
+        "bounced": "Bounced"
+      }
+    },
+    "settings": {
+      "title": "Site settings",
+      "lead": "Changes show on the site right away.",
+      "contact": "Contact details and licence",
+      "contactLead": "Anything left empty is not shown on the site.",
+      "notice": "Notice at the top of the site",
+      "noticeLead": "For short news such as office holidays. Empty means no notice.",
+      "switches": "Open or close features",
+      "money": "Percentages",
+      "moneyLead": "Used for new invoices.",
+      "k": {
+        "contact_phone": "Phone",
+        "contact_email": "Email",
+        "address_fa": "Address (Persian)",
+        "address_en": "Address (English)",
+        "hours_fa": "Hours (Persian)",
+        "hours_en": "Hours (English)",
+        "licence_fa": "Licence (Persian)",
+        "licence_en": "Licence (English)",
+        "notice_fa": "Persian text",
+        "notice_en": "English text",
+        "booking_enabled": "Booking is open",
+        "registration_enabled": "New sign-ups are open",
+        "commission_rate": "Site's share of advisers' payments (%)",
+        "tax_rate": "Value added tax (%)"
+      }
+    },
+    "ai": {
+      "title": "AI settings",
+      "lead": "Each assistant can be switched on or off on its own.",
+      "model": "AI model",
+      "connected": "Connected: {name}",
+      "off": "Not connected. Assistants show the site's own facts in order and write no new text.",
+      "offHow": "To connect one, the model's address and key go into the server's settings file.",
+      "consent": "Case information goes to a model only when the client has agreed."
+    },
+    "texts": {
+      "title": "Texts and translation",
+      "lead": "Change any fixed text on the site without a developer.",
+      "find": "Type part of the current text",
+      "lang": "Language",
+      "fa": "Persian",
+      "en": "English",
+      "results": "{n} texts found",
+      "tooMany": "Only the first 30 are shown; search more precisely.",
+      "changed": "Changed texts",
+      "reset": "Restore original",
+      "new": "New text",
+      "keep": "Keep the signs inside { }."
+    }
+  },
+  "msgs": {
+    "title": "Messages",
+    "lead": "Secure conversations with us, your adviser or your case team. Message texts are not sent by email.",
+    "none": "No messages yet",
+    "noneLead": "If you have a question, write to us here.",
+    "new": "New message to support",
+    "subject": "Subject",
+    "body": "Your message",
+    "send": "Send",
+    "reply": "Reply",
+    "unread": "{n} new",
+    "closed": "Closed",
+    "close": "Close conversation",
+    "reopen": "Reopen",
+    "closedNote": "This conversation is closed. Start a new message for a new topic.",
+    "back": "All messages",
+    "you": "You",
+    "team": "Our team",
+    "someone": "User",
+    "attach": "Attach a case document",
+    "noAttach": "No attachment",
+    "first": "No message in this conversation yet.",
+    "safety": "Never write passwords or card details in a message.",
+    "kind": {
+      "case": "Case",
+      "support": "Support",
+      "enquiry": "Question to an adviser",
+      "employer": "Employer"
+    },
+    "caseThread": "Case messages",
+    "openThread": "Open the case conversation",
+    "caseThreadLead": "For the client and the case team. Internal notes never appear here.",
+    "askTitle": "Ask this adviser",
+    "askLead": "You will see the answer under Messages in your account.",
+    "askSignIn": "Sign in to send a question",
+    "asked": "Your question was sent.",
+    "from": "From",
+    "with": "With {name}",
+    "notify": "New message: {subject}"
+  },
+  "assistants": {
+    "title": "Work assistants",
+    "lead": "They start from the site's own information and add nothing of their own.",
+    "name": {
+      "public_assistant": "Public assistant",
+      "route_research": "Route research",
+      "eligibility_explanation": "Explain an eligibility check",
+      "document_checklist": "Document checklist",
+      "document_completeness": "Document completeness",
+      "translation": "Draft translation",
+      "case_summary": "Case summary",
+      "professional_drafting": "Draft a letter",
+      "employer_assistant": "Employer assistant"
+    },
+    "about": {
+      "public_assistant": "Answers visitors from verified official sources",
+      "route_research": "Shows what a country's information still lacks",
+      "eligibility_explanation": "Explains a check result in plain words",
+      "document_checklist": "Lists the documents for a route",
+      "document_completeness": "Finds missing, rejected or expiring documents",
+      "translation": "Translates between Persian and English",
+      "case_summary": "Sums up a case for the adviser",
+      "professional_drafting": "Drafts letters from the case's facts",
+      "employer_assistant": "Reviews staff permits for an employer"
+    },
+    "mode": {
+      "facts": "From the site's information",
+      "generated": "Written by an AI model; check it before use.",
+      "no_consent": "The client has not agreed to AI processing, so only the site's own facts are shown.",
+      "model_failed": "The model gave no reliable answer, so only the site's own facts are shown."
+    },
+    "draftNote": "This is a draft. Fill in everything in [brackets] and read it before sending.",
+    "sources": "Official sources",
+    "checkedOn": "Verified {date}",
+    "run": "Run",
+    "again": "Again",
+    "country": "Country",
+    "question": "Question (optional)",
+    "text": "Text",
+    "to": "Into",
+    "needsModel": "This assistant does not work without an AI model.",
+    "copy": "Select the text to copy it.",
+    "explain": "Explain this in plain words",
+    "explained": "In plain words",
+    "notAdvice": "This is a first check, not an official decision or legal advice.",
+    "checklistLead": "Choose a route to see the documents it needs.",
+    "route": "Route",
+    "noRoutes": "No route information has been published yet.",
+    "caseTools": "Case assistant",
+    "template": "Kind of letter",
+    "notes": "Points for the letter (optional)",
+    "templates": {
+      "client_update": "Update for the client",
+      "document_request": "Request for documents",
+      "cover_letter": "Cover letter",
+      "meeting_follow_up": "Meeting follow-up"
+    },
+    "checkDocs": "Check my documents",
+    "employerLead": "The state of staff permits, and general questions answered from official sources.",
+    "h": {
+      "research_domains": "Official sites for this country",
+      "research_routes": "Routes",
+      "research_found": "From verified sources",
+      "checklist_documents": "Documents",
+      "checklist_other": "Other requirements",
+      "docs_missing": "Still missing",
+      "docs_redo": "Upload again",
+      "docs_expiring": "Expiring",
+      "docs_waiting": "Waiting for review",
+      "docs_ok": "Accepted",
+      "docs_route": "What this route usually asks for",
+      "case_state": "Status",
+      "case_deadlines": "Deadlines",
+      "case_tasks": "Open tasks",
+      "case_notes": "Latest notes",
+      "translation_source": "Original text",
+      "draft_base": "Base text",
+      "employer_permits": "Permits",
+      "employer_team": "Staff",
+      "employer_found": "From verified sources"
+    },
+    "facts": {
+      "domain": "{domain}",
+      "no_routes": "No route has been added for this country yet.",
+      "sections_missing_fa": "Persian text: {n} of {total} sections are empty",
+      "sections_missing_en": "English text: {n} of {total} sections are empty",
+      "sections_full_fa": "The Persian text is complete",
+      "sections_full_en": "The English text is complete",
+      "sources_verified": "{n} of {total} sources are verified",
+      "sources_none": "No verified source",
+      "sources_stale": "{n} sources were last checked over 6 months ago",
+      "no_requirements": "No requirements recorded",
+      "no_fees": "No government fees recorded",
+      "no_rules": "No eligibility rules",
+      "passage": "Text",
+      "no_passages": "Nothing was found in the verified sources. Check the official site.",
+      "rule_passed": "Fits: {key}",
+      "rule_failed": "Does not fit: {key}",
+      "rule_missing": "Not answered: {key}",
+      "outcome_potentially_meets": "From your answers, you may meet the basic requirements.",
+      "outcome_more_information_required": "A few more answers are needed for a result.",
+      "outcome_does_not_appear_to_meet": "From these answers, one of the main requirements does not seem to be met.",
+      "needed": "Needed",
+      "if_applicable": "If it applies",
+      "checklist_empty": "The document list for this route has not been entered yet. See the route page.",
+      "doc_overdue": "{type}: was due {date} and is late",
+      "doc_due": "{type}: due {date}",
+      "doc_wanted": "{type}",
+      "doc_replace": "{type}: needs a new upload",
+      "doc_expired_on": "{type}: expired on {date}",
+      "doc_expires_on": "{type}: expires on {date}",
+      "doc_waiting": "{type}: being reviewed",
+      "doc_accepted": "{type}: accepted",
+      "docs_nothing": "No document has been requested or uploaded yet.",
+      "case_status": "{status}, for {days} days",
+      "case_target": "Destination: {country}, route: {route}",
+      "case_permission": "Permission valid until {date}",
+      "case_team": "{n} people on the case team",
+      "deadline_late": "Was due {date}, now late",
+      "deadline_next": "Due {date}",
+      "task_late": "Late",
+      "task_open": "Open",
+      "note": "{date}",
+      "permits_ok": "None of the {n} recorded permits expire in the next 90 days.",
+      "permit_expired": "{permit} ({country}) expired on {date}",
+      "permit_expiring": "{permit} ({country}) expires on {date}, {days} days left",
+      "no_permit_recorded": "No permit recorded",
+      "not_sharing": "{n} of {total} employees have not agreed to share their information",
+      "invites_open": "{n} open invitations"
+    }
+  },
+  "biz": {
+    "title": "My work and income",
+    "lead": "Your services and prices, client questions, invoices and the site's share.",
+    "notYet": "This area opens once your profile is verified.",
+    "services": "My services and prices",
+    "servicesLead": "Clients see these when they book.",
+    "titleFa": "Persian name",
+    "titleEn": "English name (optional)",
+    "price": "Price (empty means on request)",
+    "currency": "Currency",
+    "duration": "Length",
+    "addService": "Add service",
+    "hide": "Hide",
+    "show": "Show",
+    "none": "Nothing here.",
+    "enquiries": "Questions from clients",
+    "invoices": "Invoices for my work",
+    "commissions": "The site's share",
+    "subscription": "My subscription",
+    "noSub": "You have no subscription.",
+    "figures": {
+      "cases": "My cases",
+      "appointments": "Upcoming appointments",
+      "enquiries": "New questions",
+      "done": "Consultations done"
+    }
+  },
+  "emp": {
+    "reports": "Reports",
+    "reportsLead": "The files open in Excel. Only employees who agreed are included.",
+    "permitsCsv": "Permits and expiry dates",
+    "teamCsv": "Staff list",
+    "casesCsv": "Shared cases",
+    "invoicesCsv": "Invoices",
+    "cols": {
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "sharing": "Sharing",
+      "yes": "Yes",
+      "no": "No",
+      "permit": "Permit",
+      "country": "Country",
+      "expires": "Expires",
+      "days": "Days left",
+      "note": "Note",
+      "case": "Case",
+      "status": "Status",
+      "deadline": "Next deadline",
+      "number": "Number",
+      "total": "Total",
+      "currency": "Currency",
+      "due": "Due"
+    },
+    "checks": "Eligibility checks for employees",
+    "checksLead": "Test an employee's basic position before starting a case. The name is kept for your team only.",
+    "who": "For whom",
+    "newCheck": "Start a check",
+    "chooseCountry": "Destination",
+    "noCountries": "No country is ready for checks yet.",
+    "result": "See result",
+    "forPerson": "Check for {name}, on behalf of {org}",
+    "messages": "Messages with our team",
+    "messagesLead": "Every HR admin of your organisation can see these messages.",
+    "assistant": "Employer assistant",
+    "ask": "General question (optional)",
+    "subscription": "Subscription",
+    "until": "Until {date}",
+    "missing": "Documents still missing in cases",
+    "missingN": "{ref}: {n} missing"
   }
 }

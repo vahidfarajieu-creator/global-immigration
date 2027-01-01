@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Heading } from "@/components/ui/card";
-import { Notice } from "@/components/ui/notice";
+import { EmptyState } from "@/components/ui/notice";
 import { Markdown } from "@/components/content/markdown";
 import { JsonLd } from "@/components/content/json-ld";
 import { Container, PageHero } from "@/components/content/page-shell";
@@ -38,17 +38,17 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: Lo
         }} />
       )}
       <PageHero title={t("faq.title")} lead={t("faq.lead")} />
-      <Container className="py-16">
-        {topics.length === 0 && <Notice title={tc("emptyTitle")}>{t("faq.empty")}</Notice>}
+      <Container className="max-w-4xl py-16">
+        {topics.length === 0 && <EmptyState icon="chat" title={tc("emptyTitle")}>{t("faq.empty")}</EmptyState>}
         <div className="space-y-14">
           {topics.map((topic) => (
             <section key={topic.articleId}>
               <Heading>{topic.title}</Heading>
-              <div className="mt-6 divide-y divide-line border-y border-line">
+              <div className="mt-6 space-y-3">
                 {splitFaq(topic.markdown).map((q) => (
-                  <details key={q.question} className="group py-4">
-                    <summary className="cursor-pointer list-none font-medium marker:hidden after:float-end after:text-gold after:content-['+'] group-open:after:content-['−']">{q.question}</summary>
-                    <div className="mt-3 text-muted"><Markdown source={q.answer} /></div>
+                  <details key={q.question} className="group rounded-[var(--radius-md)] border border-line bg-paper shadow-sm open:border-gold">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold after:flex after:h-8 after:w-8 after:shrink-0 after:items-center after:justify-center after:rounded-full after:bg-sky after:text-lg after:content-['+'] group-open:after:bg-gold group-open:after:content-['−'] [&::-webkit-details-marker]:hidden">{q.question}</summary>
+                    <div className="px-5 pb-5 leading-8 text-muted"><Markdown source={q.answer} /></div>
                   </details>
                 ))}
               </div>

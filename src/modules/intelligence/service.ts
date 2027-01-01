@@ -3,6 +3,7 @@ import { z } from "zod";
 import {
   authorities,
   countries,
+  eligibilityRules,
   governmentFees,
   immigrationRoutes,
   routeRequirements,
@@ -349,6 +350,9 @@ export async function createNextVersion(db: DbLike, actor: Actor, routeId: strin
   }
   for (const f of await db.select().from(governmentFees).where(eq(governmentFees.routeVersionId, latest.id))) {
     await db.insert(governmentFees).values({ routeVersionId: next!.id, label: f.label, amount: f.amount, currency: f.currency, appliesTo: f.appliesTo, effectiveFrom: f.effectiveFrom, effectiveTo: f.effectiveTo, sourceId: srcMap.get(f.sourceId)! });
+  }
+  for (const r of await db.select().from(eligibilityRules).where(eq(eligibilityRules.routeVersionId, latest.id))) {
+    await db.insert(eligibilityRules).values({ routeVersionId: next!.id, answerKey: r.answerKey, operator: r.operator, value: r.value, groupKey: r.groupKey, isBlocking: r.isBlocking, explanation: r.explanation });
   }
   await writeAudit(db, { actorId: actor.userId, action: "route_version.create", entityType: "route_version", entityId: next!.id, after: { from: latest.id } });
   return next!;

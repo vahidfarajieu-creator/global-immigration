@@ -1,5 +1,5 @@
 // End-to-end: editor drafts → compliance publishes → public page shows it; contact form → admin inbox.
-// Usage: BASE_URL=http://localhost:3100 EDITOR_PW=... COMPLIANCE_PW=... node tests/e2e/cms-flow.mjs
+// Usage: BASE_URL=http://localhost:3100 EDITOR_PW=... COMPLIANCE_PW=... ADMIN_EMAIL=... ADMIN_PW=... node tests/e2e/cms-flow.mjs
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 
@@ -60,7 +60,11 @@ console.log("✓ editor drafted and submitted; no publish button");
 // 3. Compliance publishes
 const comp = await login("compliance@example.test", process.env.COMPLIANCE_PW);
 await shot(comp, "dashboard");
-await comp.goto(articleUrl);
+await comp.goto(`${BASE}/fa/admin`);
+await comp.locator('a[href="/fa/admin/content"]').first().click();
+await comp.getByRole("link", { name: "about", exact: true }).click();
+await comp.waitForURL(articleUrl);
+assert.equal(await comp.getByRole("button", { name: "ذخیرهٔ پیش‌نویس" }).count(), 0, "a reviewer reads and decides, but does not rewrite");
 await comp.getByRole("button", { name: "انتشار" }).click();
 await comp.getByText("منتشرشده").first().waitFor();
 console.log("✓ compliance published");
@@ -90,9 +94,10 @@ console.log("✓ compliance published");
 }
 
 // 6. Enquiry visible to admin
-await comp.goto(`${BASE}/fa/admin/enquiries`);
-await comp.getByText("synthetic.user@example.test").first().waitFor();
-await shot(comp, "enquiries");
+const admin = await login(process.env.ADMIN_EMAIL, process.env.ADMIN_PW);
+await admin.goto(`${BASE}/fa/admin/enquiries`);
+await admin.getByText("synthetic.user@example.test").first().waitFor();
+await shot(admin, "enquiries");
 console.log("✓ enquiry visible in admin");
 
 // 7. Editor cannot open enquiries

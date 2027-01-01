@@ -14,6 +14,10 @@ import { ROUTE_SECTIONS, sectionText } from "@/modules/intelligence/route-conten
 import { LOCALE_CODES, LOCALES, isLocale, type Locale } from "@/i18n/locales";
 import { formatDate, formatMoney } from "@/i18n/format";
 import * as act from "../../intel-actions";
+import { listRules } from "@/modules/eligibility/service";
+import { QUESTIONS } from "@/modules/eligibility/questions";
+
+const OPERATORS = ["eq", "neq", "gt", "gte", "lt", "lte", "in", "not_in", "between", "exists"] as const;
 
 const UUID = /^[0-9a-f-]{36}$/i;
 const SOURCE_TYPES = ["legislation", "government_guidance", "government_fee_table", "official_form", "other_official"] as const;
@@ -44,6 +48,8 @@ export default async function AdminRoute({
   });
   const selected = data.versions.find((v) => v.id === sp.v) ?? data.versions[0]!;
   const d = await asCurrentUser((tx) => getVersionDetail(tx, selected.id));
+  const rules = await asCurrentUser((tx) => listRules(tx, selected.id));
+  const te = await getTranslations("eligibility");
   const v = d.version;
   const isDraft = v.status === "draft";
   const back = `/${locale}/admin/routes/${id}`;
@@ -134,6 +140,39 @@ export default async function AdminRoute({
                   {d.sources.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
                 </Select>
                 <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="isMandatory" defaultChecked /> {t("mandatory")}</label>
+                <div><Button size="sm">{t("add")}</Button></div>
+              </form>
+            )}
+          </Section>
+
+          <Section title={te("admin.title")}>
+            <p className="mb-3 text-sm leading-7 text-muted">{te("admin.intro")}</p>
+            <ul className="divide-y divide-line text-sm">
+              {rules.map((r) => (
+                <li key={r.id} className="flex flex-wrap items-start justify-between gap-3 py-3">
+                  <div>
+                    <p><code dir="ltr">{r.groupKey}</code> · {te(`q.${r.answerKey}.label`)} <strong>{te(`ops.${r.operator}`)}</strong> <code dir="ltr">{JSON.stringify(r.value)}</code> {r.isBlocking ? "" : `(${te("admin.nonBlocking")})`}</p>
+                    <p className="text-muted">{loc(r.explanation, locale)}</p>
+                  </div>
+                  {isDraft && (
+                    <form action={act.removeRuleAction}>
+                      <input type="hidden" name="back" value={back} /><input type="hidden" name="id" value={r.id} />
+                      <button className="text-xs text-danger underline underline-offset-4">{t("remove")}</button>
+                    </form>
+                  )}
+                </li>
+              ))}
+            </ul>
+            {isDraft && (
+              <form action={act.addRuleAction} className="mt-4 grid gap-3 border-t border-line pt-4 md:grid-cols-2">
+                {hidden}
+                <Select label={te("admin.question")} name="answerKey">{QUESTIONS.map((q) => <option key={q.key} value={q.key}>{te(`q.${q.key}.label`)}</option>)}</Select>
+                <Select label={te("admin.operator")} name="operator">{OPERATORS.map((o) => <option key={o} value={o}>{te(`ops.${o}`)}</option>)}</Select>
+                <Field label={te("admin.value")} name="value" dir="ltr" hint={te("admin.valueHint")} />
+                <Field label={te("admin.group")} name="groupKey" dir="ltr" defaultValue="default" pattern="[a-z0-9_]+" hint={te("admin.groupHint")} />
+                <Field label={te("admin.explFa")} name="expl_fa" />
+                <Field label={te("admin.explEn")} name="expl_en" dir="ltr" />
+                <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="isBlocking" defaultChecked /> {te("admin.blocking")}</label>
                 <div><Button size="sm">{t("add")}</Button></div>
               </form>
             )}

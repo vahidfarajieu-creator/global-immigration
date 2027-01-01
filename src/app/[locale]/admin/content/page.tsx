@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Heading } from "@/components/ui/card";
 import { buttonClass } from "@/components/ui/button";
 import { asCurrentUser } from "@/lib/server/db-context";
+import { can } from "@/lib/rbac/permissions";
 import { requirePermission } from "@/lib/server/session";
 import * as cms from "@/modules/content/service";
 import { LOCALES, type Locale } from "@/i18n/locales";
@@ -9,14 +10,14 @@ import { LOCALES, type Locale } from "@/i18n/locales";
 export default async function ContentList({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const p = await requirePermission(locale, "content:draft");
+  const p = await requirePermission(locale, "content:draft", "content:publish");
   const t = await getTranslations("admin");
   const items = await asCurrentUser((tx) => cms.listForAdmin(tx, { userId: p.userId, roles: p.roles }));
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Heading as="h1" className="!text-3xl">{t("content")}</Heading>
-        <a href={`/${locale}/admin/content/new`} className={buttonClass("primary", "sm")}>{t("newArticle")}</a>
+        {can(p.roles, "content:draft") && <a href={`/${locale}/admin/content/new`} className={buttonClass("primary", "sm")}>{t("newArticle")}</a>}
       </div>
       {items.length === 0 ? (
         <p className="mt-8 text-muted">{t("noContent")}</p>
