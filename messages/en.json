@@ -22,7 +22,8 @@
     "pricing": "Pricing",
     "login": "Sign in",
     "account": "Account",
-    "professionals": "Professionals"
+    "professionals": "Professionals",
+    "eligibility": "Eligibility check"
   },
   "home": {
     "eyebrow": "International immigration consultancy",
@@ -1259,6 +1260,151 @@
       "not_verified": "The organisation is not verified yet.",
       "not_employee": "This person is not an employee of the organisation.",
       "invalid_state": "Not possible in the current state."
+    }
+  },
+  "eligibility": {
+    "title": "Eligibility check",
+    "lead": "Answer a few questions to see which routes may fit you, based on criteria recorded from official sources.",
+    "disclaimerTitle": "This is not legal advice",
+    "disclaimer": "This check only compares your answers with criteria our team recorded and verified from official sources. Rules change and only the government authority decides. No outcome is guaranteed; talk to an adviser before acting.",
+    "noneYet": "No country has verified criteria for automatic checks yet. Please contact us for advice.",
+    "country": "Destination country",
+    "choose": "Choose",
+    "next": "Continue",
+    "questionsFor": "Questions for {country}",
+    "skipHint": "Skip any question you don't know; the result will say what is missing.",
+    "noAnswer": "Prefer not to answer",
+    "yes": "Yes",
+    "no": "No",
+    "submit": "Check",
+    "resultTitle": "Check result for {country}",
+    "resultDate": "Checked on {date}",
+    "outcomes": {
+      "potentially_meets": "You potentially meet the recorded criteria",
+      "more_information_required": "More information is required",
+      "does_not_appear_to_meet": "You do not appear to meet the recorded criteria"
+    },
+    "status": {
+      "passed": "met",
+      "failed": "not met",
+      "missing": "not answered"
+    },
+    "advisory": "advisory",
+    "missingHint": "Answer the open questions for a more precise result.",
+    "verifiedOn": "Route information verified on {date}",
+    "readRoute": "Route details",
+    "talkToUs": "Book a consultation",
+    "again": "Check again",
+    "errors": {
+      "rate_limited": "Too many requests. Please try again later.",
+      "country_not_available": "No verified criteria for this country yet.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "q": {
+      "age": {
+        "label": "Your age",
+        "hint": "In years"
+      },
+      "education_level": {
+        "label": "Highest education",
+        "hint": ""
+      },
+      "years_experience": {
+        "label": "Relevant work experience",
+        "hint": "In years"
+      },
+      "english_level": {
+        "label": "English level",
+        "hint": "CEFR or equivalent test"
+      },
+      "destination_language_level": {
+        "label": "Level in the destination country's language",
+        "hint": "E.g. German for Germany, CEFR"
+      },
+      "has_job_offer": {
+        "label": "Do you have a job offer from an employer there?",
+        "hint": ""
+      },
+      "job_offer_salary_eur": {
+        "label": "Offered yearly salary",
+        "hint": "In euros, gross"
+      },
+      "funds_eur": {
+        "label": "Funds you can prove",
+        "hint": "In euros"
+      },
+      "has_university_admission": {
+        "label": "Do you have a university admission?",
+        "hint": ""
+      },
+      "marital_status": {
+        "label": "Marital status",
+        "hint": ""
+      },
+      "dependants_count": {
+        "label": "Dependants coming with you",
+        "hint": ""
+      },
+      "has_family_in_destination": {
+        "label": "Close family in the destination country?",
+        "hint": ""
+      },
+      "criminal_record": {
+        "label": "Do you have a criminal record?",
+        "hint": ""
+      },
+      "previous_refusal": {
+        "label": "Have you been refused a visa by this country before?",
+        "hint": ""
+      },
+      "business_investment_eur": {
+        "label": "Business investment amount",
+        "hint": "In euros"
+      }
+    },
+    "choices": {
+      "none": "None",
+      "a1": "A1",
+      "a2": "A2",
+      "b1": "B1",
+      "b2": "B2",
+      "c1": "C1",
+      "c2": "C2",
+      "secondary": "Secondary school",
+      "diploma": "Associate / diploma",
+      "bachelor": "Bachelor's",
+      "master": "Master's",
+      "doctorate": "Doctorate",
+      "single": "Single",
+      "married": "Married",
+      "divorced": "Divorced",
+      "widowed": "Widowed"
+    },
+    "ops": {
+      "eq": "equals",
+      "neq": "is not",
+      "gt": "more than",
+      "gte": "at least",
+      "lt": "less than",
+      "lte": "at most",
+      "in": "one of",
+      "not_in": "none of",
+      "between": "between",
+      "exists": "answered"
+    },
+    "admin": {
+      "title": "Eligibility rules",
+      "intro": "Each rule compares one question with a condition. All rules in a group must hold; one group holding is enough. Only enter criteria from an official source.",
+      "question": "Question",
+      "operator": "Condition",
+      "value": "Value",
+      "valueHint": "Comma-separate for one of / between; yes or no for yes/no; b2 for language levels",
+      "group": "Group",
+      "groupHint": "Lower-case letters, e.g. offer",
+      "explFa": "Explanation for applicants (Persian)",
+      "explEn": "Explanation for applicants (English)",
+      "blocking": "Fails the group if not met",
+      "nonBlocking": "advisory"
     }
   }
 }
