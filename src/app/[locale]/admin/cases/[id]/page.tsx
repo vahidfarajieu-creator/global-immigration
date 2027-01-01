@@ -49,7 +49,7 @@ export default async function CaseDetailPage({ params, searchParams }: { params:
   const assignedIds = new Set(c.assignments.map((a) => a.userId));
   return (
     <div className="space-y-6">
-      <ResultFlash ok={sp.ok} error={sp.error} errors={{ ...Object.fromEntries(ACTION_ERRORS.map((k) => [k, to(`errors.${k}`)])), ...(await caseErrors()), ...Object.fromEntries(["reason_required", "request_closed", "not_found"].map((k) => [k, td(`errors.${k}`)])) }} savedText={tp("saved")} />
+      <ResultFlash ok={sp.ok} error={sp.error} errors={{ ...Object.fromEntries(ACTION_ERRORS.map((k) => [k, to(`errors.${k}`)])), ...(await caseErrors()), ...Object.fromEntries(["reason_required", "request_closed"].map((k) => [k, td(`errors.${k}`)])) }} savedText={tp("saved")} />
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <a href={`/${locale}/admin/cases`} className="text-sm text-gold-deep underline underline-offset-4">{t("backToCases")}</a>

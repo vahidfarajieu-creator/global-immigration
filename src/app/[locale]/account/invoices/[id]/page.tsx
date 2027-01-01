@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Chip } from "@/components/admin/ui";
+import { brand } from "@/config/brand";
 import { PrintButton } from "@/components/ui/print-button";
 import { formatDate, formatMoney, formatNumber } from "@/i18n/format";
 import type { Locale } from "@/i18n/locales";
@@ -19,7 +20,6 @@ export default async function InvoicePage({ params }: { params: Promise<{ locale
   if (!inv) notFound();
   const t = await getTranslations("billing");
   const to = await getTranslations("ops");
-  const tm = await getTranslations("meta");
   const r = (k: string) => t(`receipt.${k}`);
   const m = (v: string | number) => formatMoney(v, inv.currency, locale);
   const l = locale === "en" ? "en" : "fa";
@@ -30,7 +30,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ locale
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden"><a href={`/${locale}/account/invoices`} className="text-sm text-gold-deep underline underline-offset-4">{r("back")}</a><PrintButton label={r("print")} /></div>
       <article className="rounded-[var(--radius-md)] border border-line bg-paper p-6 shadow-sm md:p-10 print:border-0 print:p-0 print:shadow-none">
         <header className="flex flex-wrap items-start justify-between gap-6 border-b border-line pb-6">
-          <div><p className="text-xl font-bold">{tm("siteName")}</p>{lines.map((x) => <p key={x} className="mt-1 text-sm text-muted" dir="auto">{x}</p>)}</div>
+          <div><p className="text-xl font-bold">{l === "fa" ? brand.nameFa : brand.name}</p>{lines.map((x) => <p key={x} className="mt-1 text-sm text-muted" dir="auto">{x}</p>)}</div>
           <div className="text-end"><h1 className="text-2xl font-bold">{inv.status === "paid" ? r("receiptTitle") : r("title")}</h1><p className="mt-1 font-mono text-sm" dir="ltr">{inv.number}</p><p className="mt-2"><Chip tone={inv.status === "paid" ? "ok" : "todo"}>{t(`status.${inv.status}`)}</Chip></p></div>
         </header>
         <dl className="grid gap-4 py-6 text-sm sm:grid-cols-3">

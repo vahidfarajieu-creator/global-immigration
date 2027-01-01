@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buttonClass } from "@/components/ui/button";
 import { CATEGORY_ICON } from "@/components/content/category-icon";
@@ -34,6 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 
 export default async function CountryPage({ params }: { params: Promise<{ locale: Locale; iso: string }> }) {
   const { locale, iso } = await params;
+  if (/^[A-Za-z]{2}$/.test(iso) && iso !== iso.toLowerCase()) permanentRedirect(`/${locale}/countries/${iso.toLowerCase()}`);
   if (!/^[a-z]{2}$/.test(iso)) notFound();
   setRequestLocale(locale);
   const data = await asPublic((tx) => getCountryPublic(tx, iso));

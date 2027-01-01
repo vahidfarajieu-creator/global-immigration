@@ -1755,7 +1755,7 @@
       "closed": "This conversation is closed.",
       "disabled": "This assistant is switched off at the moment.",
       "not_connected": "This needs an AI model, which is not connected yet.",
-      "placeholders": "The text must keep the same {placeholders}.",
+      "placeholders": "The text must keep the same marks in curly brackets.",
       "not_verified": "The organisation is not verified yet.",
       "not_allowed": "This is not allowed.",
       "slot_taken": "This time is no longer free.",
@@ -2447,6 +2447,6 @@
     "subscription": "Subscription",
     "until": "Until {date}",
     "missing": "Documents still missing in cases",
-    "missingN": "{ref}: {n} documents"
+    "missingN": "{ref}: {n} missing"
   }
 }

@@ -26,11 +26,12 @@ export default async function SettingsPage({ params, searchParams }: { params: P
     <div className="space-y-6">
       <OpsFlash q={q} />
       <PageTitle title={t("settings.title")} lead={t("settings.lead")} />
+      <form action={settingsAction} className="space-y-6">
+      <Hidden locale={locale} back="admin/settings" keys={GROUPS.flatMap((g) => g.keys).join(",")} />
       {GROUPS.map((g) => (
         <Section key={g.title} title={t(`settings.${g.title}`)}>
           {g.lead && <p className="mb-4 text-sm text-muted">{t(`settings.${g.lead}`)}</p>}
-          <form action={settingsAction} className="grid gap-4 md:grid-cols-2">
-            <Hidden locale={locale} back="admin/settings" keys={g.keys.join(",")} />
+          <div className="grid gap-4 md:grid-cols-2">
             {g.keys.map((k) => {
               const short = k.split(".")[1]!;
               const label = t(`settings.k.${short}`);
@@ -40,10 +41,11 @@ export default async function SettingsPage({ params, searchParams }: { params: P
               const ltr = short.endsWith("_en") || short === "contact_phone" || short === "contact_email";
               return <Labeled key={k} label={label}><input name={k} type={short === "contact_email" ? "email" : "text"} dir={ltr ? "ltr" : "rtl"} defaultValue={String(value)} className={inputClass} /></Labeled>;
             })}
-            <div className="md:col-span-2"><Button>{t("save")}</Button></div>
-          </form>
+          </div>
         </Section>
       ))}
+      <Button>{t("save")}</Button>
+      </form>
     </div>
   );
 }
