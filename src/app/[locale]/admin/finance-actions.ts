@@ -6,6 +6,7 @@ import { ForbiddenError } from "@/lib/rbac/permissions";
 import { asCurrentUser } from "@/lib/server/db-context";
 import { staffActionPrincipal } from "@/lib/server/session";
 import { requireFinance } from "@/modules/employer/service";
+import { getSetting } from "@/modules/platform/settings";
 import * as pay from "@/modules/payments/service";
 
 const s = (f: FormData, k: string) => {
@@ -30,7 +31,8 @@ async function run(f: FormData, op: (tx: Parameters<Parameters<typeof asCurrentU
 }
 
 export async function createInvoiceAction(f: FormData) {
-  await run(f, (tx, a) => pay.createClientInvoice(tx, a, {
+  await run(f, async (tx, a) => pay.createClientInvoice(tx, a, {
+    taxRate: await getSetting(tx, "finance.tax_rate"),
     email: s(f, "email"), currency: s(f, "currency"), description: s(f, "description"), amount: s(f, "amount").replace(/[,٬]/g, ""), issue: s(f, "issue") === "on",
   }));
 }

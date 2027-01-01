@@ -2,7 +2,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { and, asc, desc, eq, gt, inArray, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
 import {
-  caseDeadlines, cases, clients, countries, employeePermits, expiryReminders, invoiceItems, invoices, notifications,
+  caseDeadlines, cases, clients, countries, documentRequests, employeePermits, expiryReminders, invoiceItems, invoices, notifications,
   orgInvitations, organisationMembers, organisations, profiles, users,
 } from "@/db/schema";
 import { isIsoCountry } from "@/lib/geo/countries";
@@ -219,6 +219,14 @@ export async function sharedCases(db: DbLike, userId: string, orgId: string) {
     .orderBy(desc(cases.createdAt));
 }
 void caseDeadlines;
+
+/** Open document requests in cases that employees shared, so HR can remind people. Names of the documents only. */
+export async function openDocumentRequests(db: DbLike, userId: string, orgId: string) {
+  await requireOrgRole(db, userId, orgId, HR);
+  return db.select({ id: documentRequests.id, reference: cases.reference, type: documentRequests.documentType, dueAt: documentRequests.dueAt, name: profiles.displayName, email: users.email })
+    .from(documentRequests).innerJoin(cases, eq(cases.id, documentRequests.caseId)).innerJoin(clients, eq(clients.id, cases.clientId)).innerJoin(users, eq(users.id, clients.userId)).leftJoin(profiles, eq(profiles.userId, users.id))
+    .where(and(eq(cases.organisationId, orgId), isNull(cases.deletedAt), inArray(documentRequests.status, ["requested", "overdue"]))).orderBy(asc(documentRequests.dueAt)).limit(200);
+}
 
 export async function orgInvoices(db: DbLike, userId: string, orgId: string) {
   await requireOrgRole(db, userId, orgId, HR);

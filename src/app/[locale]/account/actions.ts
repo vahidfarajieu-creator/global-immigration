@@ -1,4 +1,5 @@
 "use server";
+import { siteSettings } from "@/lib/server/site-config";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { getTranslations } from "next-intl/server";
@@ -40,6 +41,7 @@ async function mail(locale: string, to: string, key: "verify" | "reset" | "exist
 
 export async function registerAction(_: FormState, f: FormData): Promise<FormState> {
   if (await limited("register", 5, 60)) return { error: "rate_limited" };
+  if (!(await siteSettings())["public.registration_enabled"]) return { error: "invalid_state" };
   const locale = loc(f);
   const ip = await clientIp();
   const email = s(f, "email").trim().toLowerCase();

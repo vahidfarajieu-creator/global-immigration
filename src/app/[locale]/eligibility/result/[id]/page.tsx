@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container, PageHero } from "@/components/content/page-shell";
-import { ButtonLink } from "@/components/ui/button";
+import { RunView } from "@/components/assistants/run-view";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { Flag } from "@/components/ui/flag";
 import { Icon } from "@/components/ui/icon";
 import { Notice } from "@/components/ui/notice";
@@ -10,6 +11,9 @@ import { formatDate } from "@/i18n/format";
 import { LOCALES, type Locale } from "@/i18n/locales";
 import type { TraceItem } from "@/modules/eligibility/engine";
 import { getAssessment } from "@/modules/eligibility/service";
+import { loadRun } from "@/modules/ai/assistants";
+import { getSetting } from "@/modules/platform/settings";
+import { explainAction } from "../../actions";
 import { asVisitor } from "../../ctx";
 
 export const dynamic = "force-dynamic";
@@ -22,12 +26,20 @@ const TONE = {
 } as const;
 const MARK = { passed: "bg-success/15 text-success", failed: "bg-danger/15 text-danger", missing: "bg-sky text-muted" } as const;
 
-export default async function ResultPage({ params }: { params: Promise<{ locale: Locale; id: string }> }) {
+export default async function ResultPage({ params, searchParams }: { params: Promise<{ locale: Locale; id: string }>; searchParams: Promise<{ run?: string; error?: string }> }) {
   const { locale, id } = await params;
+  const sp = await searchParams;
   setRequestLocale(locale);
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
-  const a = await asVisitor((tx) => getAssessment(tx, id));
+  const { a, run, canExplain } = await asVisitor(async (tx) => ({
+    a: await getAssessment(tx, id),
+    run: sp.run && /^[0-9a-f-]{36}$/i.test(sp.run) ? await loadRun(tx, sp.run, "eligibility_explanation") : null,
+    canExplain: !(await getSetting(tx, "public.ai_disabled")).includes("eligibility_explanation"),
+  }));
   if (!a) notFound();
+  const ta = await getTranslations("assistants");
+  const to = await getTranslations("ops");
+  const te = await getTranslations("emp");
   const t = await getTranslations("eligibility");
   const names = new Intl.DisplayNames([LOCALES[locale].intl], { type: "region" });
   const expl = (ruleId: string) => {
@@ -38,7 +50,9 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
     <>
       <PageHero media={<Flag iso={a.iso} className="h-12 w-16" />} title={t("resultTitle", { country: names.of(a.iso) ?? a.iso })} lead={a.completedAt ? t("resultDate", { date: formatDate(a.completedAt, locale) }) : ""} />
       <Container className="max-w-3xl space-y-8 py-14">
+        {a.orgName && <p className="rounded-[var(--radius-sm)] bg-sky p-4 text-sm font-medium">{te("forPerson", { name: a.subjectLabel || "—", org: a.orgName })}</p>}
         <Notice tone="warning" title={t("disclaimerTitle")}>{t("disclaimer")}</Notice>
+        {sp.error && <p role="alert" className="rounded-[var(--radius-sm)] border border-danger/30 bg-danger/5 p-3 text-sm text-danger">{to(`errors.${sp.error === "rate_limited" || sp.error === "disabled" ? sp.error : "invalid_state"}`)}</p>}
         {a.results.map((r) => {
           const trace = r.trace as TraceItem[];
           return (
@@ -64,6 +78,11 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
             </section>
           );
         })}
+        {run ? (
+          <section id="explained" className="scroll-mt-24 space-y-4"><h2 className="text-xl font-bold">{ta("explained")}</h2><RunView run={run} locale={locale} /><p className="text-sm text-muted">{ta("notAdvice")}</p></section>
+        ) : canExplain && (
+          <form action={explainAction}><input type="hidden" name="locale" value={locale} /><input type="hidden" name="id" value={id} /><Button>{ta("explain")}</Button></form>
+        )}
         <div className="flex flex-wrap gap-3">
           <ButtonLink variant="onDark" href={`/${locale}/professionals?country=${a.iso}`}>{t("talkToUs")}</ButtonLink>
           <ButtonLink variant="secondary" href={`/${locale}/eligibility?country=${a.iso}`}>{t("again")}</ButtonLink>

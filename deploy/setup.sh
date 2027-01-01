@@ -128,11 +128,25 @@ step "Daily backup"
 install -m 750 "$REL/deploy/backup.sh" /usr/local/bin/gi-backup
 install -m 750 "$REL/deploy/create-admin.sh" /usr/local/bin/gi-create-admin
 echo "30 3 * * * root /usr/local/bin/gi-backup >> /var/log/gi-backup.log 2>&1" > /etc/cron.d/gi-backup
-cat > /etc/cron.d/gi-reminders <<'CRON'
-# Permit expiry reminders for employers, every morning at 08:00 server time
-0 8 * * * gi cd /opt/gi/current && set -a && . /etc/gi/gi.env && set +a && ./node/bin/node ops/send-reminders.mjs >> /var/log/gi/reminders.log 2>&1
+rm -f /etc/cron.d/gi-reminders
+install -m 755 "$REL/deploy/run-job.sh" /usr/local/bin/gi-job
+cat > /etc/cron.d/gi-jobs <<'CRON'
+# Server time. hourly: unread-message and appointment emails; daily: expiry reminders, subscriptions, retention,
+# payment matching; sources: checks the official immigration pages for changes.
+7 * * * *  gi /usr/local/bin/gi-job hourly
+15 5 * * * gi /usr/local/bin/gi-job daily
+40 1 * * 0 gi /usr/local/bin/gi-job sources
 CRON
 install -d -o gi -g gi -m 750 /var/log/gi
+cat > /etc/logrotate.d/gi <<'ROT'
+/var/log/gi/*.log /var/log/gi-backup.log {
+  monthly
+  rotate 6
+  compress
+  missingok
+  notifempty
+}
+ROT
 /usr/local/bin/gi-backup
 
 step "Firewall"

@@ -7,6 +7,7 @@ import { rateLimit } from "@/lib/rate-limit";
 import { appUrl } from "@/lib/seo";
 import { asCurrentUser } from "@/lib/server/db-context";
 import { currentPrincipal } from "@/lib/server/session";
+import { siteSettings } from "@/lib/server/site-config";
 import * as ap from "@/modules/appointments/service";
 import { ensureClient } from "@/modules/clients/service";
 import { gatewayFromEnv, GatewayError } from "@/modules/payments/gateway";
@@ -59,10 +60,12 @@ export async function bookAction(_: FormState, f: FormData): Promise<FormState> 
   const p = await currentPrincipal();
   if (!p) return { error: "sign_in" };
   if (!rateLimit(`book:${p.userId}`, 10, 3_600_000).allowed) return { error: "rate_limited" };
+  if (!(await siteSettings())["public.booking_enabled"]) return { error: "not_allowed" };
   const startsAt = new Date(s(f, "slot"));
+  const serviceId = /^[0-9a-f-]{36}$/i.test(s(f, "serviceId")) ? s(f, "serviceId") : null;
   return run(() => asCurrentUser(async (tx) => {
     await ensureClient(tx, p.userId);
-    return ap.requestAppointment(tx, p.userId, { professionalId: s(f, "professionalId"), startsAt });
+    return ap.requestAppointment(tx, p.userId, { professionalId: s(f, "professionalId"), startsAt, serviceId });
   }));
 }
 

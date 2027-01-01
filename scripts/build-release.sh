@@ -24,7 +24,7 @@ rm -f "$REL/.env" "$REL/.env.local"
 echo "==> bundle ops scripts"
 mkdir -p "$REL/ops"
 BANNER="import { createRequire } from 'module'; const require = createRequire(import.meta.url);"
-for s in migrate seed create-user send-reminders; do
+for s in migrate seed create-user starter-content jobs; do
   npx esbuild "scripts/$s.ts" --bundle --platform=node --format=esm --target=node22 --banner:js="$BANNER" \
     --alias:@=./src --define:process.env.NEXT_RUNTIME='"nodejs"' --external:pg-native --external:@node-rs/argon2 --outfile="$REL/ops/$s.mjs" --log-level=warning
 done

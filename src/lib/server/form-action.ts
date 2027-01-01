@@ -8,6 +8,7 @@ import { currentPrincipal, staffActionPrincipal } from "@/lib/server/session";
 import type { RoleKey } from "@/lib/rbac/roles";
 import type { DbLike } from "@/modules/identity/types";
 import { ACTION_ERRORS } from "@/lib/action-errors";
+import { forgetSiteConfig } from "@/lib/server/site-config";
 
 export const field = (f: FormData, k: string) => {
   const v = f.get(k);
@@ -42,6 +43,7 @@ export async function perform(f: FormData, op: (tx: DbLike, actor: { userId: str
     error = errorCode(e);
     if (!error) throw e;
   }
+  forgetSiteConfig();
   revalidatePath("/", "layout");
   if (error) redirect(`/${locale}/${back}?error=${error}`);
   if (typeof next === "string" && next.startsWith("/")) redirect(`/${locale}${next}`);

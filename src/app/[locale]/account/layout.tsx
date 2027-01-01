@@ -17,13 +17,14 @@ export default async function AccountLayout({ children, params }: { children: Re
   const t = await getTranslations("account");
   const l = (path: string, key: string, icon: string) => ({ href: `/${locale}/account${path}`, label: t(`nav.${key}`), icon });
   const groups = [
-    { links: [l("", "overview", "home")] },
-    { label: t("nav.groupCases"), links: [l("/cases", "cases", "briefcase"), l("/documents", "documents", "source"), l("/appointments", "appointments", "calendar"), l("/invoices", "invoices", "coins"), l("/notifications", "notifications", "info")] },
+    { links: [l("", "overview", "home"), l("/messages", "messages", "chat")] },
+    { label: t("nav.groupCases"), links: [l("/cases", "cases", "briefcase"), l("/documents", "documents", "source"), l("/checklist", "checklist", "check"), l("/appointments", "appointments", "calendar"), l("/invoices", "invoices", "coins"), l("/notifications", "notifications", "info")] },
     { label: t("nav.groupMe"), links: [l("/records", "records", "passport"), l("/privacy", "privacy", "shield"), l("/security", "security", "lock")] },
     {
       label: t("nav.groupWork"),
       links: [
         l("/organisation", "organisation", "home"), l("/employer", "employer", "family"), l("/professional", "professional", "scales"),
+        ...(p.roles.includes("immigration_professional") ? [l("/business", "business", "chart")] : []),
         ...(p.roles.includes("immigration_professional") ? [{ href: `/${locale}/admin/cases`, label: t("nav.myClientCases"), icon: "briefcase" }] : []),
         ...(p.roles.some((r) => STAFF_ROLES.includes(r)) ? [{ href: `/${locale}/admin`, label: t("nav.admin"), icon: "chart" }] : []),
       ],

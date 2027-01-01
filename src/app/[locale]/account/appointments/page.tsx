@@ -44,6 +44,8 @@ export default async function AppointmentsPage({ params }: { params: Promise<{ l
                 <p className="text-muted">
                   {a.asProfessional ? t("appointments.withClient", { email: a.clientEmail ?? "—" }) : t("appointments.withPro", { name: a.professionalName ?? a.professionalSlug })}
                 </p>
+                {a.serviceTitle ? <p>{(a.serviceTitle as Record<string, string>)[locale] || (a.serviceTitle as Record<string, string>).fa}</p> : null}
+                {(a.status === "confirmed" || a.status === "requested") && <p><a className="text-gold-deep underline underline-offset-4" href={`/${locale}/account/appointments/${a.id}/ics`}>{t("ics")}</a></p>}
                 {a.meetingUrl && a.status === "confirmed" && <p><a className="text-gold-deep underline" href={a.meetingUrl} rel="noopener noreferrer" target="_blank">{t("appointments.join")}</a></p>}
                 <div className="flex flex-wrap gap-3">
                   {a.asProfessional && a.status === "requested" && action(a.id, "confirmed", t("appointments.confirm"), <input className={input} name="meetingUrl" type="url" placeholder={t("appointments.meetingUrl")} dir="ltr" />)}

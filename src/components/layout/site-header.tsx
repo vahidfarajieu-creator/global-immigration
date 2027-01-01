@@ -11,7 +11,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
   const name = locale === "fa" ? brand.nameFa : brand.name;
   const links = MAIN_NAV.map((n) => ({ ...n, label: t(n.key), href: `/${locale}${n.href}` }));
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-ink/95 text-paper backdrop-blur">
+    <header className="print:hidden sticky top-0 z-40 border-b border-white/10 bg-ink/95 text-paper backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-5 sm:gap-6 md:px-8">
         <a href={`/${locale}`} className="flex min-w-0 items-center gap-2.5 text-paper xl:shrink-0">
           <BrandMark className="h-9 w-9 shrink-0" />

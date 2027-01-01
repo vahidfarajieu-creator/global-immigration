@@ -16,12 +16,12 @@ export default async function InvoicesPage({ params, searchParams }: { params: P
   const t = await getTranslations("billing");
   const list = await asCurrentUser((tx) => myInvoices(tx));
   const err = q.error && (BILLING_ERRORS as readonly string[]).includes(q.error) ? q.error : null;
-  const payment = q.payment && ["succeeded", "failed", "cancelled"].includes(q.payment) ? q.payment : null;
+  const payment = q.payment && ["succeeded", "failed", "cancelled", "pending"].includes(q.payment) ? q.payment : null;
   return (
     <div className="space-y-6">
       <h1 className="font-[family-name:var(--font-display)] text-3xl">{t("invoices.title")}</h1>
       {payment && (
-        <p role="status" className={`border-s-2 p-3 text-sm ${payment === "succeeded" ? "border-success bg-success/5" : "border-danger bg-danger/5 text-danger"}`}>
+        <p role="status" className={`border-s-2 p-3 text-sm ${payment === "succeeded" ? "border-success bg-success/5" : payment === "pending" ? "border-gold bg-gold/10" : "border-danger bg-danger/5 text-danger"}`}>
           {t(`payment.${payment}`)}{payment === "succeeded" && q.ref ? ` · ${t("payment.ref", { ref: q.ref.slice(0, 40) })}` : ""}
         </p>
       )}
@@ -36,7 +36,7 @@ export default async function InvoicesPage({ params, searchParams }: { params: P
                 const payable = (i.status === "issued" || i.status === "partially_paid") && due > 0;
                 return (
                   <tr key={i.id}>
-                    <td className="py-3 font-mono">{i.number}</td>
+                    <td className="py-3"><a href={`/${locale}/account/invoices/${i.id}`} className="font-mono text-gold-deep underline underline-offset-4" dir="ltr">{i.number}</a></td>
                     <td>{i.issuedAt ? formatDate(i.issuedAt, locale) : "—"}</td>
                     <td>{formatMoney(i.total, i.currency, locale)}</td>
                     <td>{formatMoney(due, i.currency, locale)}</td>
