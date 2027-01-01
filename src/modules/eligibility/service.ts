@@ -2,12 +2,13 @@ import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 import {
-  assessmentAnswers, assessmentResults, assessments, clients, countries, eligibilityRules, immigrationRoutes, routeVersions,
+  assessmentAnswers, assessmentResults, assessments, clients, countries, eligibilityRules, immigrationRoutes, organisations, routeVersions,
 } from "@/db/schema";
 import { LOCALE_CODES } from "@/i18n/locales";
 import { assertCan } from "@/lib/rbac/permissions";
 import type { RoleKey } from "@/lib/rbac/roles";
 import { writeAudit } from "@/modules/compliance/audit";
+import { myRole } from "@/modules/employer/service";
 import type { DbLike } from "@/modules/identity/types";
 import { ENGINE_VERSION, evaluate, type Answer, type Operator, type Rule } from "./engine";
 import { QUESTION_KEYS, questionByKey, parseAnswer } from "./questions";
@@ -101,12 +102,14 @@ export async function checkableCountries(db: DbLike) {
 export async function questionsForCountry(db: DbLike, iso: string) {
   const rules = await publishedRules(db, iso);
   const used = new Set(rules.flatMap((r) => r.rules.map((x) => x.answerKey)));
+  // The goal narrows the routes, so it is asked whenever there is more than one kind to choose from.
+  if (new Set(rules.map((r) => r.category)).size > 1) used.add("objective");
   return QUESTION_KEYS.filter((k) => used.has(k));
 }
 
 async function publishedRules(db: DbLike, iso: string) {
   const routes = await db
-    .select({ routeId: immigrationRoutes.id, slug: immigrationRoutes.slug, name: immigrationRoutes.officialName, versionId: routeVersions.id, verifiedAt: routeVersions.verifiedAt, countryId: countries.id })
+    .select({ routeId: immigrationRoutes.id, slug: immigrationRoutes.slug, name: immigrationRoutes.officialName, category: immigrationRoutes.category, versionId: routeVersions.id, verifiedAt: routeVersions.verifiedAt, countryId: countries.id })
     .from(immigrationRoutes)
     .innerJoin(countries, eq(countries.id, immigrationRoutes.countryId))
     .innerJoin(routeVersions, eq(routeVersions.id, immigrationRoutes.currentVersionId))
@@ -118,7 +121,11 @@ async function publishedRules(db: DbLike, iso: string) {
     .filter((r) => r.rules.length > 0);
 }
 
-const assessInput = z.object({ iso: z.string().length(2), locale: localeEnum, answers: z.record(z.string(), z.unknown()) });
+const assessInput = z.object({
+  iso: z.string().length(2), locale: localeEnum, answers: z.record(z.string(), z.unknown()),
+  /** A check made by an employer's HR team; row-level security verifies the membership. */
+  organisation: z.object({ id: z.uuid(), subjectLabel: z.string().trim().max(120) }).optional(),
+});
 
 /**
  * Runs a check: stores the answers and one result per route (pinned to the route version used, with the full
@@ -126,7 +133,9 @@ const assessInput = z.object({ iso: z.string().length(2), locale: localeEnum, an
  */
 export async function runAssessment(db: DbLike, who: { userId: string | null; anonTokenHash: string | null }, input: z.input<typeof assessInput>) {
   const d = assessInput.parse(input);
-  const routes = await publishedRules(db, d.iso);
+  const all = await publishedRules(db, d.iso);
+  const wanted = all.filter((r) => r.category === d.answers.objective);
+  const routes = wanted.length ? wanted : all;
   if (!routes.length) throw new EligibilityError("country_not_available");
   const answers: Record<string, Answer> = {};
   for (const [k, raw] of Object.entries(d.answers)) {
@@ -135,10 +144,11 @@ export async function runAssessment(db: DbLike, who: { userId: string | null; an
     if (v !== undefined) answers[k] = v;
   }
   let clientId: string | null = null;
-  if (who.userId) clientId = (await db.select({ id: clients.id }).from(clients).where(eq(clients.userId, who.userId)))[0]?.id ?? null;
-  if (!clientId && !who.anonTokenHash) throw new EligibilityError("invalid_input");
+  if (who.userId && !d.organisation) clientId = (await db.select({ id: clients.id }).from(clients).where(eq(clients.userId, who.userId)))[0]?.id ?? null;
+  if (d.organisation && !(who.userId && ["owner", "hr_admin", "hr_viewer"].includes((await myRole(db, who.userId, d.organisation.id)) ?? ""))) throw new EligibilityError("not_found");
+  if (!clientId && !who.anonTokenHash && !d.organisation) throw new EligibilityError("invalid_input");
   const id = randomUUID();
-  await db.insert(assessments).values({ id, clientId, anonymousTokenHash: clientId ? null : who.anonTokenHash, destinationCountryId: routes[0]!.countryId, status: "completed", locale: d.locale, completedAt: new Date(), engineVersion: ENGINE_VERSION });
+  await db.insert(assessments).values({ id, clientId, anonymousTokenHash: clientId || d.organisation ? null : who.anonTokenHash, organisationId: d.organisation?.id, subjectLabel: d.organisation?.subjectLabel || null, destinationCountryId: routes[0]!.countryId, status: "completed", locale: d.locale, completedAt: new Date(), engineVersion: ENGINE_VERSION });
   const entries = Object.entries(answers);
   if (entries.length) await db.insert(assessmentAnswers).values(entries.map(([answerKey, value]) => ({ assessmentId: id, answerKey, value })));
   for (const r of routes) {
@@ -150,8 +160,8 @@ export async function runAssessment(db: DbLike, who: { userId: string | null; an
 
 /** One assessment with its results, readable only by its owner (RLS: client, cookie token, or platform staff). */
 export async function getAssessment(db: DbLike, id: string) {
-  const [a] = await db.select({ id: assessments.id, locale: assessments.locale, completedAt: assessments.completedAt, iso: countries.isoCode })
-    .from(assessments).innerJoin(countries, eq(countries.id, assessments.destinationCountryId)).where(eq(assessments.id, id));
+  const [a] = await db.select({ id: assessments.id, locale: assessments.locale, completedAt: assessments.completedAt, iso: countries.isoCode, subjectLabel: assessments.subjectLabel, organisationId: assessments.organisationId, orgName: organisations.legalName })
+    .from(assessments).innerJoin(countries, eq(countries.id, assessments.destinationCountryId)).leftJoin(organisations, eq(organisations.id, assessments.organisationId)).where(eq(assessments.id, id));
   if (!a) return null;
   const results = await db
     .select({ id: assessmentResults.id, outcome: assessmentResults.outcome, trace: assessmentResults.trace, missing: assessmentResults.missingAnswerKeys, verifiedAt: assessmentResults.routeVerifiedAt, disclaimerVersion: assessmentResults.disclaimerVersion, routeName: immigrationRoutes.officialName, slug: immigrationRoutes.slug, versionId: assessmentResults.routeVersionId })
@@ -170,4 +180,9 @@ export async function myAssessments(db: DbLike, userId: string) {
     .where(eq(clients.userId, userId)).orderBy(desc(assessments.createdAt)).limit(20);
 }
 
-void writeAudit;
+/** Checks the HR team made for its employees, newest first. */
+export async function orgAssessments(db: DbLike, organisationId: string) {
+  return db.select({ id: assessments.id, iso: countries.isoCode, completedAt: assessments.completedAt, subjectLabel: assessments.subjectLabel })
+    .from(assessments).innerJoin(countries, eq(countries.id, assessments.destinationCountryId))
+    .where(eq(assessments.organisationId, organisationId)).orderBy(desc(assessments.createdAt)).limit(50);
+}

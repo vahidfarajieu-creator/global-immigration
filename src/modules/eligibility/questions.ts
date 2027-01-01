@@ -1,3 +1,5 @@
+import { ISO_COUNTRIES } from "@/lib/geo/countries";
+
 /**
  * The fixed list of questions an eligibility rule may refer to. Rules are data entered by editors, but only
  * against these keys, so every rule can be answered by the public questionnaire. Adding a question = one entry.
@@ -11,14 +13,25 @@ export interface Question {
   max?: number;
   /** Ordinal choices can be compared with gt/gte/lt/lte by their position. */
   ordinal?: boolean;
+  /** Choices are ISO country codes, shown by their name in the visitor's language. */
+  countries?: boolean;
 }
 
 export const CEFR = ["none", "a1", "a2", "b1", "b2", "c1", "c2"] as const;
 export const EDUCATION = ["none", "secondary", "diploma", "bachelor", "master", "doctorate"] as const;
 
+/** Broad groups, so a person can place their job without knowing an official occupation code. */
+export const OCCUPATIONS = ["it", "engineering", "health", "education", "science", "trades", "finance_office", "management", "transport", "hospitality", "arts_media", "agriculture", "student", "other"] as const;
+/** What the person wants to do there; also the route categories a check is limited to. */
+export const OBJECTIVES = ["work", "study", "family", "business_investment", "visitor", "permanent_residence"] as const;
+
 export const QUESTIONS: readonly Question[] = [
+  { key: "objective", type: "choice", choices: OBJECTIVES },
+  { key: "nationality", type: "choice", choices: ISO_COUNTRIES, countries: true },
+  { key: "residence_country", type: "choice", choices: ISO_COUNTRIES, countries: true },
   { key: "age", type: "number", min: 0, max: 120 },
   { key: "education_level", type: "choice", choices: EDUCATION, ordinal: true },
+  { key: "occupation", type: "choice", choices: OCCUPATIONS },
   { key: "years_experience", type: "number", min: 0, max: 60 },
   { key: "english_level", type: "choice", choices: CEFR, ordinal: true },
   { key: "destination_language_level", type: "choice", choices: CEFR, ordinal: true },
@@ -46,5 +59,6 @@ export function parseAnswer(q: Question, raw: unknown): number | boolean | strin
     return n;
   }
   if (q.type === "boolean") return raw === true || raw === "yes" || raw === "true" ? true : raw === false || raw === "no" || raw === "false" ? false : undefined;
-  return q.choices?.includes(String(raw)) ? String(raw) : undefined;
+  const choice = q.countries ? String(raw).toUpperCase() : String(raw);
+  return q.choices?.includes(choice) ? choice : undefined;
 }

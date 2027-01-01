@@ -7,7 +7,12 @@ import { routing } from "@/i18n/routing";
 import { LOCALE_CODES, dirOf, type Locale } from "@/i18n/locales";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { PageView } from "@/components/layout/page-view";
+import { siteSettings } from "@/lib/server/site-config";
 import "@/styles/globals.css";
+
+// Contact details, notices and approved texts can change at any time, so pages are rendered per request.
+export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -33,6 +38,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("nav");
+  const s = await siteSettings();
+  const notice = s[locale === "en" ? "public.notice_en" : "public.notice_fa"];
   return (
     <html lang={locale} dir={dirOf(locale as Locale)}>
       <body className="min-h-dvh antialiased">
@@ -41,8 +48,10 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         </a>
         <NextIntlClientProvider>
           <SiteHeader locale={locale as Locale} />
+          {notice && <p role="status" className="border-b border-gold/40 bg-gold/15 px-5 py-2.5 text-center text-sm font-medium text-ink print:hidden">{notice}</p>}
           <main id="main">{children}</main>
           <SiteFooter />
+          <PageView />
         </NextIntlClientProvider>
       </body>
     </html>

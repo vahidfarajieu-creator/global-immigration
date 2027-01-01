@@ -49,7 +49,7 @@ export default async function AdminInvoicesPage({ params, searchParams }: { para
                   const due = amountDue(i);
                   return (
                     <tr key={i.id} className="align-top">
-                      <td className="py-3 font-mono">{i.number}</td>
+                      <td className="py-3"><a href={`/${locale}/account/invoices/${i.id}`} className="font-mono text-gold-deep underline underline-offset-4" dir="ltr">{i.number}</a></td>
                       <td dir="auto">{i.orgName ?? i.clientEmail ?? "—"}</td>
                       <td>{formatMoney(i.total, i.currency, locale)}</td>
                       <td>{formatMoney(Number(i.total) - Number(i.amountPaid), i.currency, locale)}</td>

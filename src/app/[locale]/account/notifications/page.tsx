@@ -13,9 +13,13 @@ export default async function NotificationsPage({ params }: { params: Promise<{ 
   setRequestLocale(locale);
   const p = await requireUser(locale);
   const t = await getTranslations("employer");
+  const tm = await getTranslations("msgs");
   const items = await asCurrentUser((tx) => myNotifications(tx, p.userId));
   const text = (key: string, payload: Record<string, unknown>) => {
     if (key === "permit_expiry") return t("notify.permit", { org: String(payload.orgName ?? ""), type: t(`permitTypes.${String(payload.permitType ?? "other")}`), country: String(payload.countryCode ?? ""), date: payload.expiresOn ? formatDate(String(payload.expiresOn), locale) : "", days: Number(payload.daysLeft ?? 0) });
+    if (key === "message") return tm("notify", { subject: String(payload.subject ?? "") });
+    if (key === "licence_expiry") return t("notify.licence", { number: String(payload.number ?? ""), country: String(payload.countryCode ?? ""), date: payload.validTo ? formatDate(String(payload.validTo), locale) : "" });
+    if (key === "appointment_reminder") return t("notify.appointment", { time: payload.startsAt ? formatDate(String(payload.startsAt), locale, { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Tehran" }) : "" });
     return t("notify.generic");
   };
   return (

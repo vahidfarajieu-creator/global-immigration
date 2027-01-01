@@ -4,6 +4,7 @@ import { ActionForm } from "@/components/forms/action-form";
 import { Field } from "@/components/ui/field";
 import { Notice } from "@/components/ui/notice";
 import { registerAction } from "../account/actions";
+import { siteSettings } from "@/lib/server/site-config";
 import { accountErrors, emailAvailable } from "../account/errors";
 import { AuthShell } from "../account/shell";
 
@@ -23,7 +24,9 @@ export default async function RegisterPage({ params }: { params: Promise<{ local
       intro={t("register.intro")}
       footer={<p>{t("register.haveAccount")} <a className="text-gold-deep underline" href={`/${locale}/login`}>{t("login.signIn")}</a></p>}
     >
-      {!emailAvailable() ? (
+      {!(await siteSettings())["public.registration_enabled"] ? (
+        <Notice tone="warning" title={t("registerOff.title")}>{t("registerOff.body")}</Notice>
+      ) : !emailAvailable() ? (
         <Notice tone="warning" title={t("emailOff.title")}>{t("emailOff.body")}</Notice>
       ) : (
         <ActionForm replace action={registerAction} submit={t("register.submit")} pendingLabel={t("pending")} errors={await accountErrors()} doneText={t("register.done")}>

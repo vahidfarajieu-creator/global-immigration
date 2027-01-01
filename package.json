@@ -21,8 +21,7 @@
     "db:seed": "tsx scripts/seed.ts",
     "content:starter": "tsx scripts/starter-content.ts",
     "content:countries": "tsx scripts/load-country-drafts.ts",
-    "sources:check": "tsx scripts/check-sources.ts",
-    "jobs:reminders": "tsx scripts/send-reminders.ts"
+    "jobs": "tsx scripts/jobs.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1192.0",

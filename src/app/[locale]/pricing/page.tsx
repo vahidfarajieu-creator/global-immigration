@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { and, asc, eq } from "drizzle-orm";
+import { asc, eq } from "drizzle-orm";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { pricingPlans } from "@/db/schema";
 import { Card, Heading } from "@/components/ui/card";
@@ -34,7 +34,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
   const t = await getTranslations("pricing");
   const intro = await getPublishedCached("page", "pricing-intro", locale);
   const plans = await asPublic((tx) =>
-    tx.select().from(pricingPlans).where(and(eq(pricingPlans.isActive, true), eq(pricingPlans.audience, "client"))).orderBy(asc(pricingPlans.amount)),
+    tx.select().from(pricingPlans).where(eq(pricingPlans.isActive, true)).orderBy(asc(pricingPlans.amount)),
   );
   return (
     <>
@@ -44,18 +44,23 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         {plans.length === 0 ? (
           <EmptyState icon="coins" title={t("emptyTitle")} action={<a href={`/${locale}/contact`} className={buttonClass()}>{t("askPrice")}</a>}>{t("empty")}</EmptyState>
         ) : (
-          <div className="grid gap-6 md:grid-cols-3">
-            {plans.map((p) => (
-              <Card key={p.id}>
-                <Heading as="h3">{pick(p.name, locale)}</Heading>
-                <p className="mt-4 font-[family-name:var(--font-display)] text-3xl">{formatMoney(p.amount, p.currency, locale, { toman: p.currency === "IRR" })}</p>
-                <p className="text-sm text-muted">{t(`interval.${p.interval}`)}</p>
-                <ul className="mt-6 space-y-2 text-sm">
-                  {(p.features as Array<Record<string, string>>).map((f, i) => <li key={i} className="flex gap-2"><Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-success" />{f[locale] ?? f.en}</li>)}
-                </ul>
-              </Card>
-            ))}
-          </div>
+          (["client", "employer", "professional"] as const).filter((who) => plans.some((p) => p.audience === who)).map((who) => (
+            <section key={who} className="space-y-6">
+              {plans.some((p) => p.audience !== "client") && <h2 className="text-2xl font-bold">{t(`audience.${who}`)}</h2>}
+              <div className="grid gap-6 md:grid-cols-3">
+                {plans.filter((p) => p.audience === who).map((p) => (
+                  <Card key={p.id}>
+                    <Heading as="h3">{pick(p.name, locale)}</Heading>
+                    <p className="mt-4 font-[family-name:var(--font-display)] text-3xl">{formatMoney(p.amount, p.currency, locale, { toman: p.currency === "IRR" })}</p>
+                    <p className="text-sm text-muted">{t(`interval.${p.interval}`)}</p>
+                    <ul className="mt-6 space-y-2 text-sm">
+                      {(p.features as Array<Record<string, string>>).map((f, i) => <li key={i} className="flex gap-2"><Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-success" />{f[locale] ?? f.en}</li>)}
+                    </ul>
+                  </Card>
+                ))}
+              </div>
+            </section>
+          ))
         )}
         <p className="text-center text-sm text-muted">{t("govFeesNote")}</p>
       </Container>

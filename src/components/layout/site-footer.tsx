@@ -3,6 +3,7 @@ import { brand } from "@/config/brand";
 import { BrandMark } from "@/components/content/globe-art";
 import { Icon } from "@/components/ui/icon";
 import { formatYear } from "@/i18n/format";
+import { siteSettings } from "@/lib/server/site-config";
 import type { Locale } from "@/i18n/locales";
 import { FOOTER_LEGAL, MAIN_NAV } from "./nav";
 
@@ -11,14 +12,25 @@ export async function SiteFooter() {
   const t = await getTranslations("footer");
   const tl = await getTranslations("legal");
   const tn = await getTranslations("nav");
+  const s = await siteSettings();
+  const l = locale === "en" ? "en" : "fa";
+  const phone = s["public.contact_phone"], email = s["public.contact_email"];
+  const details = [s[`public.address_${l}`], s[`public.hours_${l}`], s[`public.licence_${l}`]].filter(Boolean);
   const link = "inline-block py-1 hover:text-gold-light";
   const col = "mb-3 text-sm font-semibold text-gold-light";
   return (
-    <footer className="hero-bg mt-20 text-sm text-white/75">
+    <footer className="hero-bg mt-20 text-sm text-white/75 print:hidden">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-5 py-14 md:grid-cols-4 md:px-8">
         <div className="col-span-2 md:col-span-1">
           <p className="flex items-center gap-3 text-base font-bold text-paper"><BrandMark className="h-10 w-10" />{locale === "fa" ? brand.nameFa : brand.name}</p>
           <p className="mt-4 max-w-xs leading-7">{t("tagline")}</p>
+          {(details.length > 0 || phone || email) && (
+            <ul className="mt-4 max-w-xs space-y-1.5 leading-7">
+              {details.map((d) => <li key={d} dir="auto">{d}</li>)}
+              {phone && <li><a dir="ltr" className={link} href={`tel:${phone.replace(/[^\d+]/g, "")}`}>{phone}</a></li>}
+              {email && <li><a dir="ltr" className={link} href={`mailto:${email}`}>{email}</a></li>}
+            </ul>
+          )}
           <a href={`/${locale}/contact`} className="mt-5 inline-flex h-11 items-center gap-2 rounded-full border border-gold/50 px-5 font-medium text-gold-light hover:bg-gold hover:text-ink"><Icon name="mail" className="h-4 w-4" />{tn("contact")}</a>
         </div>
         <nav aria-label={t("explore")}>

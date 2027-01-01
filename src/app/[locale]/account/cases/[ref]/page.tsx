@@ -8,24 +8,35 @@ import { asCurrentUser } from "@/lib/server/db-context";
 import { requireUser } from "@/lib/server/session";
 import { CaseError, getMyCase } from "@/modules/cases/service";
 import { latestReviews } from "@/modules/documents/service";
+import { Hidden, OpsFlash } from "@/components/admin/ui";
+import { RunView } from "@/components/assistants/run-view";
+import { Button } from "@/components/ui/button";
+import { openCaseThreadAction } from "@/lib/server/message-actions";
+import { loadRun } from "@/modules/ai/assistants";
+import { checkDocumentsAction } from "../../work-actions";
 import { formatSize, uploadUi } from "../../doc-ui";
 
-export default async function MyCasePage({ params }: { params: Promise<{ locale: Locale; ref: string }> }) {
+export default async function MyCasePage({ params, searchParams }: { params: Promise<{ locale: Locale; ref: string }>; searchParams: Promise<{ run?: string; error?: string }> }) {
   const { locale, ref } = await params;
+  const sp = await searchParams;
   setRequestLocale(locale);
   const p = await requireUser(locale);
   const t = await getTranslations("cases");
   const data = await asCurrentUser(async (tx) => {
     try {
       const c = await getMyCase(tx, p.userId, decodeURIComponent(ref).toUpperCase());
-      return { c, reviews: await latestReviews(tx, c.documents.map((d) => d.id)) };
+      const run = sp.run && /^[0-9a-f-]{36}$/i.test(sp.run) ? await loadRun(tx, sp.run, "document_completeness") : null;
+      return { c, run, reviews: await latestReviews(tx, c.documents.map((d) => d.id)) };
     } catch (e) {
       if (e instanceof CaseError) return null;
       throw e;
     }
   });
   if (!data) notFound();
-  const { c, reviews } = data;
+  const { c, reviews, run } = data;
+  const tm = await getTranslations("msgs");
+  const ta = await getTranslations("assistants");
+  const back = `account/cases/${c.case.reference}`;
   const ui = await uploadUi();
   const region = new Intl.DisplayNames([LOCALES[locale].intl], { type: "region" });
   const open = c.requests.filter((r) => r.status === "requested" || r.status === "overdue");
@@ -41,6 +52,13 @@ export default async function MyCasePage({ params }: { params: Promise<{ locale:
         <p className="mt-3 inline-block rounded-full border border-gold px-4 py-1 text-sm font-medium">{t(`status.${c.case.status}`)}</p>
         <p className="mt-3 max-w-2xl text-xs leading-6 text-muted">{t("noGuarantee")}</p>
       </div>
+
+      <OpsFlash q={{ error: sp.error }} />
+      <div className="flex flex-wrap gap-3">
+        <form action={openCaseThreadAction}><Hidden locale={locale} back={back} caseId={c.case.id} area="account" /><Button>{tm("openThread")}</Button></form>
+        <form action={checkDocumentsAction}><Hidden locale={locale} back={back} caseId={c.case.id} /><Button variant="secondary">{ta("checkDocs")}</Button></form>
+      </div>
+      {run && <section id="assistant" className="scroll-mt-24 space-y-4"><h2 className="text-lg font-bold">{ta("name.document_completeness")}</h2><RunView run={run} locale={locale} /></section>}
 
       <Section title={t("requestsTitle")}>
         {open.length === 0 ? <p className="text-sm text-muted">{t("noOpenRequests")}</p> : (

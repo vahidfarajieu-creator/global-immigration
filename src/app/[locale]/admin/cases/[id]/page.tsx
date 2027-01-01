@@ -12,11 +12,14 @@ import { assignableStaff, CaseError, getCaseForStaff, PRIORITIES, TASK_STATUSES,
 import { DOCUMENT_TYPES, latestReviews } from "@/modules/documents/service";
 import { formatSize } from "../../../account/doc-ui";
 import * as act from "../../case-actions";
+import { ACTION_ERRORS } from "@/lib/action-errors";
+import { loadRun } from "@/modules/ai/assistants";
 import { caseErrors, requireCaseStaff } from "../access";
+import { CaseTools } from "../tools";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
-export default async function CaseDetailPage({ params, searchParams }: { params: Promise<{ locale: Locale; id: string }>; searchParams: Promise<{ ok?: string; error?: string }> }) {
+export default async function CaseDetailPage({ params, searchParams }: { params: Promise<{ locale: Locale; id: string }>; searchParams: Promise<{ ok?: string; error?: string; run?: string }> }) {
   const { locale, id } = await params;
   const sp = await searchParams;
   setRequestLocale(locale);
@@ -25,18 +28,20 @@ export default async function CaseDetailPage({ params, searchParams }: { params:
   const t = await getTranslations("cases");
   const td = await getTranslations("documents");
   const tp = await getTranslations("people");
+  const to = await getTranslations("ops");
   const manager = can(p.roles, "case:assign");
   const data = await asCurrentUser(async (tx) => {
     try {
       const c = await getCaseForStaff(tx, id);
-      return { c, staff: manager ? await assignableStaff(tx) : [], reviews: await latestReviews(tx, c.documents.map((d) => d.id)) };
+      const run = sp.run && UUID.test(sp.run) ? await loadRun(tx, sp.run) : null;
+      return { c, run, staff: manager ? await assignableStaff(tx) : [], reviews: await latestReviews(tx, c.documents.map((d) => d.id)) };
     } catch (e) {
       if (e instanceof CaseError) return null;
       throw e;
     }
   });
   if (!data) notFound();
-  const { c, staff, reviews } = data;
+  const { c, staff, reviews, run } = data;
   const region = new Intl.DisplayNames([LOCALES[locale].intl], { type: "region" });
   const back = `/${locale}/admin/cases/${id}`;
   const closed = c.case.status === "closed";
@@ -44,7 +49,7 @@ export default async function CaseDetailPage({ params, searchParams }: { params:
   const assignedIds = new Set(c.assignments.map((a) => a.userId));
   return (
     <div className="space-y-6">
-      <ResultFlash ok={sp.ok} error={sp.error} errors={{ ...(await caseErrors()), ...Object.fromEntries(["reason_required", "request_closed", "not_found"].map((k) => [k, td(`errors.${k}`)])) }} savedText={tp("saved")} />
+      <ResultFlash ok={sp.ok} error={sp.error} errors={{ ...Object.fromEntries(ACTION_ERRORS.map((k) => [k, to(`errors.${k}`)])), ...(await caseErrors()), ...Object.fromEntries(["reason_required", "request_closed", "not_found"].map((k) => [k, td(`errors.${k}`)])) }} savedText={tp("saved")} />
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <a href={`/${locale}/admin/cases`} className="text-sm text-gold-deep underline underline-offset-4">{t("backToCases")}</a>
@@ -58,6 +63,8 @@ export default async function CaseDetailPage({ params, searchParams }: { params:
           <p className="mt-2 text-sm text-muted">{t("priority")}: {t(`priorities.${c.case.priority}`)}</p>
         </div>
       </div>
+
+      <CaseTools caseId={id} locale={locale} run={run} />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Section title={t("statusTitle")}>
