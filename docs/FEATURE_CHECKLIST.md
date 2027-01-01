@@ -145,8 +145,73 @@ Nothing is marked integrated or complete unless it has been run and tested.
 | Professionals can only be assigned to cases in countries they are approved for (database rule); they see only their assigned cases and no staff pages | ✓ | ✓ | ✓ | | | integration + E2E step 6 |
 | Two-step sign-in required for professionals, like staff | ✓ | | ✓ | | | `src/lib/server/session.ts` |
 | Automatic reminder when a licence or approval is about to expire | | | | | ✓ | needs the background worker (Redis) |
-| Professional services, prices and booking | | | | ✓ | | Phase 10 (payments and appointments) |
+| Professional services, prices and booking | ✓ | ✓ | ✓ | | | Phase 10: weekly hours and booking (`tests/e2e/booking-payment-assistant-flow.mjs`) |
 | Changing your name on the account | | | | ✓ | | name comes from sign-up; edit form to follow |
+
+## Phase 8: employer portal
+
+| Feature | I | T | Int | P | B | Evidence |
+|---|---|---|---|---|---|---|
+| HR dashboard for verified employers: employees, permits, shared cases, invoices | ✓ | ✓ | | | | `tests/integration/employer.test.ts` |
+| Invitations by email (HR admin, HR viewer, employee); accept, revoke, change role, remove, leave | ✓ | ✓ | | | | integration |
+| Right-to-work permits with expiry tracking; reminders at 90/60/30/7/0 days, each sent once | ✓ | ✓ | | | | integration; daily job `ops/send-reminders.mjs` (cron in `deploy/setup.sh`) |
+| Employees choose whether HR sees their case (consent); HR sees nothing without it | ✓ | ✓ | | | | integration (RLS `clients_employer_read`) |
+| Corporate invoices, visible to HR once issued | ✓ | ✓ | | | | integration |
+| Reminder emails delivered | | | | | ✓ | SMTP relay |
+
+## Phase 9: eligibility check
+
+| Feature | I | T | Int | P | B | Evidence |
+|---|---|---|---|---|---|---|
+| Rules per route version (AND within a group, OR across groups, advisory rules), editable only on drafts | ✓ | ✓ | ✓ | | | `tests/unit/eligibility.test.ts`, `tests/integration/eligibility.test.ts` |
+| Public questionnaire, anonymous checks tied to a browser cookie, results with the reason for each rule | ✓ | ✓ | ✓ | | | integration; production build |
+| Results pinned to the exact route version and disclaimer version | ✓ | ✓ | | | | integration |
+
+## Phase 10: payments and appointments
+
+| Feature | I | T | Int | P | B | Evidence |
+|---|---|---|---|---|---|---|
+| Zarinpal v4 gateway (request, redirect, verify); idempotent callback; card data never stored | ✓ | ✓ | ✓ | | | `tests/integration/payments-appointments.test.ts`; E2E with the local test gateway |
+| Real payments | | | | | ✓ | Zarinpal merchant ID |
+| Foreign-currency invoices paid by bank transfer and recorded by finance | ✓ | ✓ | | | | integration |
+| Finance desk: create and issue client invoices, record payments | ✓ | ✓ | | | | integration |
+| Weekly hours, 30-minute slots in Tehran time, booking without double booking, confirm with meeting link, cancel, complete, no-show | ✓ | ✓ | ✓ | | | integration + E2E |
+| Refunds with two-person approval | | | | ✓ | | table and rule exist; screens to follow |
+
+## Phase 11: AI assistant
+
+| Feature | I | T | Int | P | B | Evidence |
+|---|---|---|---|---|---|---|
+| Retrieval only from verified, published route versions with verified sources | ✓ | ✓ | ✓ | | | `tests/integration/ai-assistant.test.ts` |
+| Mandatory citations; uncited answers hidden and sent to review | ✓ | ✓ | | | | integration |
+| Prompt-injection and personal-number guards; rate limit | ✓ | ✓ | | | | `tests/unit/ai-guards.test.ts` |
+| Sources-only mode without a model | ✓ | ✓ | ✓ | | | integration + E2E |
+| Written answers | ✓ | ✓ | | | ✓ | OpenAI-compatible endpoint (`AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL`) |
+| Staff review queue (approve, correct, reject, escalate); visitor feedback | ✓ | ✓ | | | | integration |
+
+## Phase 12: languages
+
+| Feature | I | T | Int | P | B | Evidence |
+|---|---|---|---|---|---|---|
+| Persian and English complete (same keys, checked by test) | ✓ | ✓ | ✓ | | | `tests/unit/format.test.ts` |
+| Other languages switched off until translated | ✓ | ✓ | | | | `LOCALE_CODES` |
+
+## Phase 13: security and testing
+
+| Feature | I | T | Int | P | B | Evidence |
+|---|---|---|---|---|---|---|
+| Dependencies upgraded; `npm audit` clean | ✓ | ✓ | | | | 2027-01-01 |
+| Review fixes: meeting link only set by the professional, busy times only for listed professionals, CSP allows only Zarinpal as a form target | ✓ | ✓ | | | | migration 0014, integration |
+| 160 unit and integration tests; production build; browser E2E of booking, payment and assistant | ✓ | ✓ | ✓ | | | |
+| Shared rate limits across several app instances | | | | ✓ | | Redis store |
+
+## Phase 14: deployment
+
+| Feature | I | T | Int | P | B | Evidence |
+|---|---|---|---|---|---|---|
+| One-command server setup (PostgreSQL, Nginx, HTTPS, service, backups, reminders) | ✓ | ✓ | | | | release tested on a fresh database in production mode |
+| Repeatable release build | ✓ | ✓ | | | | `scripts/build-release.sh` |
+| Live deployment | | | | | ✓ | cloud server and web address |
 
 ## Later phases
 All other spec features are **P (pending)**. External blockers already known:
@@ -154,7 +219,7 @@ All other spec features are **P (pending)**. External blockers already known:
 | Feature | Blocker |
 |---|---|
 | Online payments | Zarinpal merchant ID (and a lawful route for foreign-currency payments) |
-| AI assistants | Reachable OpenAI-compatible model endpoint |
+| AI written answers | Reachable OpenAI-compatible model endpoint |
 | Email / SMS / MFA by SMS | SMTP relay, Kavenegar or SMS.ir account |
 | Document storage, malware scan (built; waiting for setup) | MinIO/S3-compatible bucket, ClamAV on the server |
 | Country legal content | Qualified editors + compliance reviewer |
