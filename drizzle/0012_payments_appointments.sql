@@ -77,8 +77,7 @@ BEGIN
 END $$;
 --> statement-breakpoint
 CREATE TRIGGER appointments_guard BEFORE INSERT OR UPDATE ON appointments FOR EACH ROW EXECUTE FUNCTION guard_appointment();
---> statement-breakpoint
-CREATE TRIGGER appointments_updated_at BEFORE UPDATE ON appointments FOR EACH ROW EXECUTE FUNCTION set_updated_at();
+
 --> statement-breakpoint
 -- The professional of an appointment may see the client's email (to send the meeting link); nothing else.
 CREATE OR REPLACE FUNCTION app_appointment_client_email(p_appt uuid) RETURNS text LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$

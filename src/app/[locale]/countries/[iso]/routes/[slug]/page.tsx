@@ -85,7 +85,7 @@ export default async function RoutePage({ params }: { params: Params }) {
         )}
 
         {sections.map(({ s, text }) => (
-          <section key={s}>
+          <section key={s} id={s}>
             <Heading>{t(`sections.${s}`)}</Heading>
             <div className="mt-4"><Markdown source={text} /></div>
           </section>

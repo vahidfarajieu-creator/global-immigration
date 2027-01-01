@@ -3,6 +3,7 @@ export const MAIN_NAV = [
   { key: "services", href: "/services" },
   { key: "countries", href: "/countries" },
   { key: "eligibility", href: "/eligibility" },
+  { key: "assistant", href: "/assistant" },
   { key: "professionals", href: "/professionals" },
   { key: "employers", href: "/employers" },
   { key: "knowledge", href: "/knowledge" },

@@ -31,6 +31,7 @@ export default async function AdminLayout({ children, params }: { children: Reac
           {can(p.roles, "org:verify") && <a href={`/${locale}/admin/organisations`} className="hover:text-gold-deep">{t("organisations")}</a>}
           {can(p.roles, "data_request:handle") && <a href={`/${locale}/admin/data-requests`} className="hover:text-gold-deep">{t("dataRequests")}</a>}
           {(can(p.roles, "invoice:manage") || p.roles.includes("platform_admin")) && <a href={`/${locale}/admin/invoices`} className="hover:text-gold-deep">{t("invoices")}</a>}
+          {can(p.roles, "ai:review") && <a href={`/${locale}/admin/ai-review`} className="hover:text-gold-deep">{t("aiReview")}</a>}
           {can(p.roles, "user:manage") && <a href={`/${locale}/admin/users`} className="hover:text-gold-deep">{t("users")}</a>}
           <a href={`/${locale}/account`} className="hover:text-gold-deep">{t("myAccount")}</a>
         </nav>

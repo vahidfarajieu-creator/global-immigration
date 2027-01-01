@@ -23,7 +23,8 @@
     "login": "Sign in",
     "account": "Account",
     "professionals": "Professionals",
-    "eligibility": "Eligibility check"
+    "eligibility": "Eligibility check",
+    "assistant": "Assistant"
   },
   "home": {
     "eyebrow": "International immigration consultancy",
@@ -254,7 +255,8 @@
     "dataRequests": "Data requests",
     "cases": "Cases",
     "professionals": "Professionals",
-    "invoices": "Finance"
+    "invoices": "Finance",
+    "aiReview": "AI review"
   },
   "intel": {
     "countries": "Countries",
@@ -1516,6 +1518,48 @@
         "not_found": "No client with that email.",
         "not_payable": "That amount isn't allowed for this invoice.",
         "forbidden": "You don't have access."
+      }
+    }
+  },
+  "assistant": {
+    "eyebrow": "Information assistant",
+    "title": "Ask the assistant",
+    "lead": "Answers come only from verified country information and its official sources, with links.",
+    "disclaimer": "This assistant gives general information, not legal advice. Talk to an adviser about your own case and chances. Don't type ID or card numbers here.",
+    "sourcesOnlyNote": "For now the assistant shows the matching parts of the verified information.",
+    "sourcesOnly": "These parts of the verified information match your question:",
+    "noSources": "We couldn't find an answer in our verified information.",
+    "contact": "Contact our advisers",
+    "refused": "This question can't be answered. Please ask a plain question about immigration.",
+    "sources": "Official sources",
+    "checked": "checked {date}",
+    "helpful": "Helpful?",
+    "thanks": "Thanks for your feedback.",
+    "ask": "Your question",
+    "placeholder": "e.g. How long does a Canadian work permit take?",
+    "send": "Ask",
+    "errors": {
+      "invalid_input": "Questions must be 3 to 1000 characters.",
+      "rate_limited": "Too many questions. Please try again later.",
+      "forbidden": "Please enable cookies and try again."
+    },
+    "review": {
+      "title": "Assistant answer review",
+      "lead": "Answers that had no citation, got negative feedback or came from a suspicious question.",
+      "saved": "Saved.",
+      "error": "Not saved. For Correct, write the corrected text.",
+      "empty": "Nothing in the queue.",
+      "question": "Question",
+      "correctedPlaceholder": "Corrected text (for Correct)",
+      "approve": "Approve",
+      "correct": "Correct",
+      "reject": "Reject",
+      "escalate": "Escalate",
+      "reasons": {
+        "prompt_injection": "Tried to bypass the rules",
+        "uncited_answer": "Uncited answer",
+        "overpromise": "Overpromise",
+        "negative_feedback": "Negative feedback"
       }
     }
   }
