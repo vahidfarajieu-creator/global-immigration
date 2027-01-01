@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { brand } from "@/config/brand";
-import { FOOTER_LEGAL } from "./nav";
+import { FOOTER_LEGAL, MAIN_NAV } from "./nav";
 
 export async function SiteFooter() {
   const locale = await getLocale();
@@ -16,6 +16,7 @@ export async function SiteFooter() {
         </div>
         <nav aria-label={t("company")}>
           <ul className="space-y-2">
+            {MAIN_NAV.filter((n) => !n.primary).map((n) => <li key={n.key}><a href={`/${locale}${n.href}`} className="hover:text-gold-light">{tn(n.key)}</a></li>)}
             <li><a href={`/${locale}/pricing`} className="hover:text-gold-light">{tn("pricing")}</a></li>
             <li><a href={`/${locale}/contact`} className="hover:text-gold-light">{tn("contact")}</a></li>
             <li><a href={`/${locale}/login`} className="hover:text-gold-light">{tn("login")}</a></li>
