@@ -67,7 +67,12 @@ export async function completePayment(db: DbLike, gw: Gateway, input: { authorit
     await db.update(payments).set({ status: "cancelled", rawCallback: { status: input.status } }).where(eq(payments.id, id));
     return { invoiceId: p.invoiceId, status: "cancelled" as const, refId: null };
   }
-  const v = await gw.verify({ authority: input.authority, amountRial: Math.round(Number(p.amount)) }).catch(() => ({ ok: false, code: -1 } as const));
+  // When the gateway can't be reached nothing is decided: the payment stays pending and the daily check asks again.
+  const v = await gw.verify({ authority: input.authority, amountRial: Math.round(Number(p.amount)) }).catch(() => null);
+  if (!v) {
+    await db.update(payments).set({ status: "pending", rawCallback: { status: input.status, code: "unreachable" } }).where(eq(payments.id, id));
+    return { invoiceId: p.invoiceId, status: "pending" as const, refId: null };
+  }
   if (!v.ok) {
     await db.update(payments).set({ status: "failed", rawCallback: { status: input.status, code: v.code } }).where(eq(payments.id, id));
     return { invoiceId: p.invoiceId, status: "failed" as const, refId: null };
@@ -80,6 +85,7 @@ export async function completePayment(db: DbLike, gw: Gateway, input: { authorit
   await db.execute(sql`update invoices set amount_paid = amount_paid + ${p.amount},
     status = case when amount_paid + ${p.amount} >= total then 'paid'::invoice_status else 'partially_paid'::invoice_status end
     where id = ${p.invoiceId}`);
+  await (await import("@/modules/finance/service")).accrueCommission(db, id);
   await writeAudit(db, { actorId: null, action: "payment.succeeded", entityType: "invoice", entityId: p.invoiceId, after: { paymentId: id, amount: p.amount, refId } });
   return { invoiceId: p.invoiceId, status: "succeeded" as const, refId };
 }
@@ -98,6 +104,7 @@ export async function recordOfflinePayment(db: DbLike, actorId: string, input: {
   await db.execute(sql`update invoices set amount_paid = amount_paid + ${String(input.amount)},
     status = case when amount_paid + ${String(input.amount)} >= total then 'paid'::invoice_status else 'partially_paid'::invoice_status end
     where id = ${inv.id}`);
+  await (await import("@/modules/finance/service")).accrueCommission(db, p.id);
   await writeAudit(db, { actorId, action: "payment.offline", entityType: "invoice", entityId: inv.id, after: { paymentId: p.id, amount: input.amount, ref } });
   return p.id;
 }
@@ -111,23 +118,28 @@ export async function paymentsForInvoice(db: DbLike, invoiceId: string) {
 // ---------- Finance desk ----------
 
 /** Finance creates an invoice for a client (found by email) and may issue it at once. */
-export async function createClientInvoice(db: DbLike, actor: { userId: string; roles: readonly RoleKey[] }, input: { email: string; currency: string; description: string; amount: string | number; issue: boolean; dueDays?: number }, now = new Date()) {
+export async function createClientInvoice(db: DbLike, actor: { userId: string; roles: readonly RoleKey[] }, input: { email: string; currency: string; description: string; amount: string | number; issue: boolean; dueDays?: number; taxRate?: number; professionalId?: string | null }, now = new Date()) {
   requireFinance(actor);
-  const d = invoiceInput.parse({ currency: input.currency, dueDays: input.dueDays ?? 14, items: [{ description: input.description, quantity: 1, unitAmount: input.amount }] });
+  const d = invoiceInput.parse({ currency: input.currency, dueDays: input.dueDays ?? 14, taxRate: input.taxRate ?? 0, items: [{ description: input.description, quantity: 1, unitAmount: input.amount }] });
   const rows = (await db.execute(sql`select app_finance_client_by_email(${input.email.trim()}) as id`)) as unknown as { id: string | null }[];
   const c = rows[0]?.id ? { id: rows[0].id } : null;
   if (!c) throw new PaymentError("not_found");
   const item = d.items[0]!;
-  const total = money(item.unitAmount);
+  const subtotal = money(item.unitAmount);
+  const tax = money(item.unitAmount * d.taxRate);
+  const total = money(Number(subtotal) + Number(tax));
   const id = randomUUID();
   const number = `INV-${now.getUTCFullYear()}-${randomBytes(4).toString("hex").toUpperCase()}`;
   await db.insert(invoices).values({
-    id, number, clientId: c.id, currency: d.currency, subtotal: total, taxTotal: "0", total,
+    id, number, clientId: c.id, professionalId: input.professionalId || null, currency: d.currency, subtotal, taxTotal: tax, total,
     status: "draft",
   });
-  await db.insert(invoiceItems).values({ invoiceId: id, description: item.description, quantity: "1", unitAmount: total, amount: total });
+  await db.insert(invoiceItems).values({ invoiceId: id, description: item.description, quantity: "1", unitAmount: subtotal, taxRate: d.taxRate.toFixed(4), amount: subtotal });
   // Lines can only be added while a draft, so issue afterwards.
-  if (input.issue) await db.update(invoices).set({ status: "issued", issuedAt: now, dueAt: new Date(now.getTime() + d.dueDays * 86_400_000) }).where(eq(invoices.id, id));
+  if (input.issue) {
+    await db.update(invoices).set({ status: "issued", issuedAt: now, dueAt: new Date(now.getTime() + d.dueDays * 86_400_000) }).where(eq(invoices.id, id));
+    await (await import("@/modules/finance/service")).recordTax(db, id, now);
+  }
   await writeAudit(db, { actorId: actor.userId, action: "invoice.create", entityType: "invoice", entityId: id, after: { number, clientId: c.id, total, currency: d.currency, issued: input.issue } });
   return { id, number };
 }

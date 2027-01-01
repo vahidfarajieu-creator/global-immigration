@@ -1,7 +1,7 @@
 import { and, asc, desc, eq, inArray, isNull, ne, notInArray, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import {
-  assessments, cases, clientAddresses, clientNationalities, clients, dataRequests, dependants, legalHolds, mfaRecoveryCodes,
+  aiConversations, assessments, cases, clientAddresses, clientNationalities, clients, dataRequests, dependants, legalHolds, mfaRecoveryCodes,
   organisationMembers, organisations, profiles, sessions, userConsents, users,
 } from "@/db/schema";
 import { decryptField } from "@/lib/crypto";
@@ -163,6 +163,7 @@ export async function executeErasure(db: DbLike, actor: Actor, id: string, now =
   await db.update(sessions).set({ revokedAt: now }).where(and(eq(sessions.userId, userId), isNull(sessions.revokedAt)));
   await db.update(userConsents).set({ withdrawnAt: now }).where(and(eq(userConsents.userId, userId), isNull(userConsents.withdrawnAt)));
   await db.delete(organisationMembers).where(eq(organisationMembers.userId, userId));
+  await db.delete(aiConversations).where(eq(aiConversations.userId, userId));
   await db.update(dataRequests).set({ status: "completed", handledBy: actor.userId, completedAt: now }).where(eq(dataRequests.id, id));
   await writeAudit(db, { actorId: actor.userId, action: "data_request.erasure.executed", entityType: "user", entityId: userId });
 }

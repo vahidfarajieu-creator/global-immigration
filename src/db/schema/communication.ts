@@ -3,20 +3,27 @@ import { id, softDelete, timestamps } from "./_common";
 import { deliveryStatus, notificationChannel } from "./enums";
 import { organisations, users } from "./identity";
 import { cases } from "./clients";
+import { professionals } from "./professionals";
 
 export const conversations = pgTable(
   "conversations",
   {
     id: id(),
+    /** case: client and the assigned team; support: a user and our staff; enquiry: a user and a professional; employer: HR and our staff. */
+    kind: varchar("kind", { length: 20 }).notNull().default("case"),
     caseId: uuid("case_id").references(() => cases.id, { onDelete: "cascade" }),
     organisationId: uuid("organisation_id").references(() => organisations.id),
+    professionalId: uuid("professional_id").references(() => professionals.id),
     subject: text("subject"),
     createdBy: uuid("created_by").notNull().references(() => users.id),
+    lastMessageAt: timestamp("last_message_at", { withTimezone: true }),
+    closedAt: timestamp("closed_at", { withTimezone: true }),
     ...timestamps,
   },
   (t) => [index("conversations_case_idx").on(t.caseId)],
 );
 
+/** Read markers only. Who may read a conversation is decided by its kind (see drizzle/0015), never by this table. */
 export const conversationParticipants = pgTable(
   "conversation_participants",
   {

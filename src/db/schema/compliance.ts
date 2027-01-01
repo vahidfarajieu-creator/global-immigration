@@ -1,4 +1,4 @@
-import { bigserial, index, jsonb, pgTable, text, timestamp, uuid, varchar, integer, boolean } from "drizzle-orm/pg-core";
+import { bigserial, date, index, primaryKey, jsonb, pgTable, text, timestamp, uuid, varchar, integer, boolean } from "drizzle-orm/pg-core";
 import { id, timestamps } from "./_common";
 import { dataRequestStatus, dataRequestType, incidentSeverity, incidentStatus } from "./enums";
 import { organisations, users } from "./identity";
@@ -112,3 +112,21 @@ export const platformSettings = pgTable("platform_settings", {
   updatedBy: uuid("updated_by").references(() => users.id),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+/** Unhandled server errors, without request bodies or personal data, for the security page. */
+export const errorEvents = pgTable("error_events", {
+  id: id(),
+  path: varchar("path", { length: 300 }).notNull(),
+  method: varchar("method", { length: 10 }).notNull(),
+  message: varchar("message", { length: 500 }).notNull(),
+  digest: varchar("digest", { length: 64 }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("error_events_created_idx").on(t.createdAt)]);
+
+/** Visitor statistics: a counter per day, page and language. No cookies, IP addresses or visitor ids. */
+export const pageViews = pgTable("page_views", {
+  day: date("day").notNull(),
+  path: varchar("path", { length: 200 }).notNull(),
+  locale: varchar("locale", { length: 10 }).notNull(),
+  views: integer("views").notNull().default(0),
+}, (t) => [primaryKey({ columns: [t.day, t.path, t.locale] })]);

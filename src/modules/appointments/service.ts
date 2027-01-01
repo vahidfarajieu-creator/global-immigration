@@ -88,8 +88,17 @@ export async function requestAppointment(db: DbLike, actorId: string, input: { p
   const [c] = await db.select({ id: clients.id }).from(clients).where(eq(clients.userId, actorId));
   if (!c) throw new AppointmentError("no_client");
   const free = await freeSlots(db, input.professionalId, now, BOOK_AHEAD_DAYS);
-  const slot = free.find((s) => s.startsAt.getTime() === input.startsAt.getTime());
-  if (!slot) throw new AppointmentError("slot_taken");
+  let minutes = SLOT_MINUTES;
+  if (input.serviceId) {
+    const [svc] = await db.select({ duration: professionalServices.durationMinutes }).from(professionalServices)
+      .where(and(eq(professionalServices.id, input.serviceId), eq(professionalServices.professionalId, input.professionalId), eq(professionalServices.isActive, true)));
+    if (!svc) throw new AppointmentError("invalid_input");
+    minutes = svc.duration ?? SLOT_MINUTES;
+  }
+  // A longer consultation needs every half hour it covers to be free.
+  const starts = new Set(free.map((s) => s.startsAt.getTime()));
+  for (let m = 0; m < minutes; m += SLOT_MINUTES) if (!starts.has(input.startsAt.getTime() + m * MIN)) throw new AppointmentError("slot_taken");
+  const slot = { startsAt: input.startsAt, endsAt: new Date(input.startsAt.getTime() + minutes * MIN) };
   try {
     const [a] = await db.insert(appointments).values({
       professionalId: input.professionalId, clientId: c.id, startsAt: slot.startsAt, endsAt: slot.endsAt, status: "requested",
@@ -134,4 +143,29 @@ export async function myAppointments(db: DbLike, now = new Date()) {
     .leftJoin(professionalServices, eq(professionalServices.id, appointments.professionalServiceId))
     .where(gte(appointments.endsAt, new Date(now.getTime() - 60 * 1440 * MIN)))
     .orderBy(asc(appointments.startsAt));
+}
+
+/** Every appointment, for the office. Row-level security limits this to platform staff and caseworkers. */
+export async function allAppointments(db: DbLike, filter: { from?: Date; status?: AppointmentStatus } = {}) {
+  return db.select({
+    id: appointments.id, startsAt: appointments.startsAt, endsAt: appointments.endsAt, status: appointments.status, meetingUrl: appointments.meetingUrl, invoiceId: appointments.invoiceId,
+    professionalName: profiles.displayName, professionalSlug: professionals.slug, clientEmail: sql<string | null>`app_appointment_client_email(${appointments.id})`, serviceTitle: professionalServices.title,
+  })
+    .from(appointments)
+    .innerJoin(professionals, eq(professionals.id, appointments.professionalId))
+    .leftJoin(profiles, eq(profiles.userId, professionals.userId))
+    .leftJoin(professionalServices, eq(professionalServices.id, appointments.professionalServiceId))
+    .where(and(filter.from ? gte(appointments.endsAt, filter.from) : undefined, filter.status ? eq(appointments.status, filter.status) : undefined))
+    .orderBy(asc(appointments.startsAt)).limit(300);
+}
+
+const icsTime = (d: Date) => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
+const icsText = (s: string) => s.replace(/([\\;,])/g, "\\$1").replace(/\r?\n/g, "\\n");
+/** One appointment as an iCalendar file that Google Calendar, Outlook and phones can open. */
+export function toIcs(a: { id: string; startsAt: Date; endsAt: Date; status: string; meetingUrl: string | null }, text: { summary: string; description: string }, now = new Date()) {
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Global Immigration//Appointments//EN", "METHOD:PUBLISH", "BEGIN:VEVENT",
+    `UID:${a.id}@global-immigration`, `DTSTAMP:${icsTime(now)}`, `DTSTART:${icsTime(a.startsAt)}`, `DTEND:${icsTime(a.endsAt)}`,
+    `SUMMARY:${icsText(text.summary)}`, `DESCRIPTION:${icsText(text.description)}`, ...(a.meetingUrl ? [`URL:${a.meetingUrl}`] : []),
+    `STATUS:${a.status === "confirmed" ? "CONFIRMED" : a.status === "cancelled" ? "CANCELLED" : "TENTATIVE"}`,
+    "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-PT1H", `DESCRIPTION:${icsText(text.summary)}`, "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
 }

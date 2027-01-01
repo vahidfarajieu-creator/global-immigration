@@ -3,12 +3,13 @@ import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import { aiConversations, aiFeedback, aiMessages, aiReviewQueue, aiSources, countries, immigrationRoutes, routeSources, routeVersions } from "@/db/schema";
 import { writeAudit } from "@/modules/compliance/audit";
 import type { DbLike } from "@/modules/identity/types";
+import { getSetting } from "@/modules/platform/settings";
 import { citedNumbers, injectionScore, redactPersonalNumbers } from "./guards";
 import type { Llm } from "./llm";
 import { retrieve, type Passage } from "./retrieval";
 
 export class AiError extends Error {
-  constructor(public code: "invalid_input" | "not_found" | "forbidden") {
+  constructor(public code: "invalid_input" | "not_found" | "forbidden" | "disabled") {
     super(code);
   }
 }
@@ -42,6 +43,7 @@ export async function ask(
   const raw = input.question.trim();
   if (raw.length < 3 || raw.length > MAX_Q) throw new AiError("invalid_input");
   if (!who.userId && !who.anonTokenHash) throw new AiError("forbidden");
+  if ((await getSetting(db, "public.ai_disabled")).includes("public_assistant")) throw new AiError("disabled");
   const locale = input.locale === "en" ? "en" : "fa";
   const question = redactPersonalNumbers(raw);
   const inj = injectionScore(raw);
@@ -145,7 +147,8 @@ export async function reviewQueue(db: DbLike, status: "pending" | "approved" | "
   for (const i of items) {
     const [q] = await db.select({ content: aiMessages.content }).from(aiMessages)
       .where(and(eq(aiMessages.conversationId, i.conversationId), eq(aiMessages.role, "user"))).orderBy(desc(aiMessages.createdAt)).limit(1);
-    out.push({ ...i, question: q?.content ?? "" });
+    // Tool runs are stored as facts plus text; the reviewer reads the text a model wrote.
+    out.push({ ...i, answer: i.answer.startsWith("[tool:") ? i.answer.slice(i.answer.indexOf("\n---\n") + 5) : i.answer, question: q?.content ?? "" });
   }
   return out;
 }

@@ -85,6 +85,8 @@ export const assessments = pgTable(
     locale: varchar("locale", { length: 10 }).notNull(),
     completedAt: timestamp("completed_at", { withTimezone: true }),
     engineVersion: varchar("engine_version", { length: 32 }).notNull(),
+    /** Employer checks: a job title or reference the HR team recognises (never a passport number). */
+    subjectLabel: varchar("subject_label", { length: 120 }),
     ...timestamps,
   },
   (t) => [index("assessments_client_idx").on(t.clientId)],
