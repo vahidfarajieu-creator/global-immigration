@@ -182,8 +182,8 @@ d("accounts, MFA, organisations and role administration", () => {
   });
 
   it("organisation: registered as pending, owner cannot verify it, verification grants a scoped employer role", async () => {
-    const orgId = await app.db.transaction((tx) => adm.registerOrganisation(tx as never, clientId, { type: "employer", legalName: "Pars Tech Co.", registrationNumber: "12345", countryCode: "ir" }));
-    await expect(app.db.transaction((tx) => adm.registerOrganisation(tx as never, clientId, { type: "employer", legalName: "Second", registrationNumber: "999", countryCode: "IR" }))).rejects.toThrow("already_member");
+    const orgId = (await as(clientId, ["client"], (tx) => adm.registerOrganisation(tx, clientId, { type: "employer", legalName: "Pars Tech Co.", registrationNumber: "12345", countryCode: "ir" }))) as string;
+    await expect(as(clientId, ["client"], (tx) => adm.registerOrganisation(tx, clientId, { type: "employer", legalName: "Second", registrationNumber: "999", countryCode: "IR" }))).rejects.toThrow("already_member");
     expect((await owner`select status from organisations where id = ${orgId}`)[0]?.status).toBe("pending_verification");
     // Org-scoped roles are refused until the organisation is verified (DB trigger).
     await expect(

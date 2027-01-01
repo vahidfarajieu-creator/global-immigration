@@ -13,11 +13,12 @@ export const LOCALES = {
 } as const;
 
 export type Locale = keyof typeof LOCALES;
-export const LOCALE_CODES = Object.keys(LOCALES) as Locale[];
+/** Languages switched on for visitors. The others stay in the table, ready, until their translations are done. */
+export const LOCALE_CODES: Locale[] = ["fa", "en"];
 export const DEFAULT_LOCALE: Locale = "fa";
 
 export function isLocale(v: string): v is Locale {
-  return v in LOCALES;
+  return (LOCALE_CODES as string[]).includes(v);
 }
 export function dirOf(locale: Locale) {
   return LOCALES[locale].dir;

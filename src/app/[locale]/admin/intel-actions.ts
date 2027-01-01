@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { ZodError } from "zod";
 import * as intel from "@/modules/intelligence/service";
+import * as el from "@/modules/eligibility/service";
 import { ForbiddenError } from "@/lib/rbac/permissions";
 import { asCurrentUser } from "@/lib/server/db-context";
 import { staffActionPrincipal } from "@/lib/server/session";
@@ -24,7 +25,7 @@ async function run(form: FormData, op: (tx: Parameters<Parameters<typeof asCurre
   try {
     await asCurrentUser((tx) => op(tx, { userId: p.userId, roles: p.roles }));
   } catch (e) {
-    if (e instanceof intel.IntelligenceError) error = e.code;
+    if (e instanceof intel.IntelligenceError || e instanceof el.EligibilityError) error = e.code;
     else if (e instanceof ForbiddenError) error = "forbidden";
     else if (e instanceof ZodError) error = "invalid_input";
     else throw e;
@@ -123,4 +124,21 @@ export async function versionTransitionAction(f: FormData) {
     if (op === "next") return intel.createNextVersion(tx, a, s(f, "routeId"));
     throw new intel.IntelligenceError("invalid_state");
   });
+}
+
+export async function addRuleAction(f: FormData) {
+  await run(f, (tx, a) =>
+    el.addRule(tx, a, {
+      versionId: s(f, "versionId"),
+      answerKey: s(f, "answerKey"),
+      operator: s(f, "operator") as "eq",
+      value: s(f, "value"),
+      groupKey: s(f, "groupKey") || "default",
+      isBlocking: s(f, "isBlocking") === "on",
+      explanation: localised(f, "expl"),
+    }),
+  );
+}
+export async function removeRuleAction(f: FormData) {
+  await run(f, (tx, a) => el.removeRule(tx, a, s(f, "id")));
 }

@@ -11,10 +11,10 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-ink text-paper">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-5 sm:gap-6 md:px-8">
-        <a href={`/${locale}`} className="min-w-0 truncate font-[family-name:var(--font-display)] text-base tracking-[0.1em] text-paper sm:text-lg sm:tracking-[0.18em]">{name}</a>
-        <nav aria-label={t("main")} className="hidden lg:block">
-          <ul className="flex gap-6 text-sm text-white/80">
-            {links.map((l) => <li key={l.key}><a href={l.href} className="hover:text-gold-light">{l.label}</a></li>)}
+        <a href={`/${locale}`} className="min-w-0 truncate xl:shrink-0 font-[family-name:var(--font-display)] text-base tracking-[0.1em] text-paper sm:text-lg sm:tracking-[0.18em]">{name}</a>
+        <nav aria-label={t("main")} className="hidden xl:block">
+          <ul className="flex gap-5 whitespace-nowrap text-sm text-white/80">
+            {links.filter((l) => l.primary).map((l) => <li key={l.key}><a href={l.href} className="hover:text-gold-light">{l.label}</a></li>)}
           </ul>
         </nav>
         <div className="flex shrink-0 items-center gap-2">
@@ -32,7 +32,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
               ))}
             </ul>
           </details>
-          <details className="group relative lg:hidden">
+          <details className="group relative xl:hidden">
             <summary className="flex h-10 cursor-pointer list-none items-center rounded-[var(--radius-sm)] border border-white/20 px-3 text-sm hover:border-gold [&::-webkit-details-marker]:hidden">
               {t("menu")}
             </summary>

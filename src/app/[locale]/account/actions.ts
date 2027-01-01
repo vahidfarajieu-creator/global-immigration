@@ -188,7 +188,7 @@ export async function recoveryCodesAction(_: FormState, f: FormData): Promise<Fo
 export async function registerOrganisationAction(_: FormState, f: FormData): Promise<FormState> {
   const p = await me();
   try {
-    await db.transaction((tx) =>
+    await withRequestContext(db, { userId: p.userId, roles: p.roles }, (tx) =>
       adm.registerOrganisation(tx as never, p.userId, {
         type: s(f, "type") as "employer", legalName: s(f, "legalName"), tradingName: s(f, "tradingName"),
         registrationNumber: s(f, "registrationNumber"), countryCode: s(f, "countryCode"),

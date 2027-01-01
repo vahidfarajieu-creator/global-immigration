@@ -19,7 +19,7 @@ const schema = z.object({
   S3_ACCESS_KEY_ID: z.string().optional(),
   S3_SECRET_ACCESS_KEY: z.string().optional(),
 
-  /** Development only: store uploaded files in this folder when no S3 bucket is configured. */
+  /** Store uploaded files (encrypted) in this folder on the server when no S3 bucket is configured. */
   LOCAL_STORAGE_DIR: z.string().optional(),
   /** Development only: accept uploads without a virus scan when ClamAV is not configured. Ignored in production. */
   DEV_SKIP_VIRUS_SCAN: z.enum(["true", "false"]).default("false"),
@@ -64,7 +64,7 @@ export function serverEnv(source: Record<string, string | undefined> = process.e
 /** Feature availability derived from configuration, used to show "pending integration" honestly in the UI. */
 export function integrationStatus(env: ServerEnv) {
   return {
-    storage: Boolean(env.S3_ENDPOINT && env.S3_BUCKET && env.S3_ACCESS_KEY_ID && env.S3_SECRET_ACCESS_KEY),
+    storage: Boolean((env.S3_ENDPOINT && env.S3_BUCKET && env.S3_ACCESS_KEY_ID && env.S3_SECRET_ACCESS_KEY) || env.LOCAL_STORAGE_DIR),
     malwareScan: Boolean(env.CLAMAV_HOST),
     email: Boolean(env.SMTP_URL),
     sms: env.SMS_PROVIDER !== "none" && Boolean(env.SMS_API_KEY),
