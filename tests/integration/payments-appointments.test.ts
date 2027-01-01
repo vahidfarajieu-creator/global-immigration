@@ -69,6 +69,7 @@ d("payments and appointments", () => {
     await expect(as(C1, ["client"], (tx) => ap.setStatus(tx, C1, id!, "confirmed"))).rejects.toThrow("not_allowed");
     await as(PRO, ["immigration_professional"], (tx) => ap.setStatus(tx, PRO, id!, "confirmed", "https://meet.example.test/abc"));
     await expect(as(C2, ["client"], (tx) => ap.setStatus(tx, C2, id!, "cancelled"))).rejects.toThrow("not_found");
+    await expect(as(C1, ["client"], (tx) => ap.setStatus(tx, C1, id!, "cancelled", "https://evil.example.test/x"))).rejects.toThrow("not_allowed");
     await as(C1, ["client"], (tx) => ap.setStatus(tx, C1, id!, "cancelled"));
     await expect(as(C1, ["client"], (tx) => ap.setStatus(tx, C1, id!, "confirmed"))).rejects.toThrow("not_allowed");
     expect(await as(C2, ["client"], (tx) => ap.freeSlots(tx, proId, NOW, 7))).toHaveLength(2);

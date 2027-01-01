@@ -99,6 +99,13 @@
       "when": 1798800326437,
       "tag": "0013_ai_assistant",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798800872953,
+      "tag": "0014_security_hardening",
+      "breakpoints": true
     }
   ]
 }
