@@ -7,6 +7,11 @@ import { LOCALES, type Locale } from "@/i18n/locales";
 import { asPublic } from "@/lib/server/db-context";
 import { localisedMetadata } from "@/lib/seo";
 import { getPublicProfile } from "@/modules/professionals/service";
+import { ActionForm } from "@/components/forms/action-form";
+import { currentPrincipal } from "@/lib/server/session";
+import { freeSlots } from "@/modules/appointments/service";
+import { bookAction } from "../../account/billing-actions";
+import { billingErrors } from "../../account/billing-errors";
 
 export const dynamic = "force-dynamic";
 const SLUG = /^[a-z0-9-]{3,160}$/;
@@ -35,6 +40,10 @@ export default async function ProfessionalPage({ params }: { params: Promise<{ l
   const bio = (p.bio ?? {}) as Record<string, string>;
   const text = bio[locale] || bio.fa || bio.en || "";
   const specialisms = (p.specialisms ?? []) as string[];
+  const tb = await getTranslations("billing");
+  const slots = await asPublic((tx) => freeSlots(tx, p.id));
+  const signedIn = !!(await currentPrincipal());
+  const slotLabel = (d: Date) => formatDate(d, locale, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Tehran" });
   return (
     <>
       <PageHero eyebrow={`✓ ${t("verified")}`} title={p.name} lead={p.verifiedAt ? t("verifiedOn", { date: formatDate(p.verifiedAt, locale) }) : null} />
@@ -80,6 +89,22 @@ export default async function ProfessionalPage({ params }: { params: Promise<{ l
               <ul>{p.languages.map((l) => <li key={l.code}>{lang.of(l.code) ?? l.code} · {t(`proficiency.${l.proficiency}`)}</li>)}</ul>
             </div>
           )}
+          <div id="book" className="space-y-3 border-t border-line pt-6">
+            <h2 className="font-semibold">{tb("book.title")}</h2>
+            {slots.length === 0 ? <p className="text-muted">{tb("book.none")}</p> : !signedIn ? (
+              <a href={`/${locale}/login`} className="text-gold-deep underline underline-offset-4">{tb("book.signIn")}</a>
+            ) : (
+              <ActionForm action={bookAction} submit={tb("book.submit")} errors={await billingErrors()} doneText={tb("book.done")} replace className="grid gap-3">
+                <input type="hidden" name="professionalId" value={p.id} />
+                <label className="grid gap-1">{tb("book.pick")}
+                  <select name="slot" required className="rounded-[var(--radius-sm)] border border-line bg-paper px-3 py-2">
+                    {slots.slice(0, 60).map((x) => <option key={x.startsAt.toISOString()} value={x.startsAt.toISOString()}>{slotLabel(x.startsAt)}</option>)}
+                  </select>
+                </label>
+                <p className="text-xs text-muted">{tb("book.note")}</p>
+              </ActionForm>
+            )}
+          </div>
           <a href={`/${locale}/contact`} className="block rounded-[var(--radius-sm)] bg-ink px-4 py-3 text-center font-medium text-paper hover:bg-charcoal">{t("contactCta")}</a>
         </aside>
       </Container>

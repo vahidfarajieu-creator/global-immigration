@@ -296,17 +296,17 @@ export async function leaveOrganisation(db: DbLike, userId: string, memberId: st
 
 // ---------- Platform staff ----------
 
-function requireFinance(actor: Actor) {
+export function requireFinance(actor: Actor) {
   if (!can(actor.roles, "invoice:manage") && !actor.roles.includes("super_admin") && !actor.roles.includes("platform_admin")) throw new ForbiddenError("invoice:manage");
 }
 
-const invoiceInput = z.object({
+export const invoiceInput = z.object({
   currency: z.string().trim().toUpperCase().length(3),
   taxRate: z.coerce.number().min(0).max(1).default(0),
   dueDays: z.coerce.number().int().min(0).max(120).default(14),
   items: z.array(z.object({ description: z.string().trim().min(2).max(300), quantity: z.coerce.number().positive().max(10000), unitAmount: z.coerce.number().positive().max(1e14) })).min(1).max(20),
 });
-const money = (n: number) => (Math.round(n * 100) / 100).toFixed(2);
+export const money = (n: number) => (Math.round(n * 100) / 100).toFixed(2);
 
 /** Finance staff create a corporate invoice as a draft; issuing it makes it visible to the employer. */
 export async function createOrgInvoice(db: DbLike, actor: Actor, orgId: string, input: z.input<typeof invoiceInput>) {

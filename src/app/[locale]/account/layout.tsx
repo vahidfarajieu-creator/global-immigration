@@ -18,6 +18,8 @@ export default async function AccountLayout({ children, params }: { children: Re
     { href: `/${locale}/account`, label: t("nav.overview") },
     { href: `/${locale}/account/cases`, label: t("nav.cases") },
     { href: `/${locale}/account/documents`, label: t("nav.documents") },
+    { href: `/${locale}/account/appointments`, label: t("nav.appointments") },
+    { href: `/${locale}/account/invoices`, label: t("nav.invoices") },
     { href: `/${locale}/account/records`, label: t("nav.records") },
     { href: `/${locale}/account/privacy`, label: t("nav.privacy") },
     { href: `/${locale}/account/security`, label: t("nav.security") },

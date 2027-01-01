@@ -253,7 +253,8 @@
     "myAccount": "My account",
     "dataRequests": "Data requests",
     "cases": "Cases",
-    "professionals": "Professionals"
+    "professionals": "Professionals",
+    "invoices": "Finance"
   },
   "intel": {
     "countries": "Countries",
@@ -429,7 +430,9 @@
       "professional": "Professional profile",
       "myClientCases": "My client cases",
       "employer": "Employer portal",
-      "notifications": "Notifications"
+      "notifications": "Notifications",
+      "appointments": "Appointments",
+      "invoices": "Invoices"
     },
     "emailOff": {
       "title": "Email is not connected yet",
@@ -1405,6 +1408,115 @@
       "explEn": "Explanation for applicants (English)",
       "blocking": "Fails the group if not met",
       "nonBlocking": "advisory"
+    }
+  },
+  "billing": {
+    "invoices": {
+      "title": "Invoices",
+      "none": "No invoices have been issued to you yet.",
+      "number": "Number",
+      "date": "Issued",
+      "total": "Total",
+      "due": "Due",
+      "status": "Status",
+      "pay": "Pay online",
+      "payOffline": "Pay by bank transfer; contact the office",
+      "note": "Online payment goes through the Zarinpal gateway and is available for invoices in Rial only. Your card details are never stored here."
+    },
+    "payment": {
+      "succeeded": "Payment received.",
+      "failed": "The payment could not be confirmed. If money left your account, the bank returns it within 72 hours.",
+      "cancelled": "The payment was cancelled.",
+      "ref": "Reference: {ref}"
+    },
+    "status": {
+      "draft": "Draft",
+      "issued": "Issued",
+      "partially_paid": "Partly paid",
+      "paid": "Paid",
+      "void": "Void",
+      "refunded": "Refunded"
+    },
+    "appointments": {
+      "title": "Appointments",
+      "none": "No appointments yet.",
+      "withPro": "With {name}",
+      "withClient": "Client: {email}",
+      "join": "Join the online meeting",
+      "confirm": "Confirm",
+      "meetingUrl": "Meeting link (optional)",
+      "complete": "Mark completed",
+      "noShow": "Client didn't attend",
+      "cancel": "Cancel"
+    },
+    "appointmentStatus": {
+      "requested": "Awaiting confirmation",
+      "confirmed": "Confirmed",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "no_show": "No-show"
+    },
+    "hours": {
+      "title": "Weekly hours",
+      "lead": "Clients can book 30-minute slots only within these hours (Tehran time).",
+      "day": "Day",
+      "from": "From",
+      "to": "To",
+      "add": "Add",
+      "remove": "Remove"
+    },
+    "weekday": {
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday",
+      "7": "Sunday"
+    },
+    "book": {
+      "title": "Book a consultation",
+      "none": "No free times are listed yet.",
+      "signIn": "Sign in to book",
+      "pick": "Choose a time (Tehran time)",
+      "submit": "Request this time",
+      "done": "Your request was sent. Once the adviser confirms, you'll see it under Appointments in your account.",
+      "note": "The time is final once the adviser confirms it."
+    },
+    "errors": {
+      "invalid_input": "Please check what you entered.",
+      "not_found": "Not found.",
+      "not_payable": "This invoice can't be paid.",
+      "currency_not_online": "This invoice is in a foreign currency and is paid by bank transfer.",
+      "gateway_failed": "Couldn't reach the payment gateway. Please try again shortly.",
+      "verify_failed": "The payment couldn't be confirmed.",
+      "rate_limited": "Too many attempts. Please try again later.",
+      "slot_taken": "That time is no longer free. Please pick another.",
+      "not_allowed": "That isn't allowed.",
+      "no_client": "Please complete your client profile first.",
+      "in_past": "That time has passed.",
+      "sign_in": "Please sign in first."
+    },
+    "desk": {
+      "title": "Finance desk",
+      "saved": "Saved.",
+      "new": "New invoice for a client",
+      "email": "Client email",
+      "description": "Service",
+      "amount": "Amount",
+      "currency": "Currency",
+      "issueNow": "Issue now",
+      "create": "Create invoice",
+      "all": "All invoices",
+      "billTo": "Billed to",
+      "reference": "Transfer reference",
+      "record": "Record payment",
+      "errors": {
+        "invalid_input": "Please check the details.",
+        "not_found": "No client with that email.",
+        "not_payable": "That amount isn't allowed for this invoice.",
+        "forbidden": "You don't have access."
+      }
     }
   }
 }
