@@ -20,10 +20,10 @@ export default async function AdminHome({ params }: { params: Promise<{ locale: 
   return (
     <div className="space-y-8">
       <PageTitle title={t("home.title")} lead={t("home.lead")} />
-      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
         {queue.map((q) => (
           <li key={q.key}>
-            <a href={`/${locale}/admin${q.href}`} className="flex h-full items-center gap-4 rounded-[var(--radius-md)] border border-line bg-paper p-5 shadow-sm transition hover:border-gold hover:shadow-md">
+            <a href={`/${locale}/admin${q.href}`} className="flex h-full flex-col gap-3 rounded-[var(--radius-md)] border border-line bg-paper p-4 shadow-sm sm:flex-row sm:items-center sm:gap-4 sm:p-5 transition hover:border-gold hover:shadow-md">
               <Icon name={ICON[q.key] ?? "info"} className={`h-11 w-11 shrink-0 rounded-xl p-2.5 ${q.n > 0 ? (URGENT.has(q.key) ? "bg-danger/10 text-danger" : "bg-ink text-gold") : "bg-sky text-muted"}`} />
               <span className="min-w-0"><span className="block text-2xl font-bold">{formatNumber(q.n, locale)}</span><span className="block text-sm text-muted">{t(`home.queue.${q.key}`)}</span></span>
             </a>

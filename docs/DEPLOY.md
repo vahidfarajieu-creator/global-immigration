@@ -14,8 +14,8 @@ sudo bash gi-release/deploy/setup.sh --domain app.amitisazar.com --email you@exa
 sudo gi-create-admin you@example.com
 ```
 The script installs PostgreSQL, Nginx and HTTPS (Let's Encrypt), creates all secrets once in `/etc/gi/gi.env`,
-runs the database migrations, starts the `gi` service, and sets up a nightly backup (03:30) and the daily permit
-reminders (08:00). Running it again with a newer release upgrades the site and keeps data and secrets.
+runs the database migrations, starts the `gi` service, and sets up a nightly backup (03:30) and the scheduled jobs
+(`/etc/cron.d/gi-jobs`: hourly, daily, and the weekly check of the official immigration pages). Running it again with a newer release upgrades the site and keeps data and secrets.
 
 ## تنظیمات بعدی / Settings to fill in later
 Edit `/etc/gi/gi.env`, then `sudo systemctl restart gi`:
@@ -29,7 +29,8 @@ Edit `/etc/gi/gi.env`, then `sudo systemctl restart gi`:
 ## بررسی / Checks
 - `curl -s http://127.0.0.1:3000/api/health` on the server → `ok`
 - Logs: `journalctl -u gi -n 100`
-- Backups: `/var/backups/gi` (copy them off the server too)
+- Scheduled jobs: `/var/log/gi/jobs.log`
+- Backups: `/var/backups/gi`, see [OPERATIONS.md](OPERATIONS.md)
 
 ## Building a release
 `bash scripts/build-release.sh /tmp/gi-build` → `/tmp/gi-build/gi-release.tar.gz` (Next.js standalone server, migrations,

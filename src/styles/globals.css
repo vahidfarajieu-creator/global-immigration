@@ -9,7 +9,7 @@
   --color-charcoal: #113a72;     /* lighter blue for panels on blue */
   --color-gold: #c6a45c;
   --color-gold-light: #e3cd98;
-  --color-gold-deep: #8a6d2f;    /* gold text on light backgrounds: 4.9:1 on warm white (AA) */
+  --color-gold-deep: #785d24;    /* gold text on light backgrounds; passes AA (4.5:1) on white, sky and gold tints */
   --color-paper: #ffffff;
   --color-warm: #f4f6fa;         /* cool paper */
   --color-sky: #e8eef8;          /* pale blue band */

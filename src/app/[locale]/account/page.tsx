@@ -7,6 +7,8 @@ import { formatDate, formatNumber } from "@/i18n/format";
 import { LOCALES, LOCALE_CODES, type Locale } from "@/i18n/locales";
 import { requireUser } from "@/lib/server/session";
 import { getAccount, listSessions } from "@/modules/identity/accounts";
+import { Icon } from "@/components/ui/icon";
+import { myToday } from "@/modules/platform/today";
 import { dashboardSummary } from "@/modules/clients/service";
 import { asCurrentUser } from "@/lib/server/db-context";
 import { changePasswordAction, profileAction, revokeSessionAction } from "./actions";
@@ -16,15 +18,32 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   setRequestLocale(locale);
   const p = await requireUser(locale);
-  const [a, sessions, errors, summary] = await Promise.all([getAccount(db, p.userId), listSessions(db, p.userId), accountErrors(), asCurrentUser((tx) => dashboardSummary(tx, p.userId))]);
+  const [a, sessions, errors, summary, today] = await Promise.all([getAccount(db, p.userId), listSessions(db, p.userId), accountErrors(), asCurrentUser((tx) => dashboardSummary(tx, p.userId)), asCurrentUser((tx) => myToday(tx, p.userId))]);
   const t = await getTranslations("account");
+  const cards: { icon: string; href: string; title: string; text: string; on: boolean }[] = [
+    { icon: "chat", href: "messages", title: t("nav.messages"), text: today.messages ? t("today.messages", { n: formatNumber(today.messages, locale) }) : t("today.noMessages"), on: today.messages > 0 },
+    { icon: "source", href: "cases", title: t("nav.documents"), text: today.documents ? t("today.documents", { n: formatNumber(today.documents, locale) }) + (today.documentsDue ? ` · ${t("today.due", { date: formatDate(today.documentsDue, locale, { dateStyle: "medium" }) })}` : "") : t("today.noDocuments"), on: today.documents > 0 },
+    { icon: "calendar", href: "appointments", title: t("nav.appointments"), text: today.nextAppointment ? formatDate(today.nextAppointment, locale, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Tehran" }) : t("today.noAppointment"), on: !!today.nextAppointment },
+    { icon: "coins", href: "invoices", title: t("nav.invoices"), text: today.unpaid ? t("today.unpaid", { n: formatNumber(today.unpaid, locale) }) : t("today.noUnpaid"), on: today.unpaid > 0 },
+  ];
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-[family-name:var(--font-display)] text-3xl">{t("overview.title")}</h1>
+        <h1 className="text-2xl font-bold md:text-3xl">{t("overview.title")}</h1>
         <p className="mt-2 text-sm text-muted">{t("overview.since", { date: formatDate(a.createdAt, locale) })}</p>
       </div>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid gap-4 sm:grid-cols-2">
+        {cards.map((c) => (
+          <li key={c.href}>
+            <a href={`/${locale}/account/${c.href}`} className={`flex h-full items-center gap-4 rounded-[var(--radius-md)] border bg-paper p-5 shadow-sm transition hover:border-gold hover:shadow-md ${c.on ? "border-gold/60" : "border-line"}`}>
+              <Icon name={c.icon} className={`h-12 w-12 shrink-0 rounded-2xl p-3 ${c.on ? "bg-ink text-gold" : "bg-sky text-muted"}`} />
+              <span className="min-w-0"><span className="block font-bold">{c.title}</span><span className={`mt-0.5 block text-sm leading-6 ${c.on ? "font-medium text-gold-deep" : "text-muted"}`}>{c.text}</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <h2 className="text-lg font-bold">{t("dash.recordsTitle")}</h2>
+      <ul className="!mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
           { href: "records", label: t("dash.nationalities"), n: summary.nationalities },
           { href: "records", label: t("dash.addresses"), n: summary.addresses },
@@ -32,9 +51,9 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
           { href: "organisation", label: t("dash.organisations"), n: summary.organisations },
         ].map((c) => (
           <li key={c.label}>
-            <a href={`/${locale}/account/${c.href}`} className="block rounded-[var(--radius-md)] border border-line bg-paper p-5 hover:border-gold">
+            <a href={`/${locale}/account/${c.href}`} className="block rounded-[var(--radius-md)] border border-line bg-paper p-4 shadow-sm hover:border-gold">
               <p className="text-sm text-muted">{c.label}</p>
-              <p className="mt-2 font-[family-name:var(--font-display)] text-3xl">{formatNumber(c.n, locale)}</p>
+              <p className="mt-1 text-2xl font-bold">{formatNumber(c.n, locale)}</p>
             </a>
           </li>
         ))}

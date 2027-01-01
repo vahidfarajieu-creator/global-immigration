@@ -636,11 +636,22 @@
       "addresses": "Addresses",
       "family": "Family members",
       "organisations": "Organisations",
-      "start": "Start by adding your details:"
+      "start": "Start by adding your details:",
+      "recordsTitle": "My details"
     },
     "registerOff": {
       "title": "Sign-up is closed for now",
       "body": "New accounts can't be created at the moment. Please write to us from the contact page."
+    },
+    "today": {
+      "messages": "{n} new",
+      "noMessages": "No new messages",
+      "documents": "{n} requested from you",
+      "due": "by {date}",
+      "noDocuments": "Nothing requested",
+      "noAppointment": "Nothing booked",
+      "unpaid": "{n} unpaid",
+      "noUnpaid": "Nothing to pay"
     }
   },
   "emails": {

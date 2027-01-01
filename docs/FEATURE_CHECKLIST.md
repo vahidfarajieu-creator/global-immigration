@@ -61,7 +61,7 @@ Nothing is marked integrated or complete unless it has been run and tested.
 | Public route page: content, requirements, fees with source and effective date, sources with check dates, version, disclaimer, JSON-LD citations | ✓ | ✓ | ✓ | | | E2E step 7 |
 | Country page links published routes and shows the verified profile summary | ✓ | ✓ | ✓ | | | E2E step 7 |
 | Sitemap lists verified published routes | ✓ | | ✓ | | | `src/app/sitemap.ts` |
-| Source monitor: fetches official pages, detects changes by hash, marks source and route "needs re-verification", audit entry | ✓ | ✓ | | | | unit-tested with a fake fetcher; `npm run` via `scripts/check-sources.ts` |
+| Source monitor: fetches official pages, detects changes by hash, marks source and route "needs re-verification", audit entry | ✓ | ✓ | | | | unit-tested with a fake fetcher; weekly job `ops/jobs.mjs sources` |
 | Source monitor scheduled on the server | | | | | ✓ | needs a cron job and a host that can reach foreign government sites (many are blocked from Iran) |
 | Eligibility rules editor | | | | ✓ | | Phase 5 (eligibility engine) |
 | Actual country and route data | | | | | ✓ | entered by qualified editors and verified by a compliance reviewer; no data is invented |
@@ -154,7 +154,7 @@ Nothing is marked integrated or complete unless it has been run and tested.
 |---|---|---|---|---|---|---|
 | HR dashboard for verified employers: employees, permits, shared cases, invoices | ✓ | ✓ | | | | `tests/integration/employer.test.ts` |
 | Invitations by email (HR admin, HR viewer, employee); accept, revoke, change role, remove, leave | ✓ | ✓ | | | | integration |
-| Right-to-work permits with expiry tracking; reminders at 90/60/30/7/0 days, each sent once | ✓ | ✓ | | | | integration; daily job `ops/send-reminders.mjs` (cron in `deploy/setup.sh`) |
+| Right-to-work permits with expiry tracking; reminders at 90/60/30/7/0 days, each sent once | ✓ | ✓ | | | | integration; daily job `ops/jobs.mjs` (cron in `deploy/setup.sh`) |
 | Employees choose whether HR sees their case (consent); HR sees nothing without it | ✓ | ✓ | | | | integration (RLS `clients_employer_read`) |
 | Corporate invoices, visible to HR once issued | ✓ | ✓ | | | | integration |
 | Reminder emails delivered | | | | | ✓ | SMTP relay |
@@ -176,7 +176,7 @@ Nothing is marked integrated or complete unless it has been run and tested.
 | Foreign-currency invoices paid by bank transfer and recorded by finance | ✓ | ✓ | | | | integration |
 | Finance desk: create and issue client invoices, record payments | ✓ | ✓ | | | | integration |
 | Weekly hours, 30-minute slots in Tehran time, booking without double booking, confirm with meeting link, cancel, complete, no-show | ✓ | ✓ | ✓ | | | integration + E2E |
-| Refunds with two-person approval | | | | ✓ | | table and rule exist; screens to follow |
+| Refunds with two-person approval | ✓ | ✓ | ✓ | | | `operations.test.ts`, `tests/e2e/operations-flow.mjs` |
 
 ## Phase 11: AI assistant
 
@@ -202,7 +202,7 @@ Nothing is marked integrated or complete unless it has been run and tested.
 |---|---|---|---|---|---|---|
 | Dependencies upgraded; `npm audit` clean | ✓ | ✓ | | | | 2027-01-01 |
 | Review fixes: meeting link only set by the professional, busy times only for listed professionals, CSP allows only Zarinpal as a form target | ✓ | ✓ | | | | migration 0014, integration |
-| 160 unit and integration tests; production build; browser E2E of booking, payment and assistant | ✓ | ✓ | ✓ | | | |
+| Unit and integration tests; production build; browser E2E of booking, payment and assistant | ✓ | ✓ | ✓ | | | |
 | Shared rate limits across several app instances | | | | ✓ | | Redis store |
 
 ## Phase 14: deployment
@@ -213,8 +213,30 @@ Nothing is marked integrated or complete unless it has been run and tested.
 | Repeatable release build | ✓ | ✓ | | | | `scripts/build-release.sh` |
 | Live deployment | | | | | ✓ | cloud server and web address |
 
-## Later phases
-All other spec features are **P (pending)**. External blockers already known:
+## Completed after comparing the build with the original plan (2027-01-01)
+
+Found missing or partly done, and built. I = implemented, T = tested against PostgreSQL, Int = used in a real browser.
+
+| Feature | I | T | Int | Evidence |
+|---|---|---|---|---|
+| Secure messages: case, support, question to an adviser, employer; unread counts, notices, attachments from the case | ✓ | ✓ | ✓ | `operations.test.ts`, `operations-flow.mjs` |
+| Staff desk with live work queue; clients, documents, sources, appointments across all cases | ✓ | ✓ | ✓ | `operations.test.ts`, `all-pages.mjs` |
+| Refunds, commissions, tax records, service catalogue and price plans, subscriptions, exchange rates, payment matching | ✓ | ✓ | ✓ | same |
+| Printable invoice and receipt; calendar file; adviser's own services with price and length; billing a consultation | ✓ | ✓ | ✓ | same |
+| Reports with Excel export (staff and employers) | ✓ | ✓ | ✓ | same |
+| Audit log page with chain check, security page, server error log, email log | ✓ | ✓ | ✓ | same |
+| Compliance: incidents with 72-hour clock, legal holds, retention rules, reviews | ✓ | ✓ | ✓ | same |
+| Settings (contact details, notice, open/close booking and sign-up, rates), texts and translation with approval | ✓ | ✓ | ✓ | same |
+| Nine assistants: public, route research, eligibility explanation, document checklist, document completeness, translation, case summary, letter drafts, employer | ✓ | ✓ | ✓ | same; written answers need an AI endpoint |
+| Eligibility: goal, nationality, residence, occupation; checks by HR for employees | ✓ | ✓ | ✓ | `jobs.test.ts` |
+| Scheduled jobs: unread messages, appointment, permit and licence reminders, subscriptions, retention, payments, official sources | ✓ | ✓ | | `jobs.test.ts` |
+| New design for the public site and signed-in areas; anonymous page counts | ✓ | ✓ | ✓ | `all-pages.mjs` |
+| Accessibility (WCAG 2.1 AA, automatic checks), security and speed checks | ✓ | | ✓ | `quality.mjs` |
+| Guides: operations and incidents, security, addresses, staff guide in Persian | ✓ | | | `docs/` |
+
+Deliberately not done: the other languages of the plan (Vahid: Persian and English for now), a shared rate-limit store (only needed with several servers), SMS (needs a provider account), an outside penetration test.
+
+## Waiting for someone outside the code
 
 | Feature | Blocker |
 |---|---|

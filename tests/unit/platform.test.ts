@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseAnswer, OBJECTIVES, QUESTIONS } from "@/modules/eligibility/questions";
+import { validatePasswordStrength } from "@/modules/identity/password";
 import { scrubError, scrubPath } from "@/modules/platform/scrub";
 import { flatten, placeholders, type Tree } from "@/modules/platform/translations";
 import { viewPath } from "@/modules/platform/views";
@@ -49,5 +50,12 @@ describe("eligibility answers", () => {
     expect(parseAnswer(q("nationality"), "XX")).toBeUndefined();
     expect(OBJECTIVES.every((o) => parseAnswer(q("objective"), o) === o)).toBe(true);
     expect(parseAnswer(q("occupation"), "astronaut")).toBeUndefined();
+  });
+});
+
+describe("password rules", () => {
+  it("refuses long passwords that are still easy to guess, and accepts ordinary passphrases", () => {
+    for (const pw of ["Password12345", "qwertyuiop12", "123456789012", "abcabcabcabcabc", "GlobalImmigration1", "AmitisAzar1405"]) expect(validatePasswordStrength(pw), pw).toBe("too_simple");
+    for (const pw of ["booking passphrase 2027", "Release-Test-Passw0rd-9", "چای سبز با نان داغ"]) expect(validatePasswordStrength(pw), pw).toBeNull();
   });
 });

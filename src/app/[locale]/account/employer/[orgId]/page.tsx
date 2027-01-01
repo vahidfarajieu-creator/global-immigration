@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ActionForm } from "@/components/forms/action-form";
 import { Section, Select, TextArea } from "@/components/admin/inputs";
-import { Hidden, inputClass, Labeled, OpsFlash } from "@/components/admin/ui";
+import { DataTable, Hidden, inputClass, Labeled, OpsFlash } from "@/components/admin/ui";
 import { RunView } from "@/components/assistants/run-view";
 import { ConversationList } from "@/components/messages/conversation-list";
 import { Button, buttonClass } from "@/components/ui/button";
@@ -12,6 +12,7 @@ import { formatDate, formatNumber } from "@/i18n/format";
 import { LOCALES, type Locale } from "@/i18n/locales";
 import { asCurrentUser } from "@/lib/server/db-context";
 import { requireUser } from "@/lib/server/session";
+import { countryOptions } from "@/lib/geo/countries";
 import { startAction } from "@/lib/server/message-actions";
 import { loadRun } from "@/modules/ai/assistants";
 import { checkableCountries, orgAssessments } from "@/modules/eligibility/service";
@@ -98,25 +99,12 @@ export default async function EmployerDashboard({ params, searchParams }: { para
       <Section title={t("permits.title")}>
         <p className="mb-4 text-sm leading-7 text-muted">{t("permits.intro")}</p>
         {permits.length === 0 ? <p className="text-sm text-muted">{t("permits.none")}</p> : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="text-start text-xs text-muted"><tr><th className="py-2 text-start">{t("permits.person")}</th><th className="text-start">{t("permits.type")}</th><th className="text-start">{t("permits.country")}</th><th className="text-start">{t("permits.expires")}</th><th className="text-start">{t("permits.state")}</th><th /></tr></thead>
-              <tbody className="divide-y divide-line">
-                {permits.map((pm) => (
-                  <tr key={pm.id}>
-                    <td className="py-2">{pm.name ?? <span dir="ltr">{pm.email}</span>}</td>
-                    <td>{t(`permitTypes.${pm.permitType}`)}</td>
-                    <td>{region.of(pm.countryCode) ?? pm.countryCode}</td>
-                    <td>{formatDate(pm.expiresOn, locale)}</td>
-                    <td><span className={`px-2 py-0.5 text-xs ${STATE_CLASS[pm.state]}`}>{t(`states.${pm.state}`, { days: Math.abs(pm.daysLeft) })}</span></td>
-                    <td className="text-end">{manager && (
-                      <ActionForm action={deletePermitAction} submit={t("remove")} errors={errors} variant="secondary" className="inline">{base}{hidden("id", pm.id)}</ActionForm>
-                    )}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <DataTable empty="" head={[t("permits.person"), t("permits.type"), t("permits.country"), t("permits.expires"), t("permits.state"), ""]}
+            rows={permits.map((pm) => ({ key: pm.id, cells: [
+              pm.name ?? <span key="e" dir="ltr">{pm.email}</span>, t(`permitTypes.${pm.permitType}`), region.of(pm.countryCode) ?? pm.countryCode, formatDate(pm.expiresOn, locale),
+              <span key="s" className={`inline-block rounded-full px-3 py-0.5 text-xs font-medium ${STATE_CLASS[pm.state]}`}>{t(`states.${pm.state}`, { days: formatNumber(Math.abs(pm.daysLeft), locale) })}</span>,
+              manager ? <ActionForm key="a" action={deletePermitAction} submit={t("remove")} errors={errors} variant="secondary" className="flex justify-end">{base}{hidden("id", pm.id)}</ActionForm> : null,
+            ] }))} />
         )}
         {manager && employees.length > 0 && (
           <div className="mt-6 border-t border-line pt-6">
@@ -125,7 +113,7 @@ export default async function EmployerDashboard({ params, searchParams }: { para
               {base}
               <Select label={t("permits.person")} name="memberId">{employees.map((m) => <option key={m.id} value={m.id}>{m.name ?? m.email}</option>)}</Select>
               <Select label={t("permits.type")} name="permitType">{em.PERMIT_TYPES.map((k) => <option key={k} value={k}>{t(`permitTypes.${k}`)}</option>)}</Select>
-              <Field label={t("permits.country")} name="countryCode" required maxLength={2} dir="ltr" hint={t("permits.countryHint")} />
+              <Select label={t("permits.country")} name="countryCode" required defaultValue=""><option value="">—</option>{countryOptions(LOCALES[locale].intl).map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</Select>
               <Field label={t("permits.expires")} name="expiresOn" type="date" required dir="ltr" />
               <Field label={t("permits.note")} name="note" maxLength={500} className="md:col-span-2" />
             </ActionForm>

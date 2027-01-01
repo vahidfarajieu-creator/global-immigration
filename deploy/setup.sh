@@ -127,6 +127,7 @@ fi
 step "Daily backup"
 install -m 750 "$REL/deploy/backup.sh" /usr/local/bin/gi-backup
 install -m 750 "$REL/deploy/create-admin.sh" /usr/local/bin/gi-create-admin
+install -m 750 "$REL/deploy/restore.sh" /usr/local/bin/gi-restore
 echo "30 3 * * * root /usr/local/bin/gi-backup >> /var/log/gi-backup.log 2>&1" > /etc/cron.d/gi-backup
 rm -f /etc/cron.d/gi-reminders
 install -m 755 "$REL/deploy/run-job.sh" /usr/local/bin/gi-job
