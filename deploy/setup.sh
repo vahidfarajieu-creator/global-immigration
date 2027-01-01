@@ -54,7 +54,14 @@ MAIL_FROM="GLOBAL IMMIGRATION <no-reply@$DOMAIN>"
 # Fill in later, then: sudo systemctl restart gi
 SMTP_URL=
 SMS_PROVIDER=none
-PAYMENT_PROVIDER=none
+# Online payments: your Zarinpal merchant ID (leave empty to keep online payment off)
+PAYMENT_PROVIDER=zarinpal
+ZARINPAL_MERCHANT_ID=
+ZARINPAL_SANDBOX=false
+# AI assistant: any OpenAI-compatible endpoint. Empty = "official sources" mode (no model)
+AI_BASE_URL=
+AI_API_KEY=
+AI_MODEL=
 ENV
   chown root:gi "$ENVF"; chmod 640 "$ENVF"
   NEW_DB=1
@@ -121,6 +128,11 @@ step "Daily backup"
 install -m 750 "$REL/deploy/backup.sh" /usr/local/bin/gi-backup
 install -m 750 "$REL/deploy/create-admin.sh" /usr/local/bin/gi-create-admin
 echo "30 3 * * * root /usr/local/bin/gi-backup >> /var/log/gi-backup.log 2>&1" > /etc/cron.d/gi-backup
+cat > /etc/cron.d/gi-reminders <<'CRON'
+# Permit expiry reminders for employers, every morning at 08:00 server time
+0 8 * * * gi cd /opt/gi/current && set -a && . /etc/gi/gi.env && set +a && ./node/bin/node ops/send-reminders.mjs >> /var/log/gi/reminders.log 2>&1
+CRON
+install -d -o gi -g gi -m 750 /var/log/gi
 /usr/local/bin/gi-backup
 
 step "Firewall"
