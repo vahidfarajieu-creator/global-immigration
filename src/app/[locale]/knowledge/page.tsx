@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Card, Heading } from "@/components/ui/card";
-import { Notice } from "@/components/ui/notice";
+import { buttonClass } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { EmptyState } from "@/components/ui/notice";
 import { Container, PageHero } from "@/components/content/page-shell";
 import { asPublic } from "@/lib/server/db-context";
 import { listPublished } from "@/modules/content/service";
 import { localisedMetadata } from "@/lib/seo";
-import { formatDate } from "@/i18n/format";
 import type { Locale } from "@/i18n/locales";
 
 export const dynamic = "force-dynamic";
@@ -22,22 +22,24 @@ export default async function ListPage({ params }: { params: Promise<{ locale: L
   setRequestLocale(locale);
   const t = await getTranslations("listing");
   const tc = await getTranslations("common");
+  const tn = await getTranslations("nav");
   const items = await asPublic((tx) => listPublished(tx, "knowledge", locale));
   return (
     <>
       <PageHero title={t("knowledge.title")} lead={t("knowledge.lead")} />
       <Container className="py-16">
         {items.length === 0 ? (
-          <Notice title={tc("emptyTitle")}>{t("knowledge.empty")}</Notice>
+          <EmptyState icon="book" title={tc("emptyTitle")} action={<a href={`/${locale}/contact`} className={buttonClass("primary", "md", "rounded-full")}>{tn("contact")}</a>}>{t("knowledge.empty")}</EmptyState>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {items.map((a) => (
               <a key={a.articleId} href={`/${locale}/knowledge/${a.slug}`} className="group">
-                <Card className="h-full transition-colors group-hover:border-gold">
-                  {null}
-                  <Heading as="h3" className="mt-2">{a.title}</Heading>
-                  {a.summary && <p className="mt-3 text-sm text-muted">{a.summary}</p>}
-                </Card>
+                <div className="flex h-full flex-col rounded-[var(--radius-md)] border border-line bg-paper p-6 shadow-sm transition group-hover:-translate-y-0.5 group-hover:border-gold group-hover:shadow-md">
+                  <Icon name="book" className="mb-5 h-12 w-12 rounded-2xl bg-ink p-3 text-gold" />
+                  <h2 className="text-lg font-bold">{a.title}</h2>
+                  {a.summary && <p className="mt-2 leading-7 text-muted">{a.summary}</p>}
+                  <span className="mt-auto pt-5 text-sm font-semibold text-gold-deep">{tc("readMore")} <span aria-hidden="true">{locale === "fa" ? "←" : "→"}</span></span>
+                </div>
               </a>
             ))}
           </div>

@@ -39,7 +39,7 @@ export default async function UserPage({ params, searchParams }: { params: Promi
           {u.displayName ?? "—"} · {t(`userStatus.${u.status}`)} · {t("mfa")}: {u.mfaEnabled ? t("yes") : t("no")} · {t("created")} {formatDate(u.createdAt, locale)}
         </p>
       </div>
-      {self && <p className="border-s-2 border-gold bg-gold/5 p-3 text-sm">{t("selfNote")}</p>}
+      {self && <p className="rounded-[var(--radius-sm)] border border-gold/40 bg-[#fdf9ef] p-3 text-sm">{t("selfNote")}</p>}
       <div className="grid gap-6 lg:grid-cols-2">
         <Section title={t("roles")}>
           <ul className="divide-y divide-line border-y border-line">

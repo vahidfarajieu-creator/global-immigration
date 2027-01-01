@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Flag } from "@/components/ui/flag";
 import { Container, PageHero } from "@/components/content/page-shell";
 import { formatDate } from "@/i18n/format";
 import { LOCALES, type Locale } from "@/i18n/locales";
@@ -35,7 +36,6 @@ export default async function ProfessionalPage({ params }: { params: Promise<{ l
   if (!p) notFound();
   const t = await getTranslations("professionals");
   const region = new Intl.DisplayNames([LOCALES[locale].intl], { type: "region" });
-  const sep = LOCALES[locale].dir === "rtl" ? "، " : ", ";
   const lang = new Intl.DisplayNames([LOCALES[locale].intl], { type: "language" });
   const bio = (p.bio ?? {}) as Record<string, string>;
   const text = bio[locale] || bio.fa || bio.en || "";
@@ -46,14 +46,14 @@ export default async function ProfessionalPage({ params }: { params: Promise<{ l
   const slotLabel = (d: Date) => formatDate(d, locale, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Tehran" });
   return (
     <>
-      <PageHero eyebrow={`✓ ${t("verified")}`} title={p.name} lead={p.verifiedAt ? t("verifiedOn", { date: formatDate(p.verifiedAt, locale) }) : null} />
-      <Container className="grid gap-10 py-14 lg:grid-cols-3">
-        <div className="space-y-8 lg:col-span-2">
+      <PageHero eyebrow={t("verified")} media={<span aria-hidden="true" className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-gold bg-white/10 text-2xl font-bold text-gold-light md:h-20 md:w-20">{[...p.name.trim()][0]}</span>} title={p.name} lead={p.verifiedAt ? t("verifiedOn", { date: formatDate(p.verifiedAt, locale) }) : null} />
+      <Container className="grid items-start gap-8 py-12 lg:grid-cols-3">
+        <div className="space-y-8 rounded-[var(--radius-md)] border border-line bg-paper p-6 shadow-sm md:p-8 lg:col-span-2">
           {text && <p className="whitespace-pre-wrap text-base leading-8">{text}</p>}
           {specialisms.length > 0 && (
             <section>
               <h2 className="mb-3 text-lg font-semibold">{t("specialismsTitle")}</h2>
-              <ul className="flex flex-wrap gap-2">{specialisms.map((s) => <li key={s} className="rounded-full border border-line px-3 py-1 text-sm">{t(`specialisms.${s}`)}</li>)}</ul>
+              <ul className="flex flex-wrap gap-2">{specialisms.map((s) => <li key={s} className="rounded-full bg-sky px-4 py-1.5 text-sm font-medium">{t(`specialisms.${s}`)}</li>)}</ul>
             </section>
           )}
           {p.qualifications.length > 0 && (
@@ -64,10 +64,10 @@ export default async function ProfessionalPage({ params }: { params: Promise<{ l
           )}
           <p className="border-s-2 border-gold ps-4 text-xs leading-6 text-muted">{t("disclaimer")}</p>
         </div>
-        <aside className="space-y-6 rounded-[var(--radius-md)] border border-line bg-paper p-6 text-sm">
+        <aside className="space-y-6 rounded-[var(--radius-md)] border border-line bg-paper p-6 text-sm shadow-sm lg:sticky lg:top-24">
           <div>
             <h2 className="mb-2 font-semibold">{t("actsFor")}</h2>
-            <p>{p.countries.length ? p.countries.map((c) => region.of(c) ?? c).join(sep) : "—"}</p>
+            <ul className="space-y-2">{p.countries.map((c) => <li key={c} className="flex items-center gap-2"><Flag iso={c} className="h-5 w-7 !rounded-[3px]" />{region.of(c) ?? c}</li>)}{p.countries.length === 0 && <li>—</li>}</ul>
           </div>
           {p.registrations.length > 0 && (
             <div>
@@ -105,7 +105,7 @@ export default async function ProfessionalPage({ params }: { params: Promise<{ l
               </ActionForm>
             )}
           </div>
-          <a href={`/${locale}/contact`} className="block rounded-[var(--radius-sm)] bg-ink px-4 py-3 text-center font-medium text-paper hover:bg-charcoal">{t("contactCta")}</a>
+          <a href={`/${locale}/contact`} className="flex h-12 items-center justify-center rounded-full border border-ink/30 font-semibold hover:bg-ink hover:text-paper">{t("contactCta")}</a>
         </aside>
       </Container>
     </>

@@ -40,12 +40,12 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
         ))}
       </ul>
       {!summary.hasRecord && (
-        <p className="border-s-2 border-gold bg-gold/5 p-4 text-sm leading-7">
+        <p className="rounded-[var(--radius-sm)] border border-gold/40 bg-[#fdf9ef] p-4 text-sm leading-7">
           {t("dash.start")} <a className="text-gold-deep underline" href={`/${locale}/account/records`}>{t("nav.records")}</a>
         </p>
       )}
       {!a.mfaEnabled && (
-        <p className="border-s-2 border-gold bg-gold/5 p-4 text-sm leading-7">
+        <p className="rounded-[var(--radius-sm)] border border-gold/40 bg-[#fdf9ef] p-4 text-sm leading-7">
           {t("overview.mfaSuggest")} <a className="text-gold-deep underline" href={`/${locale}/account/security`}>{t("nav.security")}</a>
         </p>
       )}

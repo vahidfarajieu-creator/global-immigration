@@ -24,8 +24,8 @@ export default async function AdminInvoicesPage({ params, searchParams }: { para
   return (
     <div className="space-y-10">
       <h1 className="font-[family-name:var(--font-display)] text-3xl">{t("desk.title")}</h1>
-      {q.ok && <p role="status" className="border-s-2 border-success bg-success/5 p-3 text-sm">{t("desk.saved")}</p>}
-      {q.error && ERR.includes(q.error) && <p role="alert" className="border-s-2 border-danger bg-danger/5 p-3 text-sm text-danger">{t(`desk.errors.${q.error}`)}</p>}
+      {q.ok && <p role="status" className="rounded-[var(--radius-sm)] border border-success/30 bg-success/5 p-3 text-sm">{t("desk.saved")}</p>}
+      {q.error && ERR.includes(q.error) && <p role="alert" className="rounded-[var(--radius-sm)] border border-danger/30 bg-danger/5 p-3 text-sm text-danger">{t(`desk.errors.${q.error}`)}</p>}
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">{t("desk.new")}</h2>
         <form action={createInvoiceAction} className="flex flex-wrap items-end gap-3">

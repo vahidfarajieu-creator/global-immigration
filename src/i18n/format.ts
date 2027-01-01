@@ -22,3 +22,10 @@ export function formatMoney(amount: string | number, currency: string, locale: L
   }
   return new Intl.NumberFormat(LOCALES[locale].intl, { style: "currency", currency, maximumFractionDigits: currency === "IRR" ? 0 : 2 }).format(n);
 }
+
+/** Calendar year on its own, e.g. ۱۴۰۵ in Persian and 2027 in English (no era suffix). */
+export function formatYear(value: Date, locale: Locale) {
+  const l = LOCALES[locale];
+  const parts = new Intl.DateTimeFormat(`${l.intl}-u-ca-${l.calendar}`, { timeZone: "Asia/Tehran", year: "numeric" }).formatToParts(value);
+  return parts.find((x) => x.type === "year")?.value ?? String(value.getFullYear());
+}

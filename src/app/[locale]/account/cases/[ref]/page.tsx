@@ -52,7 +52,7 @@ export default async function MyCasePage({ params }: { params: Promise<{ locale:
                 <li key={r.id} className="space-y-3 border-b border-line pb-6 last:border-0 last:pb-0">
                   <p className="font-semibold">{ui.typeLabel(r.documentType)}{r.dueAt && <span className="ms-2 text-sm font-normal text-muted">{t("dueBy", { date: formatDate(r.dueAt, locale) })}</span>}</p>
                   {r.instructions && <p className="whitespace-pre-wrap text-sm leading-7">{r.instructions}</p>}
-                  {why && <p className="border-s-2 border-danger bg-danger/5 p-3 text-sm">{t("rejectedBecause", { reason: why })}</p>}
+                  {why && <p className="rounded-[var(--radius-sm)] border border-danger/30 bg-danger/5 p-3 text-sm">{t("rejectedBecause", { reason: why })}</p>}
                   {!closed && <UploadForm labels={ui.labels} errors={ui.errors} typeLabel={ui.typeLabel} requestId={r.id} fixedType={r.documentType} documentId={rejected?.id} defaultTitle={ui.typeLabel(r.documentType)} />}
                 </li>
               );

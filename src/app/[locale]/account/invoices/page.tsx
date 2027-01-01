@@ -25,7 +25,7 @@ export default async function InvoicesPage({ params, searchParams }: { params: P
           {t(`payment.${payment}`)}{payment === "succeeded" && q.ref ? ` · ${t("payment.ref", { ref: q.ref.slice(0, 40) })}` : ""}
         </p>
       )}
-      {err && <p role="alert" className="border-s-2 border-danger bg-danger/5 p-3 text-sm text-danger">{t(`errors.${err}`)}</p>}
+      {err && <p role="alert" className="rounded-[var(--radius-sm)] border border-danger/30 bg-danger/5 p-3 text-sm text-danger">{t(`errors.${err}`)}</p>}
       {list.length === 0 ? <p className="text-sm text-muted">{t("invoices.none")}</p> : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">

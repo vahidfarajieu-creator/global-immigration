@@ -62,7 +62,7 @@ export default async function EmployerDashboard({ params }: { params: Promise<{ 
       </div>
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {tiles.map(([label, n, cls]) => (
-          <li key={label} className="border border-line bg-surface p-4">
+          <li key={label} className="rounded-[var(--radius-md)] border border-line bg-paper p-4 shadow-sm">
             <p className={`text-2xl font-semibold ${cls ?? ""}`}>{n.toLocaleString(locale)}</p>
             <p className="text-xs text-muted">{label}</p>
           </li>

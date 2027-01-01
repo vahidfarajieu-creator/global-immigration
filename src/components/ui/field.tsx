@@ -11,7 +11,7 @@ export function Field({ label, hint, error, className, ...props }: InputHTMLAttr
         id={id}
         aria-invalid={Boolean(error)}
         aria-describedby={hint || error ? `${id}-d` : undefined}
-        className="h-11 rounded-[var(--radius-sm)] border border-line bg-paper px-3 text-base outline-none transition-colors focus:border-gold aria-[invalid=true]:border-danger"
+        className="h-12 rounded-[var(--radius-sm)] border border-line bg-paper px-4 text-base outline-none transition focus:border-gold focus:ring-4 focus:ring-gold/15 aria-[invalid=true]:border-danger"
         {...props}
       />
       {(hint || error) && <p id={`${id}-d`} className={cn("text-xs", error ? "text-danger" : "text-muted")}>{error ?? hint}</p>}

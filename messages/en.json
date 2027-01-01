@@ -27,7 +27,7 @@
     "assistant": "Assistant"
   },
   "home": {
-    "eyebrow": "International immigration consultancy",
+    "eyebrow": "Immigration advice built on official sources",
     "title": "Clear, verified guidance for your move abroad",
     "lead": "Country information drawn only from official government sources, reviewed by people, with the date of every check shown. Advice is given only by professionals verified for the destination country.",
     "principlesTitle": "How we work",
@@ -44,7 +44,31 @@
     "ctaContact": "Speak to our team",
     "ctaCountries": "Explore destinations",
     "latestNews": "Latest immigration news",
-    "allNews": "All news"
+    "allNews": "All news",
+    "titleA": "Your move abroad,",
+    "titleB": "clear and confident",
+    "ctaCheck": "Free eligibility check",
+    "q1t": "Check your options",
+    "q1d": "Answer a few questions and see the routes that may fit.",
+    "q2t": "Ask the assistant",
+    "q2d": "Short answers linked to the official source.",
+    "q3t": "Talk to an expert",
+    "q3d": "Lawyers and advisers whose licences we have checked.",
+    "principlesEyebrow": "Why us",
+    "stepsEyebrow": "How it works",
+    "stepsTitle": "From first question to application",
+    "s1t": "Check your options",
+    "s1d": "The first check is free and needs no account.",
+    "s2t": "Talk to an adviser",
+    "s2d": "Book a consultation online.",
+    "s3t": "Prepare your file",
+    "s3d": "Upload documents securely and see your to-do list.",
+    "s4t": "Follow it through",
+    "s4d": "Your case status and deadlines are always in your account.",
+    "destEyebrow": "Destinations",
+    "ctaBandTitle": "Start with a conversation",
+    "ctaBandText": "A verified expert reviews your situation and tells you the next steps clearly.",
+    "ctaBandButton": "See our advisers"
   },
   "verification": {
     "unverified": "Not yet verified",
@@ -78,14 +102,18 @@
     "rights": "All rights reserved.",
     "tagline": "Verified immigration information and licensed professional support.",
     "company": "Company",
-    "noAdvice": "General information only, not legal advice."
+    "noAdvice": "General information only, not legal advice.",
+    "explore": "Explore"
   },
   "common": {
     "preparingTitle": "This page is being prepared",
     "preparingBody": "The content for this page has not been published in this language yet. Please check back soon or contact us.",
     "published": "Published",
     "version": "version",
-    "emptyTitle": "Nothing published yet"
+    "emptyTitle": "Nothing published yet",
+    "readMore": "Read more",
+    "asideTitle": "Do you have a question?",
+    "asideBody": "Talk to an approved professional or leave us a message."
   },
   "legal": {
     "eyebrow": "Legal",
@@ -130,7 +158,9 @@
     "noneVerified": "Nothing verified has been published yet.",
     "verifiedOn": "Verified on",
     "adviceTitle": "Professional advice",
-    "adviceBody": "Regulated advice for this destination is not yet offered on the platform. It will be enabled only once verified, authorised professionals are available."
+    "adviceBody": "Regulated advice for this destination is not yet offered on the platform. It will be enabled only once verified, authorised professionals are available.",
+    "nextTitle": "Next step",
+    "nextBody": "Check your situation, or talk to a professional approved for this country."
   },
   "pricing": {
     "title": "Pricing",
@@ -143,7 +173,8 @@
       "monthly": "per month",
       "quarterly": "per quarter",
       "yearly": "per year"
-    }
+    },
+    "askPrice": "Ask for a quote"
   },
   "contact": {
     "title": "Contact us",
@@ -177,7 +208,13 @@
       "topic": "Please choose a topic.",
       "destinationCountry": "Please choose a country.",
       "rate_limited": "Too many messages from your connection. Please try again later."
-    }
+    },
+    "a1t": "A person replies",
+    "a1d": "A member of our team reads your message and answers it.",
+    "a2t": "No promised results",
+    "a2d": "Nobody can guarantee a visa. We explain the real options and conditions.",
+    "a3t": "Your details stay private",
+    "a3d": "Only authorised team members can see your message."
   },
   "auth": {
     "title": "Sign in",
@@ -406,7 +443,8 @@
       "officialAuthority": "Responsible authority",
       "viewRoute": "View details",
       "sourceVerified": "checked {date}",
-      "backToCountry": "Back to country"
+      "backToCountry": "Back to country",
+      "onThisPage": "On this page"
     }
   },
   "account": {
@@ -434,7 +472,12 @@
       "employer": "Employer portal",
       "notifications": "Notifications",
       "appointments": "Appointments",
-      "invoices": "Invoices"
+      "invoices": "Invoices",
+      "groupCases": "Cases and services",
+      "groupMe": "My details",
+      "groupWork": "Work and company",
+      "menu": "Account menu",
+      "title": "My account"
     },
     "emailOff": {
       "title": "Email is not connected yet",
@@ -1410,7 +1453,8 @@
       "explEn": "Explanation for applicants (English)",
       "blocking": "Fails the group if not met",
       "nonBlocking": "advisory"
-    }
+    },
+    "noneYetTitle": "The automatic check opens soon"
   },
   "billing": {
     "invoices": {
@@ -1561,6 +1605,33 @@
         "overpromise": "Overpromise",
         "negative_feedback": "Negative feedback"
       }
-    }
+    },
+    "botName": "Immigration assistant",
+    "botStatus": "Answers only from verified official sources",
+    "hello": "Hello! Ask about a country or a type of visa. I search our verified information and give you the official source too.",
+    "tryThese": "Example questions",
+    "x1": "Which documents do I need for a German work visa?",
+    "x2": "What is the government fee for a Canadian study permit?",
+    "x3": "Can my spouse come with me?",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "employersPage": {
+    "lead": "Follow visas and work permits for all your foreign or relocated staff in one place, without seeing anything an employee has not agreed to share.",
+    "f1t": "People",
+    "f1d": "Invite HR colleagues and employees by email and choose what each of them can do.",
+    "f2t": "Expiry reminders",
+    "f2d": "You are reminded 90, 60, 30 and 7 days before each permit runs out.",
+    "f3t": "Employee consent",
+    "f3d": "Each employee decides whether to share their case with the company.",
+    "f4t": "Case tracking",
+    "f4d": "See the status of every case shared with you on one page.",
+    "f5t": "Company invoices",
+    "f5d": "Invoices are issued to the company and are always available.",
+    "f6t": "Reports",
+    "f6d": "See valid, expiring and expired permits together and export them.",
+    "ctaTitle": "Register your company",
+    "ctaBody": "Create an account and enter your company details. The employer portal opens once we have checked the registration documents.",
+    "ctaRegister": "Create an account"
   }
 }

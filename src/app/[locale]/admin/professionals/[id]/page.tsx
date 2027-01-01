@@ -56,7 +56,7 @@ export default async function ProfessionalReviewPage({ params, searchParams }: {
           {p.verifiedAt && <p className="mt-2 text-muted">{t("verifiedOn", { date: formatDate(p.verifiedAt, locale) })}</p>}
         </div>
       </div>
-      {r.isSelf && <p className="border-s-2 border-danger bg-danger/5 p-3 text-sm">{t("errors.self_review")}</p>}
+      {r.isSelf && <p className="rounded-[var(--radius-sm)] border border-danger/30 bg-danger/5 p-3 text-sm">{t("errors.self_review")}</p>}
 
       <Section title={t("evidenceTitle")}>
         {r.checks.length === 0 ? <p className="text-sm text-muted">{t("noEvidence")}</p> : (

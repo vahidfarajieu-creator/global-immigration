@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Card, Heading } from "@/components/ui/card";
+import { AuthShell } from "../account/shell";
 import { LoginForm } from "./login-form";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -16,16 +16,15 @@ export default async function LoginPage({ params, searchParams }: { params: Prom
   const t = await getTranslations("auth");
   const ta = await getTranslations("account");
   return (
-    <section className="mx-auto max-w-md px-5 py-16">
-      <Heading as="h1" className="!text-3xl">{t("title")}</Heading>
+    <AuthShell
+      title={t("title")}
+      footer={<p>{ta("login.noAccount")} <a className="font-semibold text-gold-deep underline underline-offset-4" href={`/${locale}/register`}>{ta("register.title")}</a></p>}
+    >
       {(sp.verified || sp.reset) && (
-        <p role="status" className="mt-6 border-s-2 border-success bg-success/5 p-3 text-sm text-success">{sp.verified ? ta("login.verified") : ta("login.resetDone")}</p>
+        <p role="status" className="mb-6 rounded-[var(--radius-sm)] bg-success/10 p-3 text-sm text-success">{sp.verified ? ta("login.verified") : ta("login.resetDone")}</p>
       )}
-      <Card className="mt-8"><LoginForm locale={locale} /></Card>
-      <div className="mt-6 space-y-2 text-sm">
-        <p><a className="text-gold-deep underline" href={`/${locale}/forgot-password`}>{ta("login.forgot")}</a></p>
-        <p>{ta("login.noAccount")} <a className="text-gold-deep underline" href={`/${locale}/register`}>{ta("register.title")}</a></p>
-      </div>
-    </section>
+      <LoginForm locale={locale} />
+      <p className="mt-5 text-center text-sm"><a className="text-gold-deep underline underline-offset-4" href={`/${locale}/forgot-password`}>{ta("login.forgot")}</a></p>
+    </AuthShell>
   );
 }

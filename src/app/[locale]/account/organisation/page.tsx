@@ -32,7 +32,7 @@ export default async function OrganisationPage({ params, searchParams }: { param
   return (
     <div className="space-y-8">
       <h1 className="font-[family-name:var(--font-display)] text-3xl">{t("org.title")}</h1>
-      {ok && <p role="status" className="border-s-2 border-success bg-success/5 p-3 text-sm text-success">{t("org.submitted")}</p>}
+      {ok && <p role="status" className="rounded-[var(--radius-sm)] border border-success/30 bg-success/5 p-3 text-sm text-success">{t("org.submitted")}</p>}
       {invitations.length > 0 && (
         <Section title={te("me.invitations")}>
           <ul className="divide-y divide-line border-y border-line">

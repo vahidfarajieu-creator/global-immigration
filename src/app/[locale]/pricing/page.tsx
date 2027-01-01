@@ -3,7 +3,9 @@ import { and, asc, eq } from "drizzle-orm";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { pricingPlans } from "@/db/schema";
 import { Card, Heading } from "@/components/ui/card";
-import { Notice } from "@/components/ui/notice";
+import { buttonClass } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { EmptyState } from "@/components/ui/notice";
 import { Markdown } from "@/components/content/markdown";
 import { Container, PageHero } from "@/components/content/page-shell";
 import { asPublic } from "@/lib/server/db-context";
@@ -40,7 +42,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       <Container className="space-y-10 py-16">
         {intro && <Markdown source={intro.markdown} />}
         {plans.length === 0 ? (
-          <Notice title={t("emptyTitle")}>{t("empty")}</Notice>
+          <EmptyState icon="coins" title={t("emptyTitle")} action={<a href={`/${locale}/contact`} className={buttonClass()}>{t("askPrice")}</a>}>{t("empty")}</EmptyState>
         ) : (
           <div className="grid gap-6 md:grid-cols-3">
             {plans.map((p) => (
@@ -49,13 +51,13 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
                 <p className="mt-4 font-[family-name:var(--font-display)] text-3xl">{formatMoney(p.amount, p.currency, locale, { toman: p.currency === "IRR" })}</p>
                 <p className="text-sm text-muted">{t(`interval.${p.interval}`)}</p>
                 <ul className="mt-6 space-y-2 text-sm">
-                  {(p.features as Array<Record<string, string>>).map((f, i) => <li key={i}>— {f[locale] ?? f.en}</li>)}
+                  {(p.features as Array<Record<string, string>>).map((f, i) => <li key={i} className="flex gap-2"><Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-success" />{f[locale] ?? f.en}</li>)}
                 </ul>
               </Card>
             ))}
           </div>
         )}
-        <p className="text-sm text-muted">{t("govFeesNote")}</p>
+        <p className="text-center text-sm text-muted">{t("govFeesNote")}</p>
       </Container>
     </>
   );

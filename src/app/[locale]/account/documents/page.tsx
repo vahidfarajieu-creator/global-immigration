@@ -38,11 +38,11 @@ export default async function MyDocumentsPage({ params, searchParams }: { params
       <Section title={t("upload.heading")}>
         {ready ? (
           <>
-            {!deps.scan && <p className="mb-4 border-s-2 border-gold bg-gold/5 p-3 text-xs leading-6">{t("devNoScan")}</p>}
+            {!deps.scan && <p className="mb-4 rounded-[var(--radius-sm)] border border-gold/40 bg-[#fdf9ef] p-3 text-xs leading-6">{t("devNoScan")}</p>}
             <UploadForm labels={ui.labels} errors={ui.errors} typeLabel={ui.typeLabel} />
           </>
         ) : (
-          <p className="border-s-2 border-gold bg-gold/5 p-4 text-sm leading-7">{t("notConnected")}</p>
+          <p className="rounded-[var(--radius-sm)] border border-gold/40 bg-[#fdf9ef] p-4 text-sm leading-7">{t("notConnected")}</p>
         )}
       </Section>
       <Section title={t("listTitle")}>

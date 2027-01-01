@@ -11,7 +11,7 @@ export function ContactForm({ locale, countries }: { locale: string; countries: 
   const t = useTranslations("contact");
   const [state, action, pending] = useActionState<ContactState, FormData>(contactAction, {});
   if (state.ok) {
-    return <p role="status" className="border-s-2 border-success bg-success/5 p-4">{t("success")}</p>;
+    return <p role="status" className="rounded-[var(--radius-sm)] border border-success/30 bg-success/5 p-4">{t("success")}</p>;
   }
   const v = state.values ?? {};
   const err = (f: string) => (state.fields?.includes(f) ? t(`errors.${f}`) : undefined);
