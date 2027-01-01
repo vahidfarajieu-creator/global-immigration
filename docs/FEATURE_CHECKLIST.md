@@ -200,7 +200,7 @@ Nothing is marked integrated or complete unless it has been run and tested.
 
 | Feature | I | T | Int | P | B | Evidence |
 |---|---|---|---|---|---|---|
-| Dependencies upgraded; `npm audit` clean | ✓ | ✓ | | | | 2027-01-01 |
+| Dependencies upgraded; `npm audit --omit=dev` clean (development tools still carry moderate notices through drizzle-kit) | ✓ | ✓ | | | | 2027-01-01 |
 | Review fixes: meeting link only set by the professional, busy times only for listed professionals, CSP allows only Zarinpal as a form target | ✓ | ✓ | | | | migration 0014, integration |
 | Unit and integration tests; production build; browser E2E of booking, payment and assistant | ✓ | ✓ | ✓ | | | |
 | Shared rate limits across several app instances | | | | ✓ | | Redis store |
