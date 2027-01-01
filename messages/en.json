@@ -146,6 +146,8 @@
     }
   },
   "countries": {
+    "photoBy": "Photo",
+    "photoCropped": "cropped and resized",
     "title": "Destination countries",
     "lead": "Each country shows the status of its information. Only content verified against official government sources is presented as reliable.",
     "detailTitle": "Immigrating to {name}",

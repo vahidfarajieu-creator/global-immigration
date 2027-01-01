@@ -16,6 +16,7 @@ psql -h localhost -U postgres -v owner_pw="'devowner'" -v app_pw="'devapp'" -v d
 npm run db:migrate
 npm run db:seed                    # roles, permissions, currencies, countries
 STAFF_PASSWORD='choose-a-long-one' npx tsx scripts/create-user.ts you@example.com super_admin
+npm run content:countries -- drafts@example.com   # country drafts for review, never published: docs/COUNTRY_CONTENT.md
 npm run dev                        # http://localhost:3000/fa
 ```
 

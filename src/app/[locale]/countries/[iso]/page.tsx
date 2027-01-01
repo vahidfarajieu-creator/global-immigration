@@ -12,6 +12,7 @@ import { asPublic } from "@/lib/server/db-context";
 import { getCountryPublic } from "@/modules/intelligence/countries";
 import { localisedMetadata } from "@/lib/seo";
 import { formatDate } from "@/i18n/format";
+import { CountryFigure } from "@/components/content/country-photo";
 import { Markdown } from "@/components/content/markdown";
 import { LOCALES, type Locale } from "@/i18n/locales";
 
@@ -57,6 +58,7 @@ export default async function CountryPage({ params }: { params: Promise<{ locale
       </PageHero>
       <Container className="grid gap-10 py-12 md:py-16 lg:grid-cols-[1fr_340px]">
         <div className="min-w-0 space-y-12">
+          <CountryFigure iso={c.isoCode} locale={locale} />
           {c.verificationStatus !== "verified" && <Notice tone="warning" title={t("notVerifiedTitle")}>{t("notVerifiedBody")}</Notice>}
           {c.verificationStatus === "verified" && summary && <Markdown source={summary} />}
 
