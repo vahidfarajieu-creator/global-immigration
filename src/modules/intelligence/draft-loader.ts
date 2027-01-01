@@ -16,14 +16,18 @@ const WORDS = {
   forIranians: { fa: "ویژهٔ شهروندان ایران", en: "For Iranian citizens" },
 } as const;
 
-/** "Source: [title](url), checked 2027-01-01" for the sources a text cites. */
+/** Solar Hijri date in Persian, Gregorian in English. Written out, because "2027-01-01" is reordered inside Persian text. */
+const dateText = (iso: string, lang: Lang) =>
+  new Intl.DateTimeFormat(lang === "fa" ? "fa-IR-u-ca-persian" : "en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
+
+/** "[title](url), checked 1 January 2027" for the sources a text cites. */
 function sourceLine(draft: CountryDraft, keys: readonly string[], lang: Lang): string {
   const sep = lang === "fa" ? "، " : ", ";
   return keys
     .map((k) => {
       const s = draft.sources[k];
       if (!s) throw new Error(`${draft.iso}: unknown source "${k}"`);
-      return `[${s.title.replace(/[[\]]/g, "")}](${s.url.replace(/\(/g, "%28").replace(/\)/g, "%29")})${sep}${WORDS.checked[lang]} ${s.checked}`;
+      return `[${s.title.replace(/[[\]]/g, "")}](${s.url.replace(/\(/g, "%28").replace(/\)/g, "%29")})${sep}${WORDS.checked[lang]} ${dateText(s.checked, lang)}`;
     })
     .join(lang === "fa" ? "؛ " : "; ");
 }
@@ -134,7 +138,7 @@ export async function loadCountryDraft(db: Db, actor: Actor, draft: CountryDraft
     }
     for (const f of route.fees) {
       const checked = draft.sources[f.source]!.checked;
-      const label = f.from ? f.label : ([`${f.label[0]} (${WORDS.checked.fa} ${checked})`, `${f.label[1]} (${WORDS.checked.en} ${checked})`] as const);
+      const label = f.from ? f.label : ([`${f.label[0]} (${WORDS.checked.fa} ${dateText(checked, "fa")})`, `${f.label[1]} (${WORDS.checked.en} ${dateText(checked, "en")})`] as const);
       await intel.addFee(db, actor, {
         versionId: version.id,
         label: { fa: label[0], en: label[1] },
