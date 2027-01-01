@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Flag } from "@/components/ui/flag";
+import { CountryThumb } from "@/components/content/country-photo";
 import { VerificationBadge } from "@/components/ui/verification-badge";
 import { Container, PageHero } from "@/components/content/page-shell";
 import { asPublic } from "@/lib/server/db-context";
@@ -35,8 +36,9 @@ export default async function CountriesPage({ params }: { params: Promise<{ loca
             <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
               {rows.filter((r) => r.region === region).map((c) => (
                 <li key={c.isoCode}>
-                  <a href={`/${locale}/countries/${c.isoCode.toLowerCase()}`} className="flex h-full flex-col items-start gap-3 rounded-[var(--radius-md)] border border-line bg-paper p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-gold hover:shadow-md md:p-5">
-                    <Flag iso={c.isoCode} className="h-10 w-14" />
+                  <a href={`/${locale}/countries/${c.isoCode.toLowerCase()}`} className="flex h-full flex-col items-start gap-3 overflow-hidden rounded-[var(--radius-md)] border border-line bg-paper p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-gold hover:shadow-md md:p-5">
+                    <CountryThumb iso={c.isoCode} className="-mx-4 -mt-4 !w-[calc(100%+2rem)] max-w-none md:-mx-5 md:-mt-5 md:!w-[calc(100%+2.5rem)]" />
+                    <Flag iso={c.isoCode} className="h-8 w-11" />
                     <span className="font-bold md:text-lg">{names.of(c.isoCode)}</span>
                     <VerificationBadge className="mt-auto" state={c.verificationStatus} label={tv(c.verificationStatus)} />
                   </a>
