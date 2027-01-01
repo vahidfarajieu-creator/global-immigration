@@ -56,7 +56,7 @@ export class LocalStore implements ObjectStore {
 }
 
 let cached: ObjectStore | null | undefined;
-/** The configured store, or null when document storage is not connected (production without S3). */
+/** The configured store, or null when document storage is not connected (neither S3 nor a local folder). */
 export function objectStore(): ObjectStore | null {
   if (cached !== undefined) return cached;
   const env = serverEnv();
@@ -70,7 +70,8 @@ export function objectStore(): ObjectStore | null {
       }),
       env.S3_BUCKET,
     );
-  } else if (env.LOCAL_STORAGE_DIR && env.APP_ENV !== "production") {
+  } else if (env.LOCAL_STORAGE_DIR) {
+    // A folder on the server's own disk. Files are encrypted before they are written (file-crypto.ts) and backed up nightly.
     cached = new LocalStore(env.LOCAL_STORAGE_DIR);
   } else {
     cached = null;
