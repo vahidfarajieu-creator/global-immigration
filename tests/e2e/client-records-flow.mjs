@@ -94,12 +94,12 @@ await c.goto(`${BASE}/fa/account/records`);
   await s.getByText("کودک آزمایشی").waitFor();
   await shot(c, "rec-records");
   await s.locator("li").filter({ hasText: "کودک آزمایشی" }).getByRole("button", { name: "حذف" }).click();
-  await c.waitForLoadState("networkidle");
+  await s.getByText("کودک آزمایشی").waitFor({ state: "detached" });
   await c.reload();
   assert.equal(await section(c, "اعضای خانواده").getByText("کودک آزمایشی").count(), 0);
 }
 await c.goto(`${BASE}/fa/account`);
-assert.match(await c.locator("main ul").first().innerText(), /تابعیت‌ها\s*۱[\s\S]*نشانی‌ها\s*۱[\s\S]*اعضای خانواده\s*۰/);
+assert.match(await c.locator("main ul").filter({ hasText: "تابعیت‌ها" }).innerText(), /تابعیت‌ها\s*۱[\s\S]*نشانی‌ها\s*۱[\s\S]*اعضای خانواده\s*۰/);
 console.log("✓ personal details, nationality (passport masked), address and family member saved; removal works; dashboard counts match");
 
 // 2. Consents

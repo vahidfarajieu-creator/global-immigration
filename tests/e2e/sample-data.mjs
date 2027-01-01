@@ -2,9 +2,9 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 
 export async function sampleData(sql, run = Date.now().toString(36)) {
-  const id = Object.fromEntries(["admin", "compliance", "finance", "caseworker", "client", "pro", "hr", "employee"].map((k) => [k, randomUUID()]));
-  const names = { admin: "مدیر نمونه", compliance: "ناظر نمونه", finance: "مالی نمونه", caseworker: "کارشناس نمونه", client: "سارا نمونه", pro: "مشاور نمونه", hr: "منابع انسانی نمونه", employee: "امیر نمونه" };
-  const role = { admin: "super_admin", compliance: "compliance_admin", finance: "finance_manager", caseworker: "caseworker", client: "client", pro: "immigration_professional", hr: "client", employee: "client" };
+  const id = Object.fromEntries(["admin", "compliance", "finance", "caseworker", "editor", "platform", "client", "pro", "hr", "employee"].map((k) => [k, randomUUID()]));
+  const names = { admin: "مدیر نمونه", compliance: "ناظر نمونه", finance: "مالی نمونه", caseworker: "کارشناس نمونه", editor: "ویراستار نمونه", platform: "مدیر سامانهٔ نمونه", client: "سارا نمونه", pro: "مشاور نمونه", hr: "منابع انسانی نمونه", employee: "امیر نمونه" };
+  const role = { admin: "super_admin", compliance: "compliance_admin", finance: "finance_manager", caseworker: "caseworker", editor: "content_editor", platform: "platform_admin", client: "client", pro: "immigration_professional", hr: "client", employee: "client" };
   const proId = randomUUID(), orgId = randomUUID(), caseId = randomUUID(), empCase = randomUUID();
   const cookies = {};
   const [ca] = await sql`select id from countries where iso_code = 'CA'`;

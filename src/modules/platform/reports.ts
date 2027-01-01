@@ -68,12 +68,12 @@ export async function workQueue(db: DbLike, actor: Actor) {
   const one = async (q: ReturnType<typeof sql>) => Number(((await db.execute(q)) as unknown as { n: string | number }[])[0]?.n ?? 0);
   const out: { key: string; n: number; href: string }[] = [];
   const add = async (on: boolean, key: string, href: string, q: ReturnType<typeof sql>) => { if (on) out.push({ key, href, n: await one(q) }); };
-  await add(platform, "enquiries", "/enquiries", sql`select count(*) as n from contact_enquiries where status = 'new'`);
+  await add(can(actor.roles, "user:manage"), "enquiries", "/enquiries", sql`select count(*) as n from contact_enquiries where status = 'new'`);
   await add(office, "support", "/messages", sql`select count(*) as n from conversations c where c.kind in ('support','employer') and c.closed_at is null and c.last_message_at is not null
     and not app_user_is_staff((select m.sender_id from messages m where m.conversation_id = c.id order by m.created_at desc limit 1))`);
   await add(office, "openCases", "/cases", sql`select count(*) as n from cases where deleted_at is null and status <> 'closed'`);
   await add(office, "overdueDeadlines", "/cases", sql`select count(*) as n from case_deadlines where met_at is null and due_at < now()`);
-  await add(office, "appointments", "/appointments", sql`select count(*) as n from appointments where status in ('requested','confirmed') and starts_at between now() and now() + interval '7 days'`);
+  await add(can(actor.roles, "appointment:manage"), "appointments", "/appointments", sql`select count(*) as n from appointments where status in ('requested','confirmed') and starts_at between now() and now() + interval '7 days'`);
   await add(platform, "documents", "/documents", sql`select count(*) as n from documents where deleted_at is null and status in ('available','under_review') and case_id is not null`);
   await add(can(actor.roles, "professional:verify"), "professionals", "/professionals", sql`select count(*) as n from professionals where deleted_at is null and status = 'under_verification'`);
   await add(can(actor.roles, "org:verify"), "organisations", "/organisations", sql`select count(*) as n from organisations where deleted_at is null and status = 'pending_verification'`);

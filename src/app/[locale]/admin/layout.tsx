@@ -28,10 +28,10 @@ export default async function AdminLayout({ children, params }: { children: Reac
     { links: [...l(staff, "", "home", "home"), ...l(staff && has("case:read:any", "appointment:manage"), "/messages", "messages", "chat")] },
     { label: t("nav.gClients"), links: [
       ...l(has("client:read:any"), "/clients", "clients", "user"), ...l(has("case:read:any", "case:read:assigned"), "/cases", "cases", "briefcase"),
-      ...l(has("appointment:manage"), "/appointments", "appointments", "calendar"), ...l(has("document:read:any"), "/documents", "documents", "source"), ...l(staff, "/enquiries", "enquiries", "mail"),
+      ...l(has("appointment:manage"), "/appointments", "appointments", "calendar"), ...l(has("document:read:any"), "/documents", "documents", "source"), ...l(has("user:manage"), "/enquiries", "enquiries", "mail"),
     ] },
     { label: t("nav.gContent"), links: [
-      ...l(staff, "/content", "content", "news"), ...l(staff, "/countries", "countries", "globe"), ...l(staff && has("route:draft", "route:verify"), "/sources", "sources", "book"),
+      ...l(has("content:draft", "content:publish"), "/content", "content", "news"), ...l(staff && has("route:read"), "/countries", "countries", "globe"), ...l(staff && has("route:draft", "route:verify"), "/sources", "sources", "book"),
       ...l(has("translation:manage"), "/translations", "translations", "chat"), ...l(has("route:draft", "translation:manage", "ai:use:case:assigned"), "/assistants", "assistants", "star"),
     ] },
     { label: t("nav.gPeople"), links: [...l(has("professional:verify"), "/professionals", "professionals", "scales"), ...l(has("org:verify"), "/organisations", "organisations", "home"), ...l(has("user:manage"), "/users", "users", "family")] },

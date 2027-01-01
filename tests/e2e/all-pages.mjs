@@ -23,7 +23,7 @@ const PAGES = {
 const RAW_KEY = /\b(?:ops|msgs|assistants|biz|emp|billing|account|employer|eligibility|cases|documents|admin|nav|home|contact|pricing|professionals)\.[a-z][A-Za-z_]*(?:\.[A-Za-z_]+)+/;
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
 const problems = [];
-let opened = 0;
+let opened = 0, offered = 0;
 const only = process.env.ONLY?.split(",");
 await Promise.all([["phone", { ...devices["Pixel 7"], deviceScaleFactor: 1 }], ["desktop", { viewport: { width: 1280, height: 900 } }]].map(async ([mode, options]) => {
   for (const [who, paths] of Object.entries(PAGES)) {
@@ -52,9 +52,25 @@ await Promise.all([["phone", { ...devices["Pixel 7"], deviceScaleFactor: 1 }], [
     }
     await ctx.close();
   }
+  // Every link in the staff menu and on the staff home must open for the person who is shown it.
+  if (mode === "desktop") for (const who of ["admin", "platform", "compliance", "finance", "caseworker", "editor"]) {
+    if (only && !only.includes(who)) continue;
+    const ctx = await browser.newContext(options);
+    await ctx.addCookies([{ name: "gi_session", value: s.cookies[who], url: BASE }]);
+    const page = await ctx.newPage();
+    await page.goto(`${BASE}/fa/admin`);
+    const links = await page.evaluate(() => [...new Set([...document.querySelectorAll("nav a[href], main a[href]")].map((a) => a.href))].filter((h) => h.startsWith(location.origin + "/fa/admin")));
+    if (links.length < 3) problems.push(`${who}: only ${links.length} links in the staff menu`);
+    for (const link of links) {
+      const r = await page.goto(link);
+      offered++;
+      if (r.status() !== 200 || page.url().includes("/forbidden")) problems.push(`${who} is offered ${link.replace(BASE, "")} but may not open it`);
+    }
+    await ctx.close();
+  }
 }));
 await browser.close();
 await sql.end();
-console.log(`${opened} pages opened`);
+console.log(`${opened} pages opened, ${offered} staff links followed`);
 if (problems.length) { console.log([...new Set(problems)].join("\n")); process.exit(1); }
 console.log("all pages fine");
