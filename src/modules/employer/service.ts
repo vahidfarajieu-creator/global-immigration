@@ -350,7 +350,7 @@ export async function getInvoice(db: DbLike, invoiceId: string) {
 
 /** Staff link a case to the employer that sponsors it. The client must be an employee of that organisation. */
 export async function linkCaseToOrganisation(db: DbLike, actor: Actor, caseId: string, orgId: string | null) {
-  if (!actor.roles.some((r) => r === "super_admin" || r === "platform_admin" || r === "compliance_admin")) throw new ForbiddenError("case:manage");
+  if (!actor.roles.some((r) => r === "super_admin" || r === "platform_admin" || r === "compliance_admin")) throw new ForbiddenError("case:assign");
   const [c] = await db.select({ clientId: cases.clientId, orgId: cases.organisationId }).from(cases).where(eq(cases.id, caseId));
   if (!c) throw new EmployerError("not_found");
   if (orgId) {

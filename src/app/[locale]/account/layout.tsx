@@ -22,6 +22,8 @@ export default async function AccountLayout({ children, params }: { children: Re
     { href: `/${locale}/account/privacy`, label: t("nav.privacy") },
     { href: `/${locale}/account/security`, label: t("nav.security") },
     { href: `/${locale}/account/organisation`, label: t("nav.organisation") },
+    { href: `/${locale}/account/employer`, label: t("nav.employer") },
+    { href: `/${locale}/account/notifications`, label: t("nav.notifications") },
     { href: `/${locale}/account/professional`, label: t("nav.professional") },
     ...(p.roles.some((r) => STAFF_ROLES.includes(r)) ? [{ href: `/${locale}/admin`, label: t("nav.admin") }] : []),
     ...(p.roles.includes("immigration_professional") ? [{ href: `/${locale}/admin/cases`, label: t("nav.myClientCases") }] : []),

@@ -426,7 +426,9 @@
       "cases": "My cases",
       "documents": "My documents",
       "professional": "Professional profile",
-      "myClientCases": "My client cases"
+      "myClientCases": "My client cases",
+      "employer": "Employer portal",
+      "notifications": "Notifications"
     },
     "emailOff": {
       "title": "Email is not connected yet",
@@ -1115,6 +1117,148 @@
       "self_review": "You can't review your own professional profile.",
       "verification_incomplete": "Identity and licence evidence must both be accepted first.",
       "notes_required": "Please write a note explaining the decision."
+    }
+  },
+  "employer": {
+    "title": "Employer portal",
+    "intro": "If you work in HR at a verified employer, manage employees, permit expiry dates and shared cases here.",
+    "noneTitle": "No organisation yet",
+    "noneBody": "To use the employer portal, register your organisation first so our team can review it.",
+    "registerLink": "Register an organisation",
+    "notVerifiedTitle": "Organisation not verified yet",
+    "notVerifiedBody": "The employer portal opens once our team has verified your organisation.",
+    "saved": "Saved.",
+    "remove": "Remove",
+    "roles": {
+      "owner": "Owner",
+      "hr_admin": "HR admin",
+      "hr_viewer": "HR viewer",
+      "employee": "Employee"
+    },
+    "orgStatus": {
+      "pending_verification": "Waiting for verification",
+      "verified": "Verified",
+      "rejected": "Not approved",
+      "suspended": "Suspended"
+    },
+    "tiles": {
+      "employees": "Employees",
+      "consented": "Sharing their case",
+      "expired": "Expired permits",
+      "within30": "Expiring within 30 days",
+      "within90": "Expiring within 90 days",
+      "openCases": "Open cases",
+      "openInvitations": "Open invitations",
+      "unpaid": "Unpaid invoices"
+    },
+    "permits": {
+      "title": "Permit expiry dates",
+      "intro": "Record when employees' work permits, residence permits, visas or passports expire. Reminders go to the employee and HR managers 90, 60, 30 and 7 days before, and on the day.",
+      "none": "No permits recorded yet.",
+      "person": "Employee",
+      "type": "Document",
+      "country": "Country",
+      "countryHint": "Two-letter code, e.g. DE",
+      "expires": "Expiry date",
+      "state": "Status",
+      "note": "Note (optional)",
+      "add": "Record a permit",
+      "addSubmit": "Save"
+    },
+    "permitTypes": {
+      "work_permit": "Work permit",
+      "residence_permit": "Residence permit",
+      "visa": "Visa",
+      "passport": "Passport",
+      "other": "Other"
+    },
+    "states": {
+      "expired": "Expired {days} days ago",
+      "within30": "{days} days left",
+      "within90": "{days} days left",
+      "ok": "{days} days left"
+    },
+    "cases": {
+      "title": "Shared cases",
+      "intro": "You only see the cases of employees who chose to share them. Each employee can withdraw this at any time.",
+      "none": "No cases to show.",
+      "next": "Next deadline:"
+    },
+    "caseStatus": {
+      "enquiry": "Enquiry",
+      "onboarding": "Onboarding",
+      "document_collection": "Collecting documents",
+      "in_preparation": "In preparation",
+      "under_professional_review": "Professional review",
+      "ready_for_submission": "Ready to submit",
+      "submitted": "Submitted",
+      "awaiting_decision": "Awaiting decision",
+      "decided": "Decision received",
+      "closed": "Closed",
+      "on_hold": "On hold"
+    },
+    "members": {
+      "title": "Members",
+      "role": "Role",
+      "change": "Change role",
+      "sharing": "Sharing case",
+      "notSharing": "Not sharing case"
+    },
+    "invite": {
+      "title": "Invite a member",
+      "intro": "Enter the person's email. The invitation is valid for 14 days; they accept it after signing in with the same email.",
+      "email": "Email",
+      "submit": "Send invitation",
+      "sent": "Invitation sent.",
+      "until": "Valid until {date}",
+      "revoke": "Revoke"
+    },
+    "invoices": {
+      "title": "Invoices",
+      "none": "No invoices issued.",
+      "due": "Due {date}"
+    },
+    "invoiceStatus": {
+      "draft": "Draft",
+      "issued": "Issued",
+      "partially_paid": "Partly paid",
+      "paid": "Paid",
+      "void": "Void",
+      "refunded": "Refunded"
+    },
+    "me": {
+      "invitations": "Your invitations",
+      "accept": "Accept",
+      "employers": "Your employers",
+      "consentIntro": "You decide whether your employer's HR can see your immigration case. You can withdraw this at any time.",
+      "sharingOn": "Sharing your case since {date}",
+      "sharingOff": "Your case is not shared with this employer",
+      "give": "Share my case",
+      "withdraw": "Stop sharing",
+      "leave": "Leave organisation",
+      "permits": "Permits recorded for you"
+    },
+    "notify": {
+      "title": "Notifications",
+      "none": "No notifications.",
+      "markRead": "Mark all as read",
+      "permit": "{org}: {type} ({country}) expires on {date} ({days} days left).",
+      "generic": "New notification"
+    },
+    "mail": {
+      "subject": "Invitation to {org} on Amitis Azar",
+      "body": "You have been invited to join \"{org}\".\n\nTo accept, sign in (or create an account) with this email and open:\n{link}\n\nThe invitation is valid for 14 days."
+    },
+    "errors": {
+      "invalid_input": "Please check the details.",
+      "not_found": "Not found.",
+      "forbidden": "You are not allowed to do this.",
+      "duplicate": "There is already an open invitation for this email.",
+      "already_member": "This person is already a member.",
+      "invitation_closed": "This invitation is no longer valid.",
+      "not_verified": "The organisation is not verified yet.",
+      "not_employee": "This person is not an employee of the organisation.",
+      "invalid_state": "Not possible in the current state."
     }
   }
 }
